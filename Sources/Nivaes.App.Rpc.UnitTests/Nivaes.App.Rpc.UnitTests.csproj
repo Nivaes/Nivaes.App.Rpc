@@ -1,28 +1,28 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-    <IsPackable>false</IsPackable>
-  </PropertyGroup>
+	<PropertyGroup>
+		<TargetFrameworks>$(_CommonTargets)</TargetFrameworks>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
 
-  <ItemGroup>
-    <Compile Remove="Tests\Serializer\**" />
-    <EmbeddedResource Remove="Tests\Serializer\**" />
-    <None Remove="Tests\Serializer\**" />
-  </ItemGroup>
+	<ItemGroup>
+		<Compile Remove="Tests\Serializer\**" />
+		<EmbeddedResource Remove="Tests\Serializer\**" />
+		<None Remove="Tests\Serializer\**" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Microsoft.NET.Test.Sdk" />
-    <PackageReference Include="Shouldly" />
-    <PackageReference Include="xunit.v3" />
-  </ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.NET.Test.Sdk" />
+		<PackageReference Include="Shouldly" />
+		<PackageReference Include="xunit.v3" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\Nivaes.App.Rpc.AspNetCore\Nivaes.App.Rpc.AspNetCore.Server.csproj" />
-    <ProjectReference Include="..\Nivaes.App.Rpc.Client\Nivaes.App.Rpc.Client.csproj" />
-  </ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Nivaes.App.Rpc.AspNetCore\Nivaes.App.Rpc.AspNetCore.Server.csproj" />
+		<ProjectReference Include="..\Nivaes.App.Rpc.Client\Nivaes.App.Rpc.Client.csproj" />
+	</ItemGroup>
 
 	<ItemGroup>
 		<Using Include="Xunit" />

@@ -36,13 +36,14 @@
 	</PropertyGroup>
 
 	<PropertyGroup>
-		<_CommonTargets>net10.0</_CommonTargets>
-		<_AndroidTargets>net10.0-android</_AndroidTargets>
-		<_iOSTargets>net10.0-ios</_iOSTargets>
-		<_MacCatalystTargets>net10.0-maccatalyst</_MacCatalystTargets>
-		<_MacOSTargets>net10.0-macos</_MacOSTargets>
-		<_TvOSTargets>net10.0-tvos</_TvOSTargets>
-		<_WindowsTargets>net10.0-windows10.0.26100.0</_WindowsTargets>
+		<_CommonTarget>net11.0</_CommonTarget>
+		<_CommonTargets>net11.0</_CommonTargets>
+		<_AndroidTargets>net11.0-android</_AndroidTargets>
+		<_iOSTargets>net11.0-ios</_iOSTargets>
+		<_MacCatalystTargets>net11.0-maccatalyst</_MacCatalystTargets>
+		<_MacOSTargets>net11.0-macos</_MacOSTargets>
+		<_TvOSTargets>net11.0-tvos</_TvOSTargets>
+		<_WindowsTargets>net11.0-windows10.0.26100.0</_WindowsTargets>
 	</PropertyGroup>
 
 	<PropertyGroup>

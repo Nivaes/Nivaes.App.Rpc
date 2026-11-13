@@ -37,7 +37,7 @@ Crear migración
    --startup-project ../Nivaes.App.Rpc.Client.Database.Tools/Nivaes.App.Rpc.Client.Database.Tools.csproj `
    --context Nivaes.App.Rpc.Client.RpcSyncDatabaseContext `
    --output-dir Sources/Database/Migrations `
-   --framework net10.0 
+   --framework net11.0 
 ```
 
 Crear modelo optimizado para ser compatible on AoT.
@@ -49,7 +49,7 @@ dotnet ef dbcontext optimize `
     --output-dir Sources/Database/CompiledModel `
     --namespace Nivaes.App.Rpc.Client.Database `
     --nativeaot `
-    --framework net10.0 
+    --framework net11.0 
 ```
 
 Probar en un futuro     --precompile-queries `
@@ -65,7 +65,7 @@ Crear migración
    --project Nivaes.App.RPC.Sample.Client.csproj `
    --context Nivaes.App.RPC.Sample.Client.DatabaseContext `
    --output-dir Sources/Database/Migrations `
-   --framework net10.0 
+   --framework net11.0 
 ```
 
 Crear modelo optimizado para ser compatible on AoT.

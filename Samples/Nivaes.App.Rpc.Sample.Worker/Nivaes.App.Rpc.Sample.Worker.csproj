@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Worker">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+	  <TargetFramework>$(_CommonTarget)</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>dotnet-Nivaes.App.Rpc.Sample.Worker-f6a47ab5-2e52-4233-af0b-d3fae849ba56</UserSecretsId>
