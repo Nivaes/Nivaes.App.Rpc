@@ -167,7 +167,7 @@ namespace Nivaes.App.Rpc.Client
             return new SyncData
             {
                 Id = item.Id,
-                Data = itemData,
+                Data = itemData.ToArray(),
                 EntityType = item.GetType().FullName!,
                 TimeStampTicks = item.DateTimeStampTicks,
             };

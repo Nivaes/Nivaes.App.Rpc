@@ -1,10 +1,10 @@
 ﻿using System.Net;
 using AutoFixture.Xunit3;
 using Grpc.Core;
-using MemoryPack;
 using Microsoft.AspNetCore.Components.Web;
 using Nivaes.App.Rpc.Sample;
 using Nivaes.DataTestGenerator;
+using Nivaes.Serializer;
 
 namespace Nivaes.App.Rpc.Sample.Tests
 {
@@ -68,7 +68,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
                     PhoneNumber = contact.TelephoneNumber,
                     DateTimeStamp = DateTime.UtcNow
                 };
-                var itemData = MemoryPackSerializer.Serialize(item.GetType(), item);
+                var itemData = SerializerModel.Serialize(item.GetType(), item).ToArray();
 
                 yield return new SyncData
                 {
@@ -101,7 +101,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
 
             var syncDataType = Singleton<RpcDataModelsTypeContainer>.Instance.RpcDataModelsType[syncDataCopy.EntityType];
           
-            var itemData = MemoryPackSerializer.Deserialize(syncDataType, syncDataCopy.Data);
+            var itemData = SerializerModel.Deserialize(syncDataType, syncDataCopy.Data);
 
             itemData.ShouldNotBeNull();
         }
@@ -125,7 +125,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
 
                     var syncDataType = Singleton<RpcDataModelsTypeContainer>.Instance.RpcDataModelsType[item.EntityType];
 
-                    var itemData = MemoryPackSerializer.Deserialize(syncDataType, item.Data);
+                    var itemData = SerializerModel.Deserialize(syncDataType, item.Data);
 
                     itemData.ShouldNotBeNull();
                     var user = (UserDataModel)itemData;
@@ -154,12 +154,12 @@ namespace Nivaes.App.Rpc.Sample.Tests
                         PhoneNumber = contact.TelephoneNumber,
                         DateTimeStamp = DateTime.UtcNow
                     };
-                    var itemData = MemoryPackSerializer.Serialize(item.GetType(), item);
+                    var itemData = SerializerModel.Serialize(item.GetType(), item);
 
                     yield return new SyncData
                     {
                         Id = item.Id,
-                        Data = itemData,
+                        Data = itemData.ToArray(),
                         EntityType = item.GetType().FullName!,
                         TimeStampTicks = DateTime.UtcNow.Ticks
                     };
@@ -197,7 +197,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
 
                         var syncDataType = Singleton<RpcDataModelsTypeContainer>.Instance.RpcDataModelsType[item.EntityType];
 
-                        var itemData = MemoryPackSerializer.Deserialize(syncDataType, item.Data);
+                        var itemData = SerializerModel.Deserialize(syncDataType, item.Data);
 
                         itemData.ShouldNotBeNull();
                         var user = (UserDataModel)itemData;
@@ -238,9 +238,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
                         PhoneNumber = contact.TelephoneNumber,
                         DateTimeStamp = DateTime.UtcNow
                     };
-                    var itemData = MemoryPackSerializer.Serialize(item.GetType(), item);
-
-                    await Task.Delay(100);
+                    var itemData = SerializerModel.Serialize(item.GetType(), item).ToArray();
 
                     yield return new SyncData
                     {
