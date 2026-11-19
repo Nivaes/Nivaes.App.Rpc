@@ -1,10 +1,10 @@
-﻿using MemoryPack;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Logging;
 using Nivaes.App.Rpc.Client.RpcSyncData;
 using Nivaes.App.RPC.Client;
+using Nivaes.Serializer;
 
 namespace Nivaes.App.Rpc.Client
 {
@@ -160,7 +160,7 @@ namespace Nivaes.App.Rpc.Client
             item.DateTimeStampTicks = DateTime.UtcNow.Ticks;
 
             var itemData =
-                MemoryPackSerializer.Serialize(
+                SerializerModel.Serialize(
                     item.GetType(),
                     item);
 

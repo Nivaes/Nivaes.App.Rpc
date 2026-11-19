@@ -3,18 +3,18 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Text;
-using MemoryPack;
 using Nivaes.App.Rpc;
+using Nivaes.Serializer;
 
 namespace Nivaes.App.Rpc.Sample;
 
-public abstract partial class DataModel
+public abstract class DataModel
     : INotifyPropertyChanged, IRpcDataModel
 {
     public abstract Guid Id { get; }
 
     #region DateTimeStamp
-    [MemoryPackIgnore]
+    [SerializeIgnore]
     public DateTime DateTimeStamp
     {
         get => new DateTime(DateTimeStampTicks, DateTimeKind.Utc);
@@ -29,7 +29,7 @@ public abstract partial class DataModel
     #endregion
 
     #region DeleteDateTimeStamp
-    [MemoryPackIgnore]
+    [SerializeIgnore]
     public DateTime? DeleteDateTimeStamp
     {
         get => DeleteDateTimeStampTicks.HasValue
@@ -38,7 +38,7 @@ public abstract partial class DataModel
         set => DeleteDateTimeStampTicks = value?.Ticks;
     }
 
-    [MemoryPackInclude]
+    [SerializeIgnore]
     public long? DeleteDateTimeStampTicks { get; set; }
     #endregion
 

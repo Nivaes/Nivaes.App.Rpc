@@ -1,12 +1,10 @@
 using System.Collections.Concurrent;
 using System.Runtime.CompilerServices;
-using System.ServiceModel.Channels;
 using System.Threading.Channels;
-using MemoryPack;
 using Microsoft.Extensions.Logging;
 using MongoDB.Driver;
+using Nivaes.Serializer;
 using ProtoBuf.Grpc;
-using static MongoDB.Driver.WriteConcern;
 
 namespace Nivaes.App.Rpc.AspNetCore.Server;
 
@@ -91,13 +89,13 @@ internal sealed class SyncDataService(IMongoClient mongoClient, ILogger<SyncData
             foreach (var syncData in syncDatas.Current)
             {
                 var type = syncData.DataItem!.GetType();
-                var data = MemoryPackSerializer.Serialize(type!, syncData.DataItem);
+                var data = SerializerModel.Serialize(type, syncData.DataItem);
 
                 yield return new SyncData
                 {
                     Id = syncData.Id,
                     EntityType = type.FullName!,
-                    Data = data,
+                    Data = data.ToArray(),
                     TimeStampTicks = syncData.TimeStampTicks
                 };
             }
@@ -150,7 +148,7 @@ internal sealed class SyncDataService(IMongoClient mongoClient, ILogger<SyncData
                         var test = new MongoDocument
                         {
                             Id = item.Id,
-                            DataItem = (IRpcDataModel?)MemoryPackSerializer.Deserialize(syncDataType, item.Data),
+                            DataItem = (IRpcDataModel?)SerializerModel.Deserialize(syncDataType, item.Data),
                             TimeStampTicks = item.TimeStampTicks
                         };
                         await collection.InsertOrUpdateOneAsync(test, context.CancellationToken);

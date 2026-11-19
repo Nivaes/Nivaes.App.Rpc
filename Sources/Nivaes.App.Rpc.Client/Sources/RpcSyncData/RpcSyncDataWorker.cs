@@ -1,12 +1,12 @@
 ﻿using System.Runtime.CompilerServices;
 using Grpc.Core;
-using MemoryPack;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Nivaes.App.Rpc.Client;
 using Nivaes.App.Rpc.Client.RpcSyncData;
 using Nivaes.App.RPC.Client;
+using Nivaes.Serializer;
 using ProtoBuf.Grpc;
 
 namespace Nivaes.App.Rpc;
@@ -197,7 +197,7 @@ internal class RpcSyncDataWorker<TContext>(
                 continue;
             }
 
-            var dataItem = (IRpcDataModel?)MemoryPackSerializer.Deserialize(syncDataType, item.Data);
+            var dataItem = (IRpcDataModel?)SerializerModel.Deserialize(syncDataType, item.Data);
 
             await db.UpdateItemAsync(dataItem!);
 

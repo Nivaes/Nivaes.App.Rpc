@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using MemoryPack;
+using Nivaes.Serializer;
 
 namespace Nivaes.App.Rpc.Sample;
 
-[MemoryPackable]
+[SerializeModel]
 public partial class UserDataModel
     : DataModel
 {
