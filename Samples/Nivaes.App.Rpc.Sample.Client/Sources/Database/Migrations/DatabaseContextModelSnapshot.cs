@@ -15,14 +15,28 @@ namespace Nivaes.App.Rpc.Sample.Client.Sources.Database.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.11");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
 
-            modelBuilder.Entity("Nivaes.App.RPC.Sample.UserDataModel", b =>
+            modelBuilder.Entity("Nivaes.App.Rpc.Sample.UserDataModel", b =>
                 {
                     b.Property<Guid>("IdUser")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT")
                         .HasColumnName("IdUser");
+
+                    b.Property<DateTime>("DateTimeStamp")
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("DateTimeStampTicks")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("TimeTimeStampTicks");
+
+                    b.Property<DateTime?>("DeleteDateTimeStamp")
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("DeleteDateTimeStampTicks")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("DeleteDateTimeStampTicks");
 
                     b.Property<string>("Description")
                         .HasColumnType("TEXT");
@@ -55,22 +69,17 @@ namespace Nivaes.App.Rpc.Sample.Client.Sources.Database.Migrations
                         .HasColumnType("TEXT")
                         .HasColumnName("PhoneNumber");
 
-                    b.Property<DateTime>("TimeStamp")
-                        .HasColumnType("TEXT");
-
-                    b.Property<long>("TimeStampTicks")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("TimeStampTicks");
-
                     b.HasKey("IdUser");
+
+                    b.HasIndex("DateTimeStampTicks");
+
+                    b.HasIndex("DeleteDateTimeStampTicks");
 
                     b.HasIndex("FamilyName");
 
                     b.HasIndex("GivenName");
 
                     b.HasIndex("Name");
-
-                    b.HasIndex("TimeStampTicks");
 
                     b.ToTable("Users", (string)null);
                 });

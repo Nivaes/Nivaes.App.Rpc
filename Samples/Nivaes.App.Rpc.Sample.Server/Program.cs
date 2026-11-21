@@ -1,4 +1,5 @@
 using Nivaes.App.Rpc.AspNetCore.Server.Hosting;
+using Nivaes.Serializer;
 using ProtoBuf.Grpc.Server;
 
 namespace Nivaes.App.Rpc.Sample.Server;
@@ -43,6 +44,8 @@ internal class Program
         //app.MapGrpcService<EchoService>().EnableGrpcWeb();
         //app.MapGrpcService<SyncDataService>().EnableGrpcWeb();
         app.InitializeRpcServer();
+
+        SerializerModel.Register<UserDataModel>();
 
         //app.UseRouting();
         //app.UseEndpoints(endpoints =>

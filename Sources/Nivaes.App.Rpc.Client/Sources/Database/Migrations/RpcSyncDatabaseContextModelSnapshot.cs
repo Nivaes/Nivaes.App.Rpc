@@ -7,7 +7,7 @@ using Nivaes.App.RPC.Client;
 
 #nullable disable
 
-namespace Nivaes.App.RPC.Client.Sources.Database.Migrations
+namespace Nivaes.App.Rpc.Client.Sources.Database.Migrations
 {
     [DbContext(typeof(RpcSyncDatabaseContext))]
     partial class RpcSyncDatabaseContextModelSnapshot : ModelSnapshot
@@ -15,7 +15,7 @@ namespace Nivaes.App.RPC.Client.Sources.Database.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.11");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
 
             modelBuilder.Entity("Nivaes.App.Rpc.Client.SyncSetting", b =>
                 {

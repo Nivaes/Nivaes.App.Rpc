@@ -17,17 +17,31 @@ namespace Nivaes.App.Rpc.Sample.Server.Sources.Database.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.8")
+                .HasAnnotation("ProductVersion", "10.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Nivaes.App.RPC.Sample.UserDataModel", b =>
+            modelBuilder.Entity("Nivaes.App.Rpc.Sample.UserDataModel", b =>
                 {
                     b.Property<Guid>("IdUser")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("IdUser");
+
+                    b.Property<DateTime>("DateTimeStamp")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long>("DateTimeStampTicks")
+                        .HasColumnType("bigint")
+                        .HasColumnName("DateTimeStampTicks");
+
+                    b.Property<DateTime?>("DeleteDateTimeStamp")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long>("DeleteDateTimeStampTicks")
+                        .HasColumnType("bigint")
+                        .HasColumnName("DeleteDateTimeStampTicks");
 
                     b.Property<string>("Description")
                         .HasColumnType("text");
@@ -60,22 +74,17 @@ namespace Nivaes.App.Rpc.Sample.Server.Sources.Database.Migrations
                         .HasColumnType("text")
                         .HasColumnName("PhoneNumber");
 
-                    b.Property<DateTime>("TimeStamp")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<long>("TimeStampTicks")
-                        .HasColumnType("bigint")
-                        .HasColumnName("TimeStampTicks");
-
                     b.HasKey("IdUser");
+
+                    b.HasIndex("DateTimeStampTicks");
+
+                    b.HasIndex("DeleteDateTimeStampTicks");
 
                     b.HasIndex("FamilyName");
 
                     b.HasIndex("GivenName");
 
                     b.HasIndex("Name");
-
-                    b.HasIndex("TimeStampTicks");
 
                     b.ToTable("Users", (string)null);
                 });

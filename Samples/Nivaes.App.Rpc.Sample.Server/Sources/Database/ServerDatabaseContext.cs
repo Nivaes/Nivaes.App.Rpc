@@ -72,7 +72,14 @@ public class ServerDatabaseContext : DbContext
 
             entity.Property(up => up.DateTimeStampTicks)
                 .IsRequired()
-                .HasColumnName("TimeStampTicks");
+                .HasColumnName("DateTimeStampTicks");
+
+            entity.HasIndex(up => up.DeleteDateTimeStampTicks)
+               .IsUnique(false);
+
+            entity.Property(up => up.DeleteDateTimeStampTicks)
+                .IsRequired()
+                .HasColumnName("DeleteDateTimeStampTicks");
         });
     }
 }

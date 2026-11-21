@@ -16,7 +16,16 @@ dotnet tool update --global dotnet-ef
 
 ## Database de servidor
 
-Desde Nivaes.App.RPC.Sample.Server
+Desde Nivaes.App.Rpc.Sample.Server
+
+
+Con dotnet-ef.json
+```shell
+ dotnet ef migrations add InitialCreate `
+   --output-dir Sources/Database/Migrations `
+```
+
+Obsoleto:
 
 ```shell
 dotnet ef migrations add InitialCreate `
@@ -30,6 +39,16 @@ dotnet ef migrations add InitialCreate `
 Desde Nivaes.App.Rpc.Client
 
 Crear migración
+
+Con dotnet-ef.json
+
+```shell
+ dotnet ef migrations add InitialCreate `
+   --startup-project ../Nivaes.App.Rpc.Client.Database.Tools/Nivaes.App.Rpc.Client.Database.Tools.csproj `
+   --output-dir Sources/Database/Migrations `
+```
+
+Obsoleto:
 
 ```shell
  dotnet ef migrations add InitialCreate `
@@ -60,6 +79,14 @@ Desde Nivaes.App.RPC.Sample.Client
 
 Crear migración
 
+Con dotnet-ef.json
+
+```shell
+dotnet ef migrations add InitialCreate `
+    --output-dir Sources/Database/Migrations
+```
+
+Obsoleto:
 ```shell
  dotnet ef migrations add InitialCreate `
    --project Nivaes.App.RPC.Sample.Client.csproj `

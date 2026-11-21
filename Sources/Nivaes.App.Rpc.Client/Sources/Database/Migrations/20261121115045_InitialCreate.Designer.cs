@@ -8,17 +8,17 @@ using Nivaes.App.RPC.Client;
 
 #nullable disable
 
-namespace Nivaes.App.RPC.Client.Sources.Database.Migrations
+namespace Nivaes.App.Rpc.Client.Sources.Database.Migrations
 {
     [DbContext(typeof(RpcSyncDatabaseContext))]
-    [Migration("20260827124540_InitialCreate")]
+    [Migration("20261121115045_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.11");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
 
             modelBuilder.Entity("Nivaes.App.Rpc.Client.SyncSetting", b =>
                 {

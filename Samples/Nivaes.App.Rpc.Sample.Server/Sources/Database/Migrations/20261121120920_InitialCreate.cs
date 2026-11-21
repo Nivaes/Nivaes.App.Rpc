@@ -23,13 +23,25 @@ namespace Nivaes.App.Rpc.Sample.Server.Sources.Database.Migrations
                     FamilyName = table.Column<string>(type: "text", nullable: false),
                     PhoneNumber = table.Column<string>(type: "text", nullable: true),
                     Email = table.Column<string>(type: "text", nullable: true),
-                    TimeStamp = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
-                    TimeStampTicks = table.Column<long>(type: "bigint", nullable: false)
+                    DateTimeStamp = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    DateTimeStampTicks = table.Column<long>(type: "bigint", nullable: false),
+                    DeleteDateTimeStamp = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    DeleteDateTimeStampTicks = table.Column<long>(type: "bigint", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Users", x => x.IdUser);
                 });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Users_DateTimeStampTicks",
+                table: "Users",
+                column: "DateTimeStampTicks");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Users_DeleteDateTimeStampTicks",
+                table: "Users",
+                column: "DeleteDateTimeStampTicks");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Users_FamilyName",
@@ -45,11 +57,6 @@ namespace Nivaes.App.Rpc.Sample.Server.Sources.Database.Migrations
                 name: "IX_Users_Name",
                 table: "Users",
                 column: "Name");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Users_TimeStampTicks",
-                table: "Users",
-                column: "TimeStampTicks");
         }
 
         /// <inheritdoc />

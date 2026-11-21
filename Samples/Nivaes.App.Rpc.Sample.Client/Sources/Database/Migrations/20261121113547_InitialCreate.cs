@@ -23,13 +23,20 @@ namespace Nivaes.App.Rpc.Sample.Client.Sources.Database.Migrations
                     FamilyName = table.Column<string>(type: "TEXT", nullable: false),
                     PhoneNumber = table.Column<string>(type: "TEXT", nullable: true),
                     Email = table.Column<string>(type: "TEXT", nullable: true),
-                    TimeStamp = table.Column<DateTime>(type: "TEXT", nullable: false),
-                    TimeStampTicks = table.Column<long>(type: "INTEGER", nullable: false)
+                    DateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: false),
+                    TimeTimeStampTicks = table.Column<long>(type: "INTEGER", nullable: false),
+                    DeleteDateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: true),
+                    DeleteDateTimeStampTicks = table.Column<long>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Users", x => x.IdUser);
                 });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Users_DeleteDateTimeStampTicks",
+                table: "Users",
+                column: "DeleteDateTimeStampTicks");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Users_FamilyName",
@@ -47,9 +54,9 @@ namespace Nivaes.App.Rpc.Sample.Client.Sources.Database.Migrations
                 column: "Name");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Users_TimeStampTicks",
+                name: "IX_Users_TimeTimeStampTicks",
                 table: "Users",
-                column: "TimeStampTicks");
+                column: "TimeTimeStampTicks");
         }
 
         /// <inheritdoc />

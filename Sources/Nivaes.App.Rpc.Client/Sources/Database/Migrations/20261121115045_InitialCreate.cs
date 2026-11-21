@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace Nivaes.App.RPC.Client.Sources.Database.Migrations
+namespace Nivaes.App.Rpc.Client.Sources.Database.Migrations
 {
     /// <inheritdoc />
     public partial class InitialCreate : Migration

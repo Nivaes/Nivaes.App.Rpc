@@ -1,0 +1,5 @@
+{
+  "project": "Nivaes.App.RPC.Sample.Client.csproj",
+  "context": "Nivaes.App.RPC.Sample.Client.DatabaseContext",
+  "framework": "net11.0"
+}

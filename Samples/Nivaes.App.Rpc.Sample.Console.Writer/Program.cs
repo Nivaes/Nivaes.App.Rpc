@@ -72,15 +72,14 @@ internal static class Program
                 Email = contact.Email,
                 PhoneNumber = contact.TelephoneNumber
             };
-       
+
             await db.Users.AddAsync(user);
             await db.SaveChangesAsync();
 
             Console.WriteLine($"Write object {user.IdUser} <-> {user.Identification}");
 
             //Console.ReadLine();
-        
-        }
 
+        }
     }
 }

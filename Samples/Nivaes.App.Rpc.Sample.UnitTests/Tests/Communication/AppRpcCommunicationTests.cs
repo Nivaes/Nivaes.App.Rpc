@@ -1,7 +1,10 @@
 ﻿using System.Net;
+using Aspire.Hosting.ApplicationModel;
 using AutoFixture.Xunit3;
+using Google.Protobuf.WellKnownTypes;
 using Grpc.Core;
 using Microsoft.AspNetCore.Components.Web;
+using Microsoft.Testing.Platform.Services;
 using Nivaes.App.Rpc.Sample;
 using Nivaes.DataTestGenerator;
 using Nivaes.Serializer;
@@ -18,7 +21,8 @@ namespace Nivaes.App.Rpc.Sample.Tests
         {
             this.fixture = fixture;
             this.output = output;
-       
+
+            SerializerModel.Register<UserDataModel>();
         }
 
         [Fact]
@@ -166,13 +170,31 @@ namespace Nivaes.App.Rpc.Sample.Tests
                 }
             }
             var items = GetUsers();
-          
-            await syncDataService.SendData(items,
-                  new ProtoBuf.Grpc.CallContext(
-                    new CallOptions(
-                        headers: new Metadata { { "IdTenant", "12" }, { "IdClient", "1" } },
-                        //credentials: 
-                        cancellationToken: fixture.CancellationToken)));
+
+            try
+            {
+                await syncDataService.SendData(items,
+                      new ProtoBuf.Grpc.CallContext(
+                        new CallOptions(
+                            headers: new Metadata { { "IdTenant", "12" }, { "IdClient", "1" } },
+                            //credentials: 
+                            cancellationToken: fixture.CancellationToken)));
+            }
+            catch (RpcException ex)
+            {
+                output.WriteLine($"gRPC: {ex.StatusCode}: {ex.Status.Detail}");
+
+                var loggerService = fixture.App!.Services
+                    .GetRequiredService<ResourceLoggerService>();
+
+                await foreach (var batch in loggerService.GetAllAsync("RpcSampleSerice"))
+                {
+                    foreach (var line in batch)
+                        output.WriteLine(line.Content);
+                }
+
+                throw;
+            }
         }
     
         [Fact]
