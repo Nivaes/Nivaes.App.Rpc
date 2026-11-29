@@ -3,9 +3,6 @@
     "version": "11.0.100",
     "rollForward": "latestMajor"
   },
-  "msbuild-sdks": {
-    "Aspire.AppHost.Sdk": "17.0.0"
-  },
   "test": {
     "runner": "Microsoft.Testing.Platform"
   }

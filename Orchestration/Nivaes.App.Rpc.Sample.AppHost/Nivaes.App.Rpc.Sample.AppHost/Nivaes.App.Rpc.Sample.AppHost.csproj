@@ -1,4 +1,4 @@
-﻿<Project Sdk="Aspire.AppHost.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<OutputType>Exe</OutputType>
@@ -12,17 +12,11 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<PackageReference Include="Aspire.Hosting.AppHost" />
+		<PackageReference Include="Aspire.Hosting.Dotnet" />
 		<PackageReference Include="Aspire.Hosting.MongoDB" />
 		<PackageReference Include="Aspire.Hosting.PostgreSQL" />
 		<PackageReference Include="CommunityToolkit.Aspire.Hosting.MongoDB.Extensions" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<ProjectReference Include="..\..\..\Samples\Nivaes.App.Rpc.Sample.Console.Read\Nivaes.App.Rpc.Sample.Console.Reader.csproj" />
-		<ProjectReference Include="..\..\..\Samples\Nivaes.App.Rpc.Sample.Console.Writer\Nivaes.App.Rpc.Sample.Console.Writer.csproj" />
-		<ProjectReference Include="..\..\..\Samples\Nivaes.App.Rpc.Sample.Console\Nivaes.App.Rpc.Sample.Console.csproj" />
-		<ProjectReference Include="..\..\..\Samples\Nivaes.App.Rpc.Sample.Server\Nivaes.App.Rpc.Sample.Server.csproj" />
-		<ProjectReference Include="..\..\..\Samples\Nivaes.App.Rpc.Sample.Worker\Nivaes.App.Rpc.Sample.Worker.csproj" />
 	</ItemGroup>
 
 </Project>
