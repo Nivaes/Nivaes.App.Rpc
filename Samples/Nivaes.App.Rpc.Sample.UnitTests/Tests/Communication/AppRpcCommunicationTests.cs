@@ -6,6 +6,7 @@ using Grpc.Core;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Testing.Platform.Services;
 using Nivaes.App.Rpc.Sample;
+using Nivaes.App.Rpc.Protocol;
 using Nivaes.DataTestGenerator;
 using Nivaes.Serializer;
 
@@ -44,17 +45,17 @@ namespace Nivaes.App.Rpc.Sample.Tests
         {
             var ct = CancellationToken.None;
 
-            var echoService = fixture.CreateGrpcService<IEchoService>();
+            var echoService = fixture.CreateEchoService();
 
-            var messageEcho = await echoService.Echo(message);
+            var messageEcho = await echoService.EchoAsync(new EchoRequest { Message = message });
 
-            messageEcho.ShouldBe(message);
+            messageEcho.Message.ShouldBe(message);
         }
          
         [Fact]
         public async Task ApiRpc_Communication_SyncData_Test()
         {
-            var syncDataService = fixture.CreateGrpcService<ISyncDataService>();
+            var syncDataService = fixture.CreateSyncDataService();
 
             async IAsyncEnumerable<SyncData> GetUsers()
             {
@@ -84,14 +85,9 @@ namespace Nivaes.App.Rpc.Sample.Tests
             }
             var items = GetUsers();
 
-            await syncDataService.SendData(items,
-                  new ProtoBuf.Grpc.CallContext(
-                    new CallOptions(
-                        headers: new Metadata { { "IdTenant", "10" }, { "IdClient", "1" } },
-                        //credentials: 
-                        cancellationToken: fixture.CancellationToken)));
+            await syncDataService.SendData(items, 10, 1, fixture.CancellationToken);
 
-            var requestGet = new SyncDataRequest
+            var requestGet = new SyncDataRequestMessage
             {
                 IdTenant = 10,
                 IdClient = 1,
@@ -113,11 +109,11 @@ namespace Nivaes.App.Rpc.Sample.Tests
         [Fact]
         public async Task ApiRpc_Communication_Connection_SyncData_Test()
         {
-            var syncDataService = fixture.CreateGrpcService<ISyncDataService>();
+            var syncDataService = fixture.CreateSyncDataService();
 
             var connectionTask = Task.Run(async() =>
             {
-                var requestSend = new SyncConnectionRequest
+                var requestSend = new SyncConnectionRequestMessage
                 {
                     IdClient = 1
                 };
@@ -173,12 +169,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
 
             try
             {
-                await syncDataService.SendData(items,
-                      new ProtoBuf.Grpc.CallContext(
-                        new CallOptions(
-                            headers: new Metadata { { "IdTenant", "12" }, { "IdClient", "1" } },
-                            //credentials: 
-                            cancellationToken: fixture.CancellationToken)));
+                await syncDataService.SendData(items, 12, 1, fixture.CancellationToken);
             }
             catch (RpcException ex)
             {
@@ -200,11 +191,11 @@ namespace Nivaes.App.Rpc.Sample.Tests
         [Fact]
         public async Task ApiRpc_Communication_Multi_Connection_SyncData_Test()
         {
-            var syncDataService = fixture.CreateGrpcService<ISyncDataService>();
+            var syncDataService = fixture.CreateSyncDataService();
 
             async Task Connection(int i)
             {
-                var requestSend = new SyncConnectionRequest
+                var requestSend = new SyncConnectionRequestMessage
                 {
                     IdClient = i
                 };
@@ -272,11 +263,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
                 }
             }
             var items = GetUsers();
-            await syncDataService.SendData(items, 
-                new ProtoBuf.Grpc.CallContext(
-                    new CallOptions(
-                        headers: new Metadata { { "IdTenant", "13" }, { "IdClient", "1" } },
-                        cancellationToken: fixture.CancellationToken)));
+            await syncDataService.SendData(items, 13, 1, fixture.CancellationToken);
         }
     }
 }

@@ -1,6 +1,5 @@
 using Nivaes.App.Rpc.AspNetCore.Server.Hosting;
 using Nivaes.Serializer;
-using ProtoBuf.Grpc.Server;
 
 namespace Nivaes.App.Rpc.Sample.Server;
 
@@ -27,7 +26,6 @@ internal class Program
 
         // Add services to the container.
         //builder.Services.AddGrpc();
-        //builder.Services.AddCodeFirstGrpc();
         //builder.Services.AddHealthChecks();
         builder.AddRpcService(mongoConnectionName: "DbAppMongo");
 

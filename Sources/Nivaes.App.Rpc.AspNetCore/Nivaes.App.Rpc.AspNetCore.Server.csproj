@@ -24,7 +24,6 @@
 		<PackageReference Include="Aspire.MongoDB.Driver" />
 		<PackageReference Include="Grpc.AspNetCore.Server" />
 		<PackageReference Include="Grpc.AspNetCore.Web" />
-		<PackageReference Include="protobuf-net.Grpc.AspNetCore" />
 	</ItemGroup>
 
 	<ItemGroup>

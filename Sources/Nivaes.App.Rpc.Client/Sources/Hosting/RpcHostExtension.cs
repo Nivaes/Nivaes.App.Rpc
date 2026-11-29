@@ -6,7 +6,6 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Nivaes.App.Rpc.Client.RpcSyncData;
 using Nivaes.App.RPC.Client;
-using ProtoBuf.Grpc.Client;
 
 namespace Nivaes.App.Rpc.Client.Hosting
 {
@@ -53,7 +52,7 @@ namespace Nivaes.App.Rpc.Client.Hosting
             {
                 var channel = sp.GetRequiredService<GrpcChannel>();
 
-                return channel.CreateGrpcService<ISyncDataService>();
+                return new GrpcSyncDataServiceClient(channel);
             });
 
             builder.Services.AddSingleton<RpcSyncDataSignal>();

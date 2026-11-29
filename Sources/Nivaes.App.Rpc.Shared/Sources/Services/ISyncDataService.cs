@@ -1,16 +1,12 @@
-using System.ServiceModel;
-using Grpc.Core;
-using ProtoBuf.Grpc;
-using ProtoBuf.Grpc.Configuration;
+using Nivaes.App.Rpc.Protocol;
 
 namespace Nivaes.App.Rpc;
 
-[Service("rpc.sync.data")]
 public interface ISyncDataService
 {
-    IAsyncEnumerable<SyncData> Connect(SyncConnectionRequest request, CallContext context = default);
+    IAsyncEnumerable<SyncData> Connect(SyncConnectionRequestMessage request, CancellationToken cancellationToken = default);
 
-    IAsyncEnumerable<SyncData> GetData(SyncDataRequest request, CallContext context = default);
+    IAsyncEnumerable<SyncData> GetData(SyncDataRequestMessage request, CancellationToken cancellationToken = default);
 
-    ValueTask<SyncDataResult> SendData(IAsyncEnumerable<SyncData> datas, CallContext context = default);
+    Task<SyncDataResultMessage> SendData(IAsyncEnumerable<SyncData> datas, int idTenant, int idClient, CancellationToken cancellationToken = default);
 }

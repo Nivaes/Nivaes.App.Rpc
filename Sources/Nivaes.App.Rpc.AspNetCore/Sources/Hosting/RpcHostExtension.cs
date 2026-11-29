@@ -1,10 +1,10 @@
 ﻿using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization;
 using MongoDB.Bson.Serialization.Serializers;
-using ProtoBuf.Grpc.Server;
 
 namespace Nivaes.App.Rpc.AspNetCore.Server.Hosting
 {
@@ -15,7 +15,7 @@ namespace Nivaes.App.Rpc.AspNetCore.Server.Hosting
         public static IHostApplicationBuilder AddRpcService(this IHostApplicationBuilder builder, string mongoConnectionName)  
         {
             builder.AddMongoDBClient(connectionName: mongoConnectionName);
-            builder.Services.AddCodeFirstGrpc();
+            builder.Services.AddGrpc();
 
             return builder;
         }

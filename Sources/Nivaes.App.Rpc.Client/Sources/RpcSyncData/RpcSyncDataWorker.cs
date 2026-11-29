@@ -6,8 +6,8 @@ using Microsoft.Extensions.Logging;
 using Nivaes.App.Rpc.Client;
 using Nivaes.App.Rpc.Client.RpcSyncData;
 using Nivaes.App.RPC.Client;
+using Nivaes.App.Rpc.Protocol;
 using Nivaes.Serializer;
-using ProtoBuf.Grpc;
 
 namespace Nivaes.App.Rpc;
 
@@ -81,12 +81,11 @@ internal class RpcSyncDataWorker<TContext>(
 
             var syncDatas = SyncGetDatas(cancellationToken);
 
-            await syncDataService.SendData(syncDatas, new CallContext(
-                    new CallOptions(
-                        headers: new Metadata {
-                            { "IdTenant", clientConfiguration.IdTenant.ToString() }, 
-                            { "IdClient", clientConfiguration.IdClient.ToString() } },
-                        cancellationToken: cancellationToken)));
+            await syncDataService.SendData(
+                syncDatas,
+                clientConfiguration.IdTenant,
+                clientConfiguration.IdClient,
+                cancellationToken);
         }
         catch (Exception ex)
         {
@@ -131,7 +130,7 @@ internal class RpcSyncDataWorker<TContext>(
     {
         logger.LogDebug("Rpc RpcSyncDataWorker.ReadDatas.");
 
-        var rquest = new SyncDataRequest
+        var rquest = new SyncDataRequestMessage
         {
             IdTenant = clientConfiguration.IdTenant,
             IdClient = clientConfiguration.IdClient,
@@ -160,7 +159,7 @@ internal class RpcSyncDataWorker<TContext>(
     private async Task ReceiverDatas(CancellationToken cancellationToken)
     {
         logger.LogDebug("Rpc RpcSyncDataWorker.ReceiverDatas.");
-        var requestSend = new SyncConnectionRequest
+        var requestSend = new SyncConnectionRequestMessage
         {
             IdClient = clientConfiguration.IdClient
         };

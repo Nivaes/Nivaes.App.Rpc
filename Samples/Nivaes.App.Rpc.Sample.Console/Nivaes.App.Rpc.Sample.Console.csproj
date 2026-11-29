@@ -23,7 +23,6 @@
 	<ItemGroup>	
 		<PackageReference Include="Grpc.Net.Client.Web" />
 		<PackageReference Include="Grpc.Net.Client" />
-		<PackageReference Include="protobuf-net.Grpc" />
 		
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Tasks">
 			<PrivateAssets>all</PrivateAssets>

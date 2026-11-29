@@ -26,9 +26,18 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<PackageReference Include="Google.Protobuf" />
+		<PackageReference Include="Grpc.Core.Api" />
+		<PackageReference Include="Grpc.Tools">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
 		<PackageReference Include="Nivaes.Extensions" />
 		<PackageReference Include="Nivaes.Serializer" />
-		<PackageReference Include="protobuf-net.Grpc" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Protobuf Include="Protos\rpc.proto" GrpcServices="Both" />
 	</ItemGroup>
 
 	<ItemGroup>

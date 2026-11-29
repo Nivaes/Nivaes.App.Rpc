@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package nivaes.app.rpc.v1;
+
+option csharp_namespace = "Nivaes.App.Rpc.Protocol";
+
+service EchoService {
+  rpc Echo (EchoRequest) returns (EchoReply);
+}
+
+service SyncDataService {
+  rpc Connect (SyncConnectionRequestMessage) returns (stream SyncDataMessage);
+  rpc GetData (SyncDataRequestMessage) returns (stream SyncDataMessage);
+  rpc SendData (stream SyncDataMessage) returns (SyncDataResultMessage);
+}
+
+message EchoRequest {
+  string message = 1;
+}
+
+message EchoReply {
+  string message = 1;
+}
+
+message SyncDataMessage {
+  string id = 1;
+  string entity_type = 2;
+  bytes data = 3;
+  int64 time_stamp_ticks = 4;
+}
+
+message SyncDataRequestMessage {
+  int32 id_tenant = 1;
+  int32 id_client = 2;
+  int32 id_channel = 3;
+  int64 last_timestamp_ticks = 4;
+}
+
+message SyncConnectionRequestMessage {
+  int32 id_client = 1;
+  int32 id_channel = 2;
+}
+
+message SyncDataResultMessage {
+  bool success = 1;
+}

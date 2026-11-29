@@ -1,21 +1,26 @@
 using System.Collections.Concurrent;
 using System.Runtime.CompilerServices;
 using System.Threading.Channels;
+using Google.Protobuf;
+using Grpc.Core;
 using Microsoft.Extensions.Logging;
 using MongoDB.Driver;
+using Nivaes.App.Rpc.Protocol;
 using Nivaes.Serializer;
-using ProtoBuf.Grpc;
 
 namespace Nivaes.App.Rpc.AspNetCore.Server;
 
 internal sealed class SyncDataService(IMongoClient mongoClient, ILogger<SyncDataService> logger)
-    : ISyncDataService
+    : global::Nivaes.App.Rpc.Protocol.SyncDataService.SyncDataServiceBase
 {
     private const string CollectionName = "Items";
     private static readonly ConcurrentDictionary<int, Channel<SyncData>> Connections = new();
 
     #region Connect
-    IAsyncEnumerable<SyncData> ISyncDataService.Connect(SyncConnectionRequest request, CallContext context)
+    public override async Task Connect(
+        SyncConnectionRequestMessage request,
+        IServerStreamWriter<SyncDataMessage> responseStream,
+        ServerCallContext context)
     {
         logger.LogDebug("Rpc connect");
 
@@ -25,33 +30,19 @@ internal sealed class SyncDataService(IMongoClient mongoClient, ILogger<SyncData
 
         try
         {
-            var stream = ReadMessages(channel.Reader, context.CancellationToken);
-
-            //context.CancellationToken.Register(() =>
-            //{
-            //    channel.Writer.TryComplete();
-
-            //    Connections.TryRemove(request.IdClient, out _);
-
-            //    logger.LogInformation("Connection closed: {ClientId}", request.IdClient);
-            //});
-
-            return new CleanupAsyncEnumerable<SyncData>(
-                  stream,
-                  () =>
-                  {
-                      Connections.TryRemove(request.IdClient, out _);
-
-                      logger.LogInformation("Connection closed: {ClientId}", request.IdClient);
-
-                      return ValueTask.CompletedTask;
-                  });
+            await foreach (var message in ReadMessages(channel.Reader, context.CancellationToken))
+            {
+                await responseStream.WriteAsync(ToMessage(message));
+            }
         }
-        catch (InvalidOperationException) when (context.CancellationToken.IsCancellationRequested)
+        catch (OperationCanceledException) when (context.CancellationToken.IsCancellationRequested)
         {
             logger.LogDebug("Rpc connect cancelled");
-
-            return new List<SyncData>().ToAsyncEnumerable();
+        }
+        finally
+        {
+            Connections.TryRemove(request.IdClient, out _);
+            logger.LogInformation("Connection closed: {ClientId}", request.IdClient);
         }
     }
 
@@ -65,7 +56,10 @@ internal sealed class SyncDataService(IMongoClient mongoClient, ILogger<SyncData
     }
     #endregion
 
-    async IAsyncEnumerable<SyncData> ISyncDataService.GetData(SyncDataRequest request, CallContext context)
+    public override async Task GetData(
+        SyncDataRequestMessage request,
+        IServerStreamWriter<SyncDataMessage> responseStream,
+        ServerCallContext context)
     {
         logger.LogDebug("Rpc GetData");
 
@@ -91,41 +85,35 @@ internal sealed class SyncDataService(IMongoClient mongoClient, ILogger<SyncData
                 var type = syncData.DataItem!.GetType();
                 var data = SerializerModel.Serialize(type, syncData.DataItem);
 
-                yield return new SyncData
+                await responseStream.WriteAsync(ToMessage(new SyncData
                 {
                     Id = syncData.Id,
                     EntityType = type.FullName!,
                     Data = data.ToArray(),
                     TimeStampTicks = syncData.TimeStampTicks
-                };
+                }));
             }
         }
     }
 
-    private async IAsyncEnumerable<SyncData> Producer(CallContext ctx)
-    {
-        yield break;
-    }
-
-    private async ValueTask Consumer(IAsyncEnumerable<SyncData> source, CallContext ctx)
-    {
-    }
-
-    async ValueTask<SyncDataResult> ISyncDataService.SendData(IAsyncEnumerable<SyncData> datas, CallContext context)
+    public override async Task<SyncDataResultMessage> SendData(
+        IAsyncStreamReader<SyncDataMessage> datas,
+        ServerCallContext context)
     {
         logger.LogDebug("Rpc SendData");
 
-        var headers = context.ServerCallContext?.RequestHeaders;
-        var idTenant = int.Parse(headers!.FirstOrDefault(x => x.Key == "idtenant")!.Value!);
-        var idUser = int.Parse(headers!.FirstOrDefault(x => x.Key == "idclient")!.Value!);
+        var headers = context.RequestHeaders;
+        var idTenant = int.Parse(headers.FirstOrDefault(x => x.Key == "idtenant")!.Value!);
+        var idUser = int.Parse(headers.FirstOrDefault(x => x.Key == "idclient")!.Value!);
 
         var database = mongoClient.GetDatabase($"Db-{idTenant}");
         var collection = database.GetCollection<MongoDocument>(CollectionName);
 
         try
         {
-            await foreach (var item in datas.WithCancellation(context.CancellationToken))
+            while (await datas.MoveNext(context.CancellationToken))
             {
+                var item = FromMessage(datas.Current);
                 logger.LogTrace($"Send item(SendData):{item.Id}");
 
                 if (!Singleton<RpcDataModelsTypeContainer>.Instance.RpcDataModelsType.TryGetValue(item.EntityType, out var syncDataType))
@@ -158,17 +146,33 @@ internal sealed class SyncDataService(IMongoClient mongoClient, ILogger<SyncData
         }
         catch (OperationCanceledException) when (context.CancellationToken.IsCancellationRequested)
         {
-            return new SyncDataResult
+            return new SyncDataResultMessage
             {
                 Success = false
             };
         }
 
-        return new SyncDataResult
+        return new SyncDataResultMessage
         {
             Success = true
         };
     }
+
+    private static SyncDataMessage ToMessage(SyncData data) => new()
+    {
+        Id = data.Id.ToString("D"),
+        EntityType = data.EntityType,
+        Data = ByteString.CopyFrom(data.Data),
+        TimeStampTicks = data.TimeStampTicks
+    };
+
+    private static SyncData FromMessage(SyncDataMessage data) => new()
+    {
+        Id = Guid.Parse(data.Id),
+        EntityType = data.EntityType,
+        Data = data.Data.ToByteArray(),
+        TimeStampTicks = data.TimeStampTicks
+    };
 }
 
 

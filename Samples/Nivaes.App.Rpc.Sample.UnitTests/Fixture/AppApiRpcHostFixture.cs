@@ -3,7 +3,8 @@ using Aspire.Hosting.Testing;
 using Grpc.Net.Client;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using ProtoBuf.Grpc.Client;
+using Nivaes.App.Rpc.Client.RpcSyncData;
+using Nivaes.App.Rpc.Protocol;
 
 namespace Nivaes.App.Rpc.Sample.Tests
 {
@@ -74,14 +75,22 @@ namespace Nivaes.App.Rpc.Sample.Tests
             return App!.CreateHttpClient("RpcSampleSerice");
         }
 
-        public TService CreateGrpcService<TService>()
-            where TService : class
+        public EchoService.EchoServiceClient CreateEchoService()
         {
             var httpClient = App!.CreateHttpClient("RpcSampleSerice", "grpc");
 
             var channel = GrpcChannel.ForAddress(httpClient.BaseAddress!);
 
-            return channel.CreateGrpcService<TService>();
+            return new EchoService.EchoServiceClient(channel);
+        }
+
+        public ISyncDataService CreateSyncDataService()
+        {
+            var httpClient = App!.CreateHttpClient("RpcSampleSerice", "grpc");
+
+            var channel = GrpcChannel.ForAddress(httpClient.BaseAddress!);
+
+            return new GrpcSyncDataServiceClient(channel);
         }
 
         public async ValueTask DisposeAsync()
