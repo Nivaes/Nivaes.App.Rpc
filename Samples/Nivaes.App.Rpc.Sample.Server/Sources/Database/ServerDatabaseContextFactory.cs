@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
+using Microsoft.Extensions.Configuration;
 using Nivaes.App.Rpc.Sample.Server;
 
 namespace Nivaes.App.Rpc.Sample.Client;
@@ -9,10 +10,19 @@ public class ServerDatabaseContextFactory
 {
     public ServerDatabaseContext CreateDbContext(string[] args)
     {
+        var configuration = new ConfigurationBuilder()
+            .SetBasePath(Directory.GetCurrentDirectory())
+            .AddJsonFile("appsettings.json", optional: true)
+            .AddEnvironmentVariables()
+            .Build();
+
+        var connectionString = configuration.GetConnectionString("DbAppSample")
+            ?? throw new InvalidOperationException("Connection string 'DbAppSample' is not configured.");
+
         var optionsBuilder = new DbContextOptionsBuilder<ServerDatabaseContext>();
 
         optionsBuilder.UseNpgsql(
-           "Host=localhost;Port=5432;Database=api;Username=postgres;Password=postgres",
+           connectionString,
                b => b.MigrationsAssembly(typeof(ServerDatabaseContextFactory).Assembly.FullName));
 
         return new ServerDatabaseContext(optionsBuilder.Options);

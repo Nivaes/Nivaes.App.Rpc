@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Nivaes.App.Rpc.AspNetCore.Server.Hosting;
 using Nivaes.Serializer;
 
@@ -11,16 +12,9 @@ internal class Program
 
         builder.AddServiceDefaults();
 
-        //builder.AddNpgsqlDbContext<ServerDatabaseContext>("DbAppSample",
-        //           settings => { },
-        //           options =>
-        //           {
-        //               options.UseNpgsql(o =>
-        //               {
-        //                   o.EnableRetryOnFailure();
-        //               })
-        //               .LogTo(Console.WriteLine);
-        //           });
+        builder.AddNpgsqlDbContext<ServerDatabaseContext>(
+            "DbAppSample",
+            configureDbContextOptions: options => options.UseNpgsql(npgsql => npgsql.EnableRetryOnFailure()));
 
         //builder.AddMongoDBClient(connectionName: "DbAppMongo");
 
@@ -35,8 +29,6 @@ internal class Program
         //]);
 
         var app = builder.Build();
-
-        //await app.InitializeLoadDatatest();
 
         // Configure the HTTP request pipeline.
         //app.MapGrpcService<EchoService>().EnableGrpcWeb();

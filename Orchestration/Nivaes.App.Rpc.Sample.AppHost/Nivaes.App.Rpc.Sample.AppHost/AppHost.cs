@@ -1,11 +1,11 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
 #region Database
-//var postgres = builder.AddPostgres("RpcPostgres", port: 5432)
-//                      .WithLifetime(ContainerLifetime.Persistent)
-//                      .WithDataVolume()
-//                      .WithPgAdmin();
-//var serverDb = postgres.AddDatabase("DbAppSample");
+var postgres = builder.AddPostgres("RpcPostgres", port: 5432)
+                      .WithLifetime(ContainerLifetime.Persistent)
+                      .WithDataVolume()
+                      .WithPgAdmin();
+var serverDb = postgres.AddDatabase("DbAppSample");
 
 var dbMongo = builder.AddMongoDB("RpcMongoDB")
                 .WithLifetime(ContainerLifetime.Persistent)
@@ -22,10 +22,18 @@ var appWebApi = builder.AddDotnetProject(
                     Path.Combine("..", "..", "..", "Samples", "Nivaes.App.Rpc.Sample.Server", "Nivaes.App.Rpc.Sample.Server.csproj"))
                 .WithHttpsEndpoint(name: "grpc")
                 .WithHttpHealthCheck("/health")
-                //.WithReference(serverDb)
-                //.WaitFor(serverDb)
+                .WithReference(serverDb)
+                .WaitFor(serverDb)
                 .WithReference(mongoDb)
                 .WaitFor(mongoDb);
+
+var serverDbMigrations = appWebApi
+                .AddEFMigrations("RpcSampleServerDbMigrations", "Nivaes.App.Rpc.Sample.Server.ServerDatabaseContext")
+                .WithReference(serverDb)
+                .WaitFor(serverDb)
+                .RunDatabaseUpdateOnStart();
+
+appWebApi.WaitForCompletion(serverDbMigrations);
 #endregion
 
 #region Clients
