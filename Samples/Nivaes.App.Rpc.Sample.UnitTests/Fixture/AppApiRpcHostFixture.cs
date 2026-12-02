@@ -41,7 +41,11 @@ namespace Nivaes.App.Rpc.Sample.Tests
 
             AppHost.Services.ConfigureHttpClientDefaults(clientBuilder =>
             {
-                clientBuilder.AddStandardResilienceHandler();
+                clientBuilder.AddStandardResilienceHandler(options =>
+                {
+                    options.AttemptTimeout.Timeout = TimeSpan.FromSeconds(15);
+                    options.TotalRequestTimeout.Timeout = DefaultTimeout;
+                });
             });
 
             App = await AppHost.BuildAsync(CancellationToken)
