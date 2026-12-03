@@ -5,6 +5,7 @@ using Microsoft.Extensions.Logging;
 using Nivaes.App.Rpc.Client.Hosting;
 using Nivaes.App.Rpc.Sample.Client;
 using Nivaes.DataTestGenerator;
+using Nivaes.Serializer;
 
 namespace Nivaes.App.Rpc.Sample;
 
@@ -26,6 +27,7 @@ internal static class Program
             optionAction.UseSqlite($"Data Source={databasePath}");
         });
 
+        SerializerModel.Register<UserDataModel>();
         Nivaes.App.Rpc.Sample.GeneratedRegisterRpcDataModelsExtensions.RegisterRpcDataModelsActions();
 
         using var host = builder.Build();

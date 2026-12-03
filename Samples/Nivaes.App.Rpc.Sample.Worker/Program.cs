@@ -3,9 +3,11 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Nivaes.App.Rpc.Client.Hosting;
+using Nivaes.App.Rpc.Sample;
 using Nivaes.App.Rpc.Sample.Client;
 using Nivaes.App.Rpc.Sample.Worker;
 using Nivaes.DataTestGenerator;
+using Nivaes.Serializer;
 
 var builder = Host.CreateApplicationBuilder(args);
 
@@ -23,6 +25,7 @@ builder.AddRpcClient<DatabaseContext>(new Uri(url!), idTenant: 100, idClient: 4,
 
 builder.Services.AddHostedService<Worker>();
 
+SerializerModel.Register<UserDataModel>();
 Nivaes.App.Rpc.Sample.GeneratedRegisterRpcDataModelsExtensions.RegisterRpcDataModelsActions();
 
 builder.AddServiceDefaults();

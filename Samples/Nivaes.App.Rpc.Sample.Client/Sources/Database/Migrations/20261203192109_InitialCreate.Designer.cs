@@ -8,10 +8,10 @@ using Nivaes.App.Rpc.Sample.Client;
 
 #nullable disable
 
-namespace Nivaes.App.Rpc.Sample.Client.Sources.Database.Migrations
+namespace Nivaes.App.RPC.Sample.Client.Sources.Database.Migrations
 {
     [DbContext(typeof(DatabaseContext))]
-    [Migration("20261121113547_InitialCreate")]
+    [Migration("20261203192109_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -32,12 +32,12 @@ namespace Nivaes.App.Rpc.Sample.Client.Sources.Database.Migrations
 
                     b.Property<long>("DateTimeStampTicks")
                         .HasColumnType("INTEGER")
-                        .HasColumnName("TimeTimeStampTicks");
+                        .HasColumnName("DateTimeStampTicks");
 
                     b.Property<DateTime?>("DeleteDateTimeStamp")
                         .HasColumnType("TEXT");
 
-                    b.Property<long>("DeleteDateTimeStampTicks")
+                    b.Property<long?>("DeleteDateTimeStampTicks")
                         .HasColumnType("INTEGER")
                         .HasColumnName("DeleteDateTimeStampTicks");
 

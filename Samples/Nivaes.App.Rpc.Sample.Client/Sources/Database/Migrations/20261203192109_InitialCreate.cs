@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace Nivaes.App.Rpc.Sample.Client.Sources.Database.Migrations
+namespace Nivaes.App.RPC.Sample.Client.Sources.Database.Migrations
 {
     /// <inheritdoc />
     public partial class InitialCreate : Migration
@@ -24,14 +24,19 @@ namespace Nivaes.App.Rpc.Sample.Client.Sources.Database.Migrations
                     PhoneNumber = table.Column<string>(type: "TEXT", nullable: true),
                     Email = table.Column<string>(type: "TEXT", nullable: true),
                     DateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: false),
-                    TimeTimeStampTicks = table.Column<long>(type: "INTEGER", nullable: false),
+                    DateTimeStampTicks = table.Column<long>(type: "INTEGER", nullable: false),
                     DeleteDateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: true),
-                    DeleteDateTimeStampTicks = table.Column<long>(type: "INTEGER", nullable: false)
+                    DeleteDateTimeStampTicks = table.Column<long>(type: "INTEGER", nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Users", x => x.IdUser);
                 });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Users_DateTimeStampTicks",
+                table: "Users",
+                column: "DateTimeStampTicks");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Users_DeleteDateTimeStampTicks",
@@ -52,11 +57,6 @@ namespace Nivaes.App.Rpc.Sample.Client.Sources.Database.Migrations
                 name: "IX_Users_Name",
                 table: "Users",
                 column: "Name");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Users_TimeTimeStampTicks",
-                table: "Users",
-                column: "TimeTimeStampTicks");
         }
 
         /// <inheritdoc />

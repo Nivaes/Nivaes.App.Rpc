@@ -7,7 +7,7 @@ using Nivaes.App.Rpc.Sample.Client;
 
 #nullable disable
 
-namespace Nivaes.App.Rpc.Sample.Client.Sources.Database.Migrations
+namespace Nivaes.App.RPC.Sample.Client.Sources.Database.Migrations
 {
     [DbContext(typeof(DatabaseContext))]
     partial class DatabaseContextModelSnapshot : ModelSnapshot
@@ -29,12 +29,12 @@ namespace Nivaes.App.Rpc.Sample.Client.Sources.Database.Migrations
 
                     b.Property<long>("DateTimeStampTicks")
                         .HasColumnType("INTEGER")
-                        .HasColumnName("TimeTimeStampTicks");
+                        .HasColumnName("DateTimeStampTicks");
 
                     b.Property<DateTime?>("DeleteDateTimeStamp")
                         .HasColumnType("TEXT");
 
-                    b.Property<long>("DeleteDateTimeStampTicks")
+                    b.Property<long?>("DeleteDateTimeStampTicks")
                         .HasColumnType("INTEGER")
                         .HasColumnName("DeleteDateTimeStampTicks");
 

@@ -44,7 +44,7 @@ Con dotnet-ef.json
 
 ```shell
  dotnet ef migrations add InitialCreate `
-   --startup-project ../Nivaes.App.Rpc.Client.Database.Tools/Nivaes.App.Rpc.Client.Database.Tools.csproj `
+   --project Nivaes.App.Rpc.Client.csproj `
    --output-dir Sources/Database/Migrations `
 ```
 
