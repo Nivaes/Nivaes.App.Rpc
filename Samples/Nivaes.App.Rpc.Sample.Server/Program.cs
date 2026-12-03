@@ -20,7 +20,8 @@ internal class Program
 
         // Add services to the container.
         //builder.Services.AddGrpc();
-        //builder.Services.AddHealthChecks();
+        builder.Services.AddHealthChecks();
+
         builder.AddRpcService(mongoConnectionName: "DbAppMongo");
 
         Nivaes.App.Rpc.Sample.GeneratedRegisterRpcDataModelsExtensions.RegisterRpcDataModelsActions();
@@ -45,6 +46,8 @@ internal class Program
 
         //app.MapGet("/test", () => "Communication with gRPC endpoints must be made through a gRPC client. To learn how to create a client, visit: https://go.microsoft.com/fwlink/?linkid=2086909");
         //app.MapGet("/test", () => "OK");
+
+        app.MapHealthChecks("/health");
 
         app.MapDefaultEndpoints();
 
