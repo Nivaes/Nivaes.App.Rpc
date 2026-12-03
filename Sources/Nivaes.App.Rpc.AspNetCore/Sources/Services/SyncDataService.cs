@@ -117,12 +117,6 @@ internal sealed class SyncDataService(IMongoClient mongoClient, ILogger<SyncData
                 var item = FromMessage(datas.Current);
                 logger.LogTrace($"Send item(SendData):{item.Id}");
 
-                //if (!Singleton<RpcDataModelsTypeContainer>.Instance.RpcDataModelsType.TryGetValue(item.EntityType, out var syncDataType))
-                //{
-                //    logger.LogError($"The type {item.EntityType} not register.");
-                //    continue;
-                //}
-
                 await Task.WhenAll(
                     Task.Run(async () =>
                     {

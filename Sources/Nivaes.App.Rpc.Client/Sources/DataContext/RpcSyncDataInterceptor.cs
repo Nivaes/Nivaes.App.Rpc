@@ -160,7 +160,7 @@ namespace Nivaes.App.Rpc.Client
             item.DateTimeStampTicks = DateTime.UtcNow.Ticks;
 
             var entityType = SerializerModel.GetIdClass(item.GetType());
-            var itemData = SerializerModel.Serialize(item.GetType(), item);
+            var itemData = SerializerModel.Serialize(entityType, item);
 
             return new SyncData
             {
