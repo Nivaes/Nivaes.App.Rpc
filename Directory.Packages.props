@@ -1,13 +1,13 @@
 <Project>
   <ItemGroup>
-    <PackageVersion Include="Aspire.Hosting.MongoDB" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.PostgreSQL" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.EntityFrameworkCore" Version="17.0.0-preview.1.26567.5" />
-    <PackageVersion Include="Aspire.Hosting.Testing" Version="17.0.0" />
-    <PackageVersion Include="Aspire.MongoDB.Driver" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Npgsql.EntityFrameworkCore.PostgreSQL" Version="13.6.5" />
+    <PackageVersion Include="Aspire.Hosting.MongoDB" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.PostgreSQL" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.EntityFrameworkCore" Version="17.0.1-preview.1.26602.2" />
+    <PackageVersion Include="Aspire.Hosting.Testing" Version="17.0.1" />
+    <PackageVersion Include="Aspire.MongoDB.Driver" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Npgsql.EntityFrameworkCore.PostgreSQL" Version="17.0.1" />
     <PackageVersion Include="AsyncFixer" Version="2.1.0" />
     <PackageVersion Include="AutoFixture.Xunit3" Version="4.19.0" />
     <PackageVersion Include="CommunityToolkit.Aspire.Hosting.MongoDB.Extensions" Version="17.0.0" />
@@ -22,11 +22,11 @@
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.9.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.100" />
     <PackageVersion Include="Microsoft.Data.Sqlite.Core" Version="10.0.15" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.15" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite.Core" Version="10.0.15" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Tasks" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite.Core" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Tasks" Version="11.0.0" />
     <PackageVersion Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
     <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.15" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
