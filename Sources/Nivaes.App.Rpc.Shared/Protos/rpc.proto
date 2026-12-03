@@ -24,10 +24,9 @@ message EchoReply {
 
 message SyncDataMessage {
   string id = 1;
-  string entity_type = 2;
-  string entity_idtype = 3;
-  bytes data = 4;
-  int64 time_stamp_ticks = 5;
+  uint32 entity_type = 2;
+  bytes data = 3;
+  int64 time_stamp_ticks = 4;
 }
 
 message SyncDataRequestMessage {

@@ -73,13 +73,14 @@ namespace Nivaes.App.Rpc.Sample.Tests
                     PhoneNumber = contact.TelephoneNumber,
                     DateTimeStamp = DateTime.UtcNow
                 };
-                var itemData = SerializerModel.Serialize(item.GetType(), item).ToArray();
+                var idType = SerializerModel.GetIdClass(item.GetType());
+                var itemData = SerializerModel.Serialize(idType, item).ToArray();
 
                 yield return new SyncData
                 {
                     Id = item.Id,
                     Data = itemData,
-                    EntityType = item.GetType().FullName!,
+                    EntityType = idType,
                     TimeStampTicks = DateTime.UtcNow.Ticks
                 };
             }
@@ -99,9 +100,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
             var syncDataCopy = await itemsCopy.FirstOrDefaultAsync();
             syncDataCopy.ShouldNotBeNull();
 
-            var syncDataType = Singleton<RpcDataModelsTypeContainer>.Instance.RpcDataModelsType[syncDataCopy.EntityType];
-          
-            var itemData = SerializerModel.Deserialize(syncDataType, syncDataCopy.Data);
+            var itemData = SerializerModel.Deserialize(syncDataCopy.EntityType, syncDataCopy.Data);
 
             itemData.ShouldNotBeNull();
         }
@@ -123,9 +122,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
                 {
                     item.ShouldNotBeNull();
 
-                    var syncDataType = Singleton<RpcDataModelsTypeContainer>.Instance.RpcDataModelsType[item.EntityType];
-
-                    var itemData = SerializerModel.Deserialize(syncDataType, item.Data);
+                    var itemData = SerializerModel.Deserialize(item.EntityType, item.Data);
 
                     itemData.ShouldNotBeNull();
                     var user = (UserDataModel)itemData;
@@ -154,13 +151,15 @@ namespace Nivaes.App.Rpc.Sample.Tests
                         PhoneNumber = contact.TelephoneNumber,
                         DateTimeStamp = DateTime.UtcNow
                     };
+
+                    var idType = SerializerModel.GetIdClass(item.GetType());
                     var itemData = SerializerModel.Serialize(item.GetType(), item);
 
                     yield return new SyncData
                     {
                         Id = item.Id,
                         Data = itemData.ToArray(),
-                        EntityType = item.GetType().FullName!,
+                        EntityType = idType,
                         TimeStampTicks = DateTime.UtcNow.Ticks
                     };
                 }
@@ -208,9 +207,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
                     {
                         item.ShouldNotBeNull();
 
-                        var syncDataType = Singleton<RpcDataModelsTypeContainer>.Instance.RpcDataModelsType[item.EntityType];
-
-                        var itemData = SerializerModel.Deserialize(syncDataType, item.Data);
+                        var itemData = SerializerModel.Deserialize(item.EntityType, item.Data);
 
                         itemData.ShouldNotBeNull();
                         var user = (UserDataModel)itemData;
@@ -251,13 +248,14 @@ namespace Nivaes.App.Rpc.Sample.Tests
                         PhoneNumber = contact.TelephoneNumber,
                         DateTimeStamp = DateTime.UtcNow
                     };
-                    var itemData = SerializerModel.Serialize(item.GetType(), item).ToArray();
+                    var idClass = SerializerModel.GetIdClass(item.GetType());
+                    var itemData = SerializerModel.Serialize(idClass, item).ToArray();
 
                     yield return new SyncData
                     {
                         Id = item.Id,
                         Data = itemData,
-                        EntityType = item.GetType().FullName!,
+                        EntityType = idClass,
                         TimeStampTicks = DateTime.UtcNow.Ticks
                     };
                 }

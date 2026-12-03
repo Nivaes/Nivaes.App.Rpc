@@ -17,7 +17,8 @@ public static class RpcDataModelTypeContainerHelper
                 TypeRpcDataModel = typeof(TRpcDataModel),
             };
     }
-   
+
+    [Obsolete]
     public static void RegisterRpcDataModels(RpcDataModelTypeItem[] items)
     {
         var combinersContainer = Singleton<RpcDataModelsTypeContainer>.Instance;

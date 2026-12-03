@@ -159,13 +159,14 @@ namespace Nivaes.App.Rpc.Client
 
             item.DateTimeStampTicks = DateTime.UtcNow.Ticks;
 
+            var entityType = SerializerModel.GetIdClass(item.GetType());
             var itemData = SerializerModel.Serialize(item.GetType(), item);
 
             return new SyncData
             {
                 Id = item.Id,
                 Data = itemData.ToArray(),
-                EntityType = item.GetType().FullName!,
+                EntityType = entityType,
                 TimeStampTicks = item.DateTimeStampTicks,
             };
         }

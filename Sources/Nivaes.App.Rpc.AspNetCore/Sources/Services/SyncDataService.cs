@@ -83,12 +83,13 @@ internal sealed class SyncDataService(IMongoClient mongoClient, ILogger<SyncData
             foreach (var syncData in syncDatas.Current)
             {
                 var type = syncData.DataItem!.GetType();
+                var idClass = SerializerModel.GetIdClass(type);
                 var data = SerializerModel.Serialize(type, syncData.DataItem);
 
                 await responseStream.WriteAsync(ToMessage(new SyncData
                 {
                     Id = syncData.Id,
-                    EntityType = type.FullName!,
+                    EntityType = idClass,
                     Data = data.ToArray(),
                     TimeStampTicks = syncData.TimeStampTicks
                 }));
@@ -116,11 +117,11 @@ internal sealed class SyncDataService(IMongoClient mongoClient, ILogger<SyncData
                 var item = FromMessage(datas.Current);
                 logger.LogTrace($"Send item(SendData):{item.Id}");
 
-                if (!Singleton<RpcDataModelsTypeContainer>.Instance.RpcDataModelsType.TryGetValue(item.EntityType, out var syncDataType))
-                {
-                    logger.LogError($"The type {item.EntityType} not register.");
-                    continue;
-                }
+                //if (!Singleton<RpcDataModelsTypeContainer>.Instance.RpcDataModelsType.TryGetValue(item.EntityType, out var syncDataType))
+                //{
+                //    logger.LogError($"The type {item.EntityType} not register.");
+                //    continue;
+                //}
 
                 await Task.WhenAll(
                     Task.Run(async () =>
@@ -136,7 +137,7 @@ internal sealed class SyncDataService(IMongoClient mongoClient, ILogger<SyncData
                         var test = new MongoDocument
                         {
                             Id = item.Id,
-                            DataItem = (IRpcDataModel?)SerializerModel.Deserialize(syncDataType, item.Data),
+                            DataItem = (IRpcDataModel?)SerializerModel.Deserialize((uint)item.EntityType, item.Data),
                             TimeStampTicks = item.TimeStampTicks
                         };
                         await collection.InsertOrUpdateOneAsync(test, context.CancellationToken);

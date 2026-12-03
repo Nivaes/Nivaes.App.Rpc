@@ -4,7 +4,7 @@ public class SyncData
 {
     required public Guid Id { get; set; }
 
-    required public string EntityType { get; set; }
+    required public uint EntityType { get; set; }
 
     required public byte[] Data { get; set; } = [];
 
