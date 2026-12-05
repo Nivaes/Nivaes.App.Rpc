@@ -40,7 +40,9 @@
     <File Path=".github/workflows/publish_release.yaml" />
   </Folder>
   <Folder Name="/Sources/">
-  <Project Path="Sources/Nivaes.App.Rpc.AspNetCore/Nivaes.App.Rpc.AspNetCore.Server.csproj" Id="16ba9335-1d9a-4a90-9fc0-95a35d312ed5" />
+  <Project Path="Sources/Nivaes.App.Rpc.AspNetCore.EntityFrameworkCore/Nivaes.App.Rpc.AspNetCore.EntityFrameworkCore.csproj" />
+  <Project Path="Sources/Nivaes.App.Rpc.AspNetCore.MongoDB/Nivaes.App.Rpc.AspNetCore.MongoDB.csproj" />
+  <Project Path="Sources/Nivaes.App.Rpc.AspNetCore/Nivaes.App.Rpc.AspNetCore.csproj" Id="16ba9335-1d9a-4a90-9fc0-95a35d312ed5" />
   <Project Path="Sources/Nivaes.App.Rpc.Client.Database.Tools/Nivaes.App.Rpc.Client.Database.Tools.csproj" Id="fcacc0d9-1a8b-4ec7-966d-cc8ca4dae4ea" />
   <Project Path="Sources/Nivaes.App.Rpc.Client/Nivaes.App.Rpc.Client.csproj" Id="a2ff7403-a586-4b16-8c1b-d1c803c032bc" />
   <Project Path="Sources/Nivaes.App.Rpc.Shared/Nivaes.App.Rpc.Shared.csproj" Id="0bf402f2-8ff2-40ee-99d1-780a1a63c27f" />

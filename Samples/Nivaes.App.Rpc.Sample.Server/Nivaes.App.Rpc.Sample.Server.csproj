@@ -18,6 +18,8 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\..\Orchestration\Nivaes.App.Rpc.Sample.AppHost\Nivaes.App.Rpc.Sample.ServiceDefaults\Nivaes.App.Rpc.Sample.ServiceDefaults.csproj" />
+		<ProjectReference Include="..\..\Sources\Nivaes.App.Rpc.AspNetCore.EntityFrameworkCore\Nivaes.App.Rpc.AspNetCore.EntityFrameworkCore.csproj" />
+		<ProjectReference Include="..\..\Sources\Nivaes.App.Rpc.AspNetCore.MongoDB\Nivaes.App.Rpc.AspNetCore.MongoDB.csproj" />
 		<ProjectReference Include="..\..\Sources\Nivaes.App.Rpc.AspNetCore\Nivaes.App.Rpc.AspNetCore.Server.csproj" />
 		<ProjectReference Include="..\Nivaes.App.Rpc.Sample.Shared\Nivaes.App.Rpc.Sample.Shared.csproj" />
 	</ItemGroup>

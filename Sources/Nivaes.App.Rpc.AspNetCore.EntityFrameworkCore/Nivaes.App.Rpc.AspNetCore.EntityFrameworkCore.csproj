@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>$(_CommonTargets)</TargetFrameworks>
+
+		<AssemblyName>Nivaes.App.Rpc.AspNetCore.EntityFrameworkCore</AssemblyName>
+		<RootNamespace>Nivaes.App.Rpc.AspNetCore.EntityFrameworkCore</RootNamespace>
+
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<PackageId>Nivaes.App.Rpc.AspNetCore.EntityFrameworkCore</PackageId>
+		<Title>Nivaes.App.Rpc.AspNetCore.EntityFrameworkCore</Title>
+
+		<Product>Nivaes.App.Rpc.AspNetCore.EntityFrameworkCore</Product>
+		<Description>Nivaes.App.Rpc.AspNetCore.EntityFrameworkCore.</Description>
+		<PackageTags>Nivaes.App.Rpc.AspNetCore.EntityFrameworkCore</PackageTags>
+		<PackageReadmeFile>Readme.md</PackageReadmeFile>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Grpc.AspNetCore.Server" />
+		<PackageReference Include="Grpc.AspNetCore.Web" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Nivaes.App.Rpc.AspNetCore\Nivaes.App.Rpc.AspNetCore.csproj" />
+		<ProjectReference Include="..\Nivaes.App.Rpc.Shared\Nivaes.App.Rpc.Shared.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="Images\icon.png" Pack="true" PackagePath="icon.png" />
+		<None Include="Docs\Readme.md" Pack="true" PackagePath="Readme.md" />
+	</ItemGroup>
+
+</Project>

@@ -20,7 +20,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\Nivaes.App.Rpc.AspNetCore\Nivaes.App.Rpc.AspNetCore.Server.csproj" />
+		<ProjectReference Include="..\Nivaes.App.Rpc.AspNetCore\Nivaes.App.Rpc.AspNetCore.csproj" />
 		<ProjectReference Include="..\Nivaes.App.Rpc.Client\Nivaes.App.Rpc.Client.csproj" />
 	</ItemGroup>
 

@@ -3,20 +3,20 @@
 	<PropertyGroup>
 		<TargetFrameworks>$(_CommonTargets)</TargetFrameworks>
 
-		<AssemblyName>Nivaes.App.Rpc.AspNetCore.Server</AssemblyName>
-		<RootNamespace>Nivaes.App.Rpc.AspNetCore.Server</RootNamespace>
+		<AssemblyName>Nivaes.App.Rpc.AspNetCore.MongoDB</AssemblyName>
+		<RootNamespace>Nivaes.App.Rpc.AspNetCore.MongoDB</RootNamespace>
 
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 	</PropertyGroup>
 
 	<PropertyGroup>
-		<PackageId>Nivaes.App.Rpc.AspNetCore.Server</PackageId>
-		<Title>Nivaes.App.Rpc.AspNetCore.Server</Title>
+		<PackageId>Nivaes.App.Rpc.AspNetCore.MongoDB</PackageId>
+		<Title>Nivaes.App.Rpc.AspNetCore.MongoDB</Title>
 
-		<Product>Nivaes.App.Rpc.AspNetCore.Server</Product>
-		<Description>Nivaes.App.Rpc.AspNetCore.Server.</Description>
-		<PackageTags>Nivaes.App.Rpc.AspNetCore.Server</PackageTags>
+		<Product>Nivaes.App.Rpc.AspNetCore.MongoDB</Product>
+		<Description>Nivaes.App.Rpc.AspNetCore.MongoDB.</Description>
+		<PackageTags>Nivaes.App.Rpc.AspNetCore.MongoDB</PackageTags>
 		<PackageReadmeFile>Readme.md</PackageReadmeFile>
 	</PropertyGroup>
 
@@ -27,6 +27,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<ProjectReference Include="..\Nivaes.App.Rpc.AspNetCore\Nivaes.App.Rpc.AspNetCore.csproj" />
 		<ProjectReference Include="..\Nivaes.App.Rpc.Shared\Nivaes.App.Rpc.Shared.csproj" />
 	</ItemGroup>
 

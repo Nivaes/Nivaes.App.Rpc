@@ -22,7 +22,8 @@ internal class Program
         //builder.Services.AddGrpc();
         builder.Services.AddHealthChecks();
 
-        builder.AddRpcService(mongoConnectionName: "DbAppMongo");
+        builder.AddRpcService()
+            .AddMongoRpcService(mongoConnectionName: "DbAppMongo");
 
         Nivaes.App.Rpc.Sample.GeneratedRegisterRpcDataModelsExtensions.RegisterRpcDataModelsActions();
         //RpcDataModelTypeContainerHelper.RegisterRpcDataModels([

@@ -128,10 +128,12 @@ internal sealed class SyncDataService(IMongoClient mongoClient, ILogger<SyncData
                     }),
                     Task.Run(async() =>
                     {
+                        var data = (IRpcDataModel?)SerializerModel.Deserialize(item.EntityType, item.Data);
+
                         var test = new MongoDocument
                         {
                             Id = item.Id,
-                            DataItem = (IRpcDataModel?)SerializerModel.Deserialize((uint)item.EntityType, item.Data),
+                            DataItem = data,
                             TimeStampTicks = item.TimeStampTicks
                         };
                         await collection.InsertOrUpdateOneAsync(test, context.CancellationToken);

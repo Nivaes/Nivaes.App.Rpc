@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>$(_CommonTargets)</TargetFrameworks>
+
+		<AssemblyName>Nivaes.App.Rpc.AspNetCore</AssemblyName>
+		<RootNamespace>Nivaes.App.Rpc.AspNetCore</RootNamespace>
+
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<PackageId>Nivaes.App.Rpc.AspNetCore.Server</PackageId>
+		<Title>Nivaes.App.Rpc.AspNetCore.Server</Title>
+
+		<Product>Nivaes.App.Rpc.AspNetCore</Product>
+		<Description>Nivaes.App.Rpc.AspNetCore.</Description>
+		<PackageTags>Nivaes.App.Rpc.AspNetCore</PackageTags>
+		<PackageReadmeFile>Readme.md</PackageReadmeFile>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Grpc.AspNetCore.Server" />
+		<PackageReference Include="Grpc.AspNetCore.Web" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Nivaes.App.Rpc.Shared\Nivaes.App.Rpc.Shared.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="Images\icon.png" Pack="true" PackagePath="icon.png" />
+		<None Include="Docs\Readme.md" Pack="true" PackagePath="Readme.md" />
+	</ItemGroup>
+
+</Project>
