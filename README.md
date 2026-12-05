@@ -47,7 +47,9 @@ using Nivaes.App.Rpc.AspNetCore.Server.Hosting;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.AddRpcService(mongoConnectionName: "DbAppMongo");
+builder.AddRpcService()
+	.AddMongoRpcService(mongoConnectionName: "DbAppMongo")
+	.AddEfcRpcService();
 var app = builder.Build();
 
 Nivaes.App.Rpc.Sample.GeneratedRegisterRpcDataModelsExtensions

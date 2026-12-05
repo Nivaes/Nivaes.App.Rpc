@@ -5,17 +5,15 @@ using Microsoft.Extensions.Hosting;
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization;
 using MongoDB.Bson.Serialization.Serializers;
+using Nivaes.App.Rpc.AspNetCore.MongoDB;
 
-namespace Nivaes.App.Rpc.AspNetCore.Server.Hosting
+namespace Nivaes.App.Rpc.AspNetCore.Hosting
 {
-    public static class RpcHostExtension
+    public static class MongoRpcServiceHostExtensions
     {
-        internal static IServiceProvider? ServiceProvider;
-
-        public static IHostApplicationBuilder AddMongoRpcService(this IHostApplicationBuilder builder, string mongoConnectionName)  
+        public static IRpcHostApplicationBuilder AddMongoRpcService(this IRpcHostApplicationBuilder builder, string mongoConnectionName)
         {
             builder.AddMongoDBClient(connectionName: mongoConnectionName);
-            builder.Services.AddGrpc();
 
             return builder;
         }
@@ -24,9 +22,7 @@ namespace Nivaes.App.Rpc.AspNetCore.Server.Hosting
         {
             BsonSerializer.RegisterSerializer(new GuidSerializer(GuidRepresentation.Standard));
 
-            ServiceProvider = builder.ServiceProvider;
-
-            builder.MapGrpcService<SyncDataService>().EnableGrpcWeb();
+            builder.MapGrpcService<MongoSyncDataService>().EnableGrpcWeb();
 
             return builder;
         }

@@ -43,7 +43,7 @@ namespace Nivaes.App.Rpc.Sample.Test.Serializer
         }
 
         [Fact]
-        public void SerializerDataModelOverwrite()
+        public void CloneDataModel()
         {
             var contact = ContactGenerator.GenerateContact();
 

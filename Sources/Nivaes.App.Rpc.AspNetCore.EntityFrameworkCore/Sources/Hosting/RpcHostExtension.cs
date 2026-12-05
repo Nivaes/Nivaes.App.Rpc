@@ -1,32 +1,23 @@
 ﻿using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
+using Nivaes.App.Rpc.AspNetCore.MongoDB;
 
-namespace Nivaes.App.Rpc.AspNetCore.Server.Hosting
+namespace Nivaes.App.Rpc.AspNetCore.Hosting
 {
-    public static class RpcHostExtension
+    public static class EntityFrameworkCoreRpcServiceHostExtensions
     {
-        internal static IServiceProvider? ServiceProvider;
+        public static IRpcHostApplicationBuilder AddEfcRpcService(this IRpcHostApplicationBuilder builder)
+        {
+           
 
-        //public static IHostApplicationBuilder AddRpcService(this IHostApplicationBuilder builder)  
-        //{
-        //    builder.AddMongoDBClient(connectionName: mongoConnectionName);
-        //    builder.Services.AddGrpc();
+            return builder;
+        }
 
-        //    return builder;
-        //}
+        public static IEndpointRouteBuilder InitializeMongoRpcServer(this IEndpointRouteBuilder builder)
+        {
+            builder.MapGrpcService<EfcSyncDataService>().EnableGrpcWeb();
 
-        //public static IEndpointRouteBuilder InitializeRpcServer(this IEndpointRouteBuilder builder)
-        //{
-        //    BsonSerializer.RegisterSerializer(new GuidSerializer(GuidRepresentation.Standard));
-
-        //    ServiceProvider = builder.ServiceProvider;
-
-        //    builder.MapGrpcService<EchoService>().EnableGrpcWeb();
-        //    builder.MapGrpcService<SyncDataService>().EnableGrpcWeb();
-
-        //    return builder;
-        //}
+            return builder;
+        }
     }
 }

@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using Nivaes.App.Rpc.AspNetCore.Server.Hosting;
+using Nivaes.App.Rpc.AspNetCore.Hosting;
 using Nivaes.Serializer;
 
 namespace Nivaes.App.Rpc.Sample.Server;
@@ -22,8 +22,9 @@ internal class Program
         //builder.Services.AddGrpc();
         builder.Services.AddHealthChecks();
 
-        builder.AddRpcService()
-            .AddMongoRpcService(mongoConnectionName: "DbAppMongo");
+        builder.RpcService()
+            .AddMongoRpcService(mongoConnectionName: "DbAppMongo")
+            .AddEfcRpcService();
 
         Nivaes.App.Rpc.Sample.GeneratedRegisterRpcDataModelsExtensions.RegisterRpcDataModelsActions();
         //RpcDataModelTypeContainerHelper.RegisterRpcDataModels([

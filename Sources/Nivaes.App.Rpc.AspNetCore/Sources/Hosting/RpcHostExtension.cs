@@ -2,17 +2,14 @@
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Nivaes.App.Rpc.AspNetCore.Sources.Services;
+using Nivaes.App.Rpc.AspNetCore.Hosting;
 
 namespace Nivaes.App.Rpc.AspNetCore.Hosting
 {
-    public static class RpcHostExtension
+    public static class RpcServiceHostExtensions
     {
-        internal static IServiceProvider? ServiceProvider;
-
-        public static IRpcHostApplicationBuilder AddRpcService(this IHostApplicationBuilder builder, string mongoConnectionName)  
+        public static IRpcHostApplicationBuilder RpcService(this IHostApplicationBuilder builder)
         {
-            //builder.AddMongoDBClient(connectionName: mongoConnectionName);
             builder.Services.AddGrpc();
 
             return new RpcHostApplicationBuilder(builder);

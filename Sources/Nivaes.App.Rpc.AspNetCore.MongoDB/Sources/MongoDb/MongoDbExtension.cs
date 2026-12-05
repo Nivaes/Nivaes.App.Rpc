@@ -1,12 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using MongoDB.Bson;
-using MongoDB.Bson.Serialization;
-using MongoDB.Bson.Serialization.Serializers;
-using MongoDB.Driver;
+﻿using MongoDB.Driver;
 
-namespace Nivaes.App.Rpc.AspNetCore.Server
+namespace Nivaes.App.Rpc.AspNetCore.MongoDB
 {
     public static class MongoDbExtension
     {

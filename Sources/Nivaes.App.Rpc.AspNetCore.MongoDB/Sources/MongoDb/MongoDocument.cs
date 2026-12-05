@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using MongoDB.Bson;
-
-namespace Nivaes.App.Rpc.AspNetCore.Server;
+﻿namespace Nivaes.App.Rpc.AspNetCore.MongoDB;
 
 public class MongoDocument
 {

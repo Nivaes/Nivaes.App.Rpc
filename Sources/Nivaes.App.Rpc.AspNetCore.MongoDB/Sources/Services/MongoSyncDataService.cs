@@ -8,9 +8,9 @@ using MongoDB.Driver;
 using Nivaes.App.Rpc.Protocol;
 using Nivaes.Serializer;
 
-namespace Nivaes.App.Rpc.AspNetCore.Server;
+namespace Nivaes.App.Rpc.AspNetCore.MongoDB;
 
-internal sealed class SyncDataService(IMongoClient mongoClient, ILogger<SyncDataService> logger)
+internal sealed class MongoSyncDataService(IMongoClient mongoClient, ILogger<MongoSyncDataService> logger)
     : global::Nivaes.App.Rpc.Protocol.SyncDataService.SyncDataServiceBase
 {
     private const string CollectionName = "Items";
