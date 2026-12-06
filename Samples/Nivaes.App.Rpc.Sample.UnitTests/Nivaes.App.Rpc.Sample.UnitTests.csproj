@@ -18,7 +18,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Orchestration\Nivaes.App.Rpc.Sample.AppHost\Nivaes.App.Rpc.Sample.AppHost\Nivaes.App.Rpc.Sample.AppHost.csproj" />
-    <ProjectReference Include="..\..\Sources\Nivaes.App.Rpc.Client\Nivaes.App.Rpc.Client.csproj" />
+    <ProjectReference Include="..\..\Sources\Nivaes.App.Rpc.Client.LiteDB\Nivaes.App.Rpc.Client.LiteDB.csproj" />
+    <ProjectReference Include="..\..\Sources\Nivaes.App.Rpc.Client.Sqlite\Nivaes.App.Rpc.Client.Sqlite.csproj" />
     <ProjectReference Include="..\Nivaes.App.Rpc.Sample.Shared\Nivaes.App.Rpc.Sample.Shared.csproj" />
   </ItemGroup>
 

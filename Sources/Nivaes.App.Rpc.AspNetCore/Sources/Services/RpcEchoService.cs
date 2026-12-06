@@ -5,7 +5,7 @@ using Nivaes.App.Rpc.Protocol;
 namespace Nivaes.App.Rpc.AspNetCore.Hosting;
 
 public class RpcEchoService(ILogger<RpcEchoService> logger) 
-    : global::Nivaes.App.Rpc.Protocol.EchoService.EchoServiceBase
+    : global::Nivaes.App.Rpc.Protocol.RpcEchoService.RpcEchoServiceBase
 {
     public override Task<EchoReply> Echo(EchoRequest request, ServerCallContext context)
     {

@@ -15,7 +15,7 @@ internal sealed class MongoSyncDataService(IMongoClient mongoClient, ILogger<Mon
     : global::Nivaes.App.Rpc.Protocol.SyncDataService.SyncDataServiceBase
 {
     private const string CollectionName = "Items";
-    private static readonly ConcurrentDictionary<int, Channel<SyncData>> Connections = new();
+    private static readonly ConcurrentDictionary<uint, Channel<SyncData>> Connections = new();
 
     #region Connect
     public override async Task Connect(

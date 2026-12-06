@@ -1,6 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 using Nivaes.App.Rpc.AspNetCore.Hosting;
-using Nivaes.App.Rpc.Sample.Hosting;
 using Nivaes.Serializer;
 
 namespace Nivaes.App.Rpc.Sample.Server;
@@ -35,7 +34,6 @@ internal class Program
         var app = builder.Build();
 
         // Configure the HTTP request pipeline.
-        app.MapGrpcService<EchoService>().EnableGrpcWeb();
         app.InitializeRpcServer();
 
         SerializerModel.Register<UserDataModel>();

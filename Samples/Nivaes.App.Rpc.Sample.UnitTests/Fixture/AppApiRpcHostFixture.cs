@@ -79,13 +79,13 @@ namespace Nivaes.App.Rpc.Sample.Tests
             return App!.CreateHttpClient("RpcSampleSerice");
         }
 
-        public EchoService.EchoServiceClient CreateEchoService()
+        public RpcEchoService.RpcEchoServiceClient CreateRpcEchoService()
         {
             var httpClient = App!.CreateHttpClient("RpcSampleSerice", "grpc");
 
             var channel = GrpcChannel.ForAddress(httpClient.BaseAddress!);
 
-            return new EchoService.EchoServiceClient(channel);
+            return new RpcEchoService.RpcEchoServiceClient(channel);
         }
 
         public ISyncDataService CreateSyncDataService()

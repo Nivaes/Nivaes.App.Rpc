@@ -8,5 +8,5 @@ public interface ISyncDataService
 
     IAsyncEnumerable<SyncData> GetData(SyncDataRequestMessage request, CancellationToken cancellationToken = default);
 
-    Task<SyncDataResultMessage> SendData(IAsyncEnumerable<SyncData> datas, int idTenant, int idClient, CancellationToken cancellationToken = default);
+    Task<SyncDataResultMessage> SendData(IAsyncEnumerable<SyncData> datas, uint idRepository, uint idTenant, uint idClient, CancellationToken cancellationToken = default);
 }

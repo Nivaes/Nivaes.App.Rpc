@@ -30,16 +30,6 @@
 
 	<ItemGroup>
 		<PackageReference Include="Grpc.Net.Client" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite.Core" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Design">
-			<PrivateAssets>all</PrivateAssets>
-			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-		</PackageReference>
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Tasks">
-			<PrivateAssets>all</PrivateAssets>
-			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-		</PackageReference>
 	</ItemGroup>
 
 	<ItemGroup>
@@ -48,7 +38,6 @@
 
 	<ItemGroup>
 		<InternalsVisibleTo Include="Nivaes.App.Rpc.Sample.UnitTests" />
-		<InternalsVisibleTo Include="Nivaes.App.Rpc.Client.Database.Tools" />
 	</ItemGroup>
 
 	<ItemGroup>

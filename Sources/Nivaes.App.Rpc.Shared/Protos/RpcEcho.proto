@@ -4,7 +4,7 @@ package nivaes.app.rpc.v1;
 
 option csharp_namespace = "Nivaes.App.Rpc.Protocol";
 
-service EchoService {
+service RpcEchoService {
   rpc Echo (EchoRequest) returns (EchoReply);
 }
 

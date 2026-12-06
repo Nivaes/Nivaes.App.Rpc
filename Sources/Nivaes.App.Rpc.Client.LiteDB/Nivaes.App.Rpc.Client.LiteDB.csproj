@@ -1,0 +1,50 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>$(_CommonTargets)</TargetFrameworks>
+
+		<AssemblyName>Nivaes.App.Rpc.Client.LiteDB</AssemblyName>
+		<RootNamespace>Nivaes.App.Rpc.Client.LiteDB</RootNamespace>
+
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+
+		<IsAotCompatible>true</IsAotCompatible>
+		<!--<RunAOTAnalysis>true</RunAOTAnalysis>-->
+		<!--<WarningsAsErrors>IL2CPP;IL3xxx</WarningsAsErrors>-->
+		<OptimizationPreference>Speed</OptimizationPreference>
+		<IsTrimmable>true</IsTrimmable>
+
+		<InterceptorsNamespaces>$(InterceptorsNamespaces);Microsoft.EntityFrameworkCore.GeneratedInterceptors</InterceptorsNamespaces>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<PackageId>Nivaes.App.Rpc.Client.LiteDB</PackageId>
+		<Title>Nivaes.App.Rpc.Client.LiteDB</Title>
+
+		<Product>Nivaes.App.Rpc.Client.LiteDB</Product>
+		<Description>Nivaes.App.Rpc.Client.LiteDB.</Description>
+		<PackageTags>Nivaes.App.Rpc.Client.LiteDB</PackageTags>
+		<PackageReadmeFile>Readme.md</PackageReadmeFile>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Grpc.Net.Client" />
+		<PackageReference Include="LiteDB" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\Nivaes.App.Rpc.Client\Nivaes.App.Rpc.Client.csproj" />
+	  <ProjectReference Include="..\Nivaes.App.Rpc.Shared\Nivaes.App.Rpc.Shared.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<InternalsVisibleTo Include="Nivaes.App.Rpc.Sample.UnitTests" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="Images\icon.png" Pack="true" PackagePath="icon.png" />
+		<None Include="Docs\Readme.md" Pack="true" PackagePath="Readme.md" />
+	</ItemGroup>
+
+</Project>

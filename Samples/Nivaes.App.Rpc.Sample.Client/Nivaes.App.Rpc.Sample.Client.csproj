@@ -12,16 +12,6 @@
 		<IsTrimmable>true</IsTrimmable>
 		<IsPackable>false</IsPackable>
 	</PropertyGroup>
-
-	<!--<ItemGroup>
-		<None Remove="Sources\Database\Migrations\20260819175954_InitialCreate.sql" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<EmbeddedResource Include="Sources\Database\Migrations\20260819175954_InitialCreate.sql" />
-	</ItemGroup>-->
-
-	<!--<Protobuf Include="..\Proto\RpcEntityData.proto" GrpcServices="Client" Link="Protos\RpcEntityData.proto" />-->
 	
 	<ItemGroup>
 		<PackageReference Include="Grpc.Net.Client" />
@@ -37,7 +27,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\..\Sources\Nivaes.App.Rpc.Client\Nivaes.App.Rpc.Client.csproj" />
+		<ProjectReference Include="..\..\Sources\Nivaes.App.Rpc.Client.LiteDB\Nivaes.App.Rpc.Client.LiteDB.csproj" />
+		<ProjectReference Include="..\..\Sources\Nivaes.App.Rpc.Client.Sqlite\Nivaes.App.Rpc.Client.Sqlite.csproj" />
 		<ProjectReference Include="..\Nivaes.App.Rpc.Sample.Shared\Nivaes.App.Rpc.Sample.Shared.csproj" />
 	</ItemGroup>
 

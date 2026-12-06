@@ -2,7 +2,10 @@
 {
     internal class SyncClientConfiguration
     {
-        required public int IdTenant { get; set; }
-        required public int IdClient { get; set; }
+        required public uint IdRepository { get; set; }
+
+        required public uint IdTenant { get; set; }
+
+        required public uint IdClient { get; set; }
     }
 }

@@ -45,7 +45,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
         {
             var ct = CancellationToken.None;
 
-            var echoService = fixture.CreateEchoService();
+            var echoService = fixture.CreateRpcEchoService();
 
             var messageEcho = await echoService.EchoAsync(new EchoRequest { Message = message });
 
@@ -86,7 +86,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
             }
             var items = GetUsers();
 
-            await syncDataService.SendData(items, 10, 1, fixture.CancellationToken);
+            await syncDataService.SendData(items, 2, 10, 1, fixture.CancellationToken);
 
             var requestGet = new SyncDataRequestMessage
             {
@@ -168,7 +168,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
 
             try
             {
-                await syncDataService.SendData(items, 12, 1, fixture.CancellationToken);
+                await syncDataService.SendData(items, 2, 12, 1, fixture.CancellationToken);
             }
             catch (RpcException ex)
             {
@@ -192,7 +192,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
         {
             var syncDataService = fixture.CreateSyncDataService();
 
-            async Task Connection(int i)
+            async Task Connection(uint i)
             {
                 var requestSend = new SyncConnectionRequestMessage
                 {
@@ -261,7 +261,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
                 }
             }
             var items = GetUsers();
-            await syncDataService.SendData(items, 13, 1, fixture.CancellationToken);
+            await syncDataService.SendData(items, 2, 13, 1, fixture.CancellationToken);
         }
     }
 }
