@@ -8,6 +8,7 @@ using Nivaes.App.Rpc.Protocol;
 
 namespace Nivaes.App.Rpc.AspNetCore.MongoDB;
 
+[Obsolete]
 internal sealed class EfcSyncDataService(ILogger<EfcSyncDataService> logger)
     : global::Nivaes.App.Rpc.Protocol.SyncDataService.SyncDataServiceBase
 {

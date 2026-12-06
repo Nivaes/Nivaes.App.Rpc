@@ -22,7 +22,7 @@ namespace Nivaes.App.Rpc.AspNetCore.Hosting
             //ServiceProvider = builder.ServiceProvider;
 
             builder.MapGrpcService<RpcEchoService>().EnableGrpcWeb();
-            //builder.MapGrpcService<SyncDataService>().EnableGrpcWeb();
+            builder.MapGrpcService<RpcSyncDataService>().EnableGrpcWeb();
 
             return builder;
         }

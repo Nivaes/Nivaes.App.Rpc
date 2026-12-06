@@ -10,6 +10,7 @@ using Nivaes.Serializer;
 
 namespace Nivaes.App.Rpc.AspNetCore.MongoDB;
 
+[Obsolete]
 internal sealed class MongoSyncDataService(IMongoClient mongoClient, ILogger<MongoSyncDataService> logger)
     : global::Nivaes.App.Rpc.Protocol.SyncDataService.SyncDataServiceBase
 {

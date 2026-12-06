@@ -11,7 +11,7 @@ namespace Nivaes.App.Rpc.AspNetCore.Hosting
 {
     public static class MongoRpcServiceHostExtensions
     {
-        public static IRpcHostApplicationBuilder AddMongoRpcService(this IRpcHostApplicationBuilder builder, string mongoConnectionName)
+        public static IRpcHostApplicationBuilder AddMongoRpcService(this IRpcHostApplicationBuilder builder, uint idRepository, string mongoConnectionName)
         {
             builder.AddMongoDBClient(connectionName: mongoConnectionName);
 
@@ -20,9 +20,9 @@ namespace Nivaes.App.Rpc.AspNetCore.Hosting
 
         public static IEndpointRouteBuilder InitializeMongoRpcServer(this IEndpointRouteBuilder builder)
         {
-            BsonSerializer.RegisterSerializer(new GuidSerializer(GuidRepresentation.Standard));
+            //BsonSerializer.RegisterSerializer(new GuidSerializer(GuidRepresentation.Standard));
 
-            builder.MapGrpcService<MongoSyncDataService>().EnableGrpcWeb();
+            //builder.MapGrpcService<MongoSyncDataService>().EnableGrpcWeb();
 
             return builder;
         }

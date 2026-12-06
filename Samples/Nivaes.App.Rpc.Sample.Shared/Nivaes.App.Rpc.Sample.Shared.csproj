@@ -13,13 +13,7 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\..\Sources\Nivaes.App.Rpc.Shared\Nivaes.App.Rpc.Shared.csproj" />
-		<ProjectReference Include="..\..\Sources\Nivaes.App.Rpc.SourceGenerator\Nivaes.App.Rpc.SourceGenerator.csproj"   
-						  OutputItemType="Analyzer"
-						  ReferenceOutputAssembly="false"
-						  IncludeAssets="analyzers;"
-						  PrivateAssets="contentfiles; buildtransitive"
-					      ExcludeAssets="runtime; build; native; contentfiles; buildtransitive"
-						  />
+		<ProjectReference Include="..\..\Sources\Nivaes.App.Rpc.SourceGenerator\Nivaes.App.Rpc.SourceGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" IncludeAssets="analyzers;" PrivateAssets="contentfiles; buildtransitive" ExcludeAssets="runtime; build; native; contentfiles; buildtransitive" />
 	</ItemGroup>
 
 </Project>

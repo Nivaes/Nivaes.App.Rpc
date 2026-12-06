@@ -4,22 +4,10 @@ package nivaes.app.rpc.v1;
 
 option csharp_namespace = "Nivaes.App.Rpc.Protocol";
 
-service EchoService {
-  rpc Echo (EchoRequest) returns (EchoReply);
-}
-
 service SyncDataService {
   rpc Connect (SyncConnectionRequestMessage) returns (stream SyncDataMessage);
   rpc GetData (SyncDataRequestMessage) returns (stream SyncDataMessage);
   rpc SendData (stream SyncDataMessage) returns (SyncDataResultMessage);
-}
-
-message EchoRequest {
-  string message = 1;
-}
-
-message EchoReply {
-  string message = 1;
 }
 
 message SyncDataMessage {
