@@ -1,11 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
-using System.Linq;
+﻿using Microsoft.EntityFrameworkCore;
 
-namespace Nivaes.App.Rpc.Client;
+namespace Nivaes.App.Rpc.Client.Sqlite;
 
 public static class DataContextExtension
 {

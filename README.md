@@ -61,6 +61,8 @@ await app.RunAsync();
 
 En este ejemplo, la llamada generada pertenece al *namespace* `Nivaes.App.Rpc.Sample`, que es el *namespace* raíz del proyecto compartido de modelos. En tu aplicación, usa el *namespace* raíz y el ensamblado donde se definieron tus modelos. El servidor expone los servicios de sincronización y guarda los documentos en MongoDB.
 
+Las llamadas de sincronización se enrutan al proveedor registrado para su `IdRepository`. Incluye ese identificador en `SyncConnectionRequest` y `SyncDataRequest`; `SendData` lo transmite automáticamente como metadato gRPC desde el argumento `idRepository` del cliente.
+
 ## Configuración del cliente
 
 El paquete `Nivaes.App.Rpc.Client` registra el contexto de la aplicación con el interceptor de sincronización y arranca un trabajador gRPC al iniciar el host. Configure la URL del servidor, los identificadores de cliente y tenant y el proveedor EF Core:

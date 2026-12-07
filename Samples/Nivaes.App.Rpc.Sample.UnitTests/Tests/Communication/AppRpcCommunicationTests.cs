@@ -91,6 +91,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
 
             var requestGet = new SyncDataRequest
             {
+                IdRepository = 2,
                 IdTenant = 10,
                 IdClient = 1,
                 LastTimestampTicks = DateTime.UtcNow.Ticks
@@ -115,6 +116,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
             {
                 var requestSend = new SyncConnectionRequest
                 {
+                    IdRepository = 2,
                     IdClient = 1
                 };
                 var connection = syncDataService.Connect(requestSend, fixture.CancellationToken);
@@ -197,6 +199,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
             {
                 var requestSend = new SyncConnectionRequest
                 {
+                    IdRepository = 2,
                     IdClient = i
                 };
                 var connection = syncDataService.Connect(requestSend, fixture.CancellationToken);

@@ -1,9 +1,10 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Google.Protobuf;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Nivaes.App.Rpc;
 using Nivaes.App.Rpc.Client;
-using Nivaes.App.Rpc.Protocol;
 
-namespace Nivaes.App.RPC.Client;
+namespace Nivaes.App.Rpc.Client.Sqlite;
 
 internal class RpcSyncDatabaseContext : DbContext
 {
@@ -54,8 +55,13 @@ internal class RpcSyncDatabaseContext : DbContext
               .IsRequired()
               .HasColumnName("EntityType");
 
+            var byteStringConverter = new ValueConverter<ByteString, byte[]>(
+                value => value.ToByteArray(),
+                value => ByteString.CopyFrom(value));
+
             entity.Property(e => e.Data)
                 .IsRequired()
+                .HasConversion(byteStringConverter)
                 .HasColumnName("Data");
 
             entity.HasIndex(up => up.TimeStampTicks)

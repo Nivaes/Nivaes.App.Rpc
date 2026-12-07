@@ -3,8 +3,7 @@ using Grpc.Net.Client;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
-using Nivaes.App.RPC.Client;
+using Nivaes.App.Rpc.Client.Sqlite;
 
 namespace Nivaes.App.Rpc.Client.Hosting
 {

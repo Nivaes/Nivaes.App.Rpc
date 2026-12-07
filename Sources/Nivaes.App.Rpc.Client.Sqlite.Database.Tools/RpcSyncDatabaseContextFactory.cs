@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
-using Nivaes.App.RPC.Client;
+using Nivaes.App.Rpc.Client.Sqlite;
 
-namespace Nivaes.App.RPC.Sample.Client;
+namespace Nivaes.App.RPC.Sample.Client.Sqlite;
 
 internal class RpcSyncDatabaseContextFactory
     : IDesignTimeDbContextFactory<RpcSyncDatabaseContext>

@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Nivaes.App.Rpc.AspNetCore;
 using Nivaes.App.Rpc.AspNetCore.Hosting;
 using Nivaes.Serializer;
 

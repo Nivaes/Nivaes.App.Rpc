@@ -34,6 +34,7 @@ public sealed class GrpcSyncDataServiceClient(GrpcChannel channel) : ISyncDataSe
     {
         var headers = new Metadata
         {
+            { "idrepository", idRepository.ToString(CultureInfo.InvariantCulture) },
             { "idtenant", idTenant.ToString(CultureInfo.InvariantCulture) },
             { "idclient", idClient.ToString(CultureInfo.InvariantCulture) }
         };

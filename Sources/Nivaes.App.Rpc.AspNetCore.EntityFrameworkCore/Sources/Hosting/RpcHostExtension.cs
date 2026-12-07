@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
-using Nivaes.App.Rpc.AspNetCore.MongoDB;
+using Microsoft.Extensions.DependencyInjection;
+using Nivaes.App.Rpc.AspNetCore.EntityFrameworkCore;
 
 namespace Nivaes.App.Rpc.AspNetCore.Hosting
 {
@@ -8,7 +9,7 @@ namespace Nivaes.App.Rpc.AspNetCore.Hosting
     {
         public static IRpcHostApplicationBuilder AddEfcRpcService(this IRpcHostApplicationBuilder builder, uint idRepository)
         {
-
+            builder.Services.AddKeyedScoped<IRpcSyncDataServiceProvider, EfcSyncDataServiceProvider>(idRepository);
 
             return builder;
         }

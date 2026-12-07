@@ -1,47 +1,51 @@
-using System.Collections.Concurrent;
-using System.Runtime.CompilerServices;
-using System.Threading.Channels;
-using Google.Protobuf;
 using Grpc.Core;
 using Microsoft.Extensions.Logging;
-using Nivaes.App.Rpc.Protocol;
 
-namespace Nivaes.App.Rpc.AspNetCore.Hosting;
+namespace Nivaes.App.Rpc.AspNetCore;
 
-internal sealed class RpcSyncDataService(ILogger<RpcSyncDataService> logger)
+internal sealed class RpcSyncDataService(
+    RpcSyncHandlerFactory handlerFactory,
+    ILogger<RpcSyncDataService> logger)
     : global::Nivaes.App.Rpc.SyncDataService.SyncDataServiceBase
 {
-    private const string CollectionName = "Items";
-    private static readonly ConcurrentDictionary<uint, Channel<SyncData>> Connections = new();
-
-    #region Connect
-    public override async Task Connect(
+    public override Task Connect(
         SyncConnectionRequest request,
         IServerStreamWriter<SyncData> responseStream,
         ServerCallContext context)
     {
         logger.LogDebug("Rpc connect");
 
-        throw new NotImplementedException();
+        return handlerFactory.Create(request.IdRepository).Connect(request, responseStream, context);
     }
-    #endregion
 
-    public override async Task GetData(
+    public override Task GetData(
         SyncDataRequest request,
         IServerStreamWriter<SyncData> responseStream,
         ServerCallContext context)
     {
         logger.LogDebug("Rpc GetData");
 
-        throw new NotImplementedException();
+        return handlerFactory.Create(request.IdRepository).GetData(request, responseStream, context);
     }
 
-    public override async Task<SyncDataResult> SendData(
+    public override Task<SyncDataResult> SendData(
         IAsyncStreamReader<SyncData> datas,
         ServerCallContext context)
     {
         logger.LogDebug("Rpc SendData");
 
-        throw new NotImplementedException();
+        var idRepository = GetIdRepository(context);
+        return handlerFactory.Create(idRepository).SendData(datas, context);
+    }
+
+    private static uint GetIdRepository(ServerCallContext context)
+    {
+        var value = context.RequestHeaders.FirstOrDefault(header => header.Key == "idrepository")?.Value;
+        if (uint.TryParse(value, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var idRepository))
+        {
+            return idRepository;
+        }
+
+        throw new RpcException(new Status(StatusCode.InvalidArgument, "The idrepository header is required and must be an unsigned integer."));
     }
 }

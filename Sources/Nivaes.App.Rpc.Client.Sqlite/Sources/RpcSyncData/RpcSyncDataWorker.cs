@@ -3,12 +3,9 @@ using Grpc.Core;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using Nivaes.App.Rpc.Client;
-using Nivaes.App.RPC.Client;
-using Nivaes.App.Rpc.Protocol;
 using Nivaes.Serializer;
 
-namespace Nivaes.App.Rpc;
+namespace Nivaes.App.Rpc.Client.Sqlite;
 
 internal class RpcSyncDataWorker<TContext>(
         SyncClientConfiguration clientConfiguration,
@@ -132,6 +129,7 @@ internal class RpcSyncDataWorker<TContext>(
 
         var rquest = new SyncDataRequest
         {
+            IdRepository = clientConfiguration.IdRepository,
             IdTenant = clientConfiguration.IdTenant,
             IdClient = clientConfiguration.IdClient,
             LastTimestampTicks = await LastTimestampSetting(cancellationToken) - TimeSpan.FromMinutes(5).Ticks
@@ -161,6 +159,7 @@ internal class RpcSyncDataWorker<TContext>(
         logger.LogDebug("Rpc RpcSyncDataWorker.ReceiverDatas.");
         var requestSend = new SyncConnectionRequest
         {
+            IdRepository = clientConfiguration.IdRepository,
             IdClient = clientConfiguration.IdClient
         };
 

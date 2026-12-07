@@ -14,6 +14,7 @@ namespace Nivaes.App.Rpc.AspNetCore.Hosting
         public static IRpcHostApplicationBuilder AddMongoRpcService(this IRpcHostApplicationBuilder builder, uint idRepository, string mongoConnectionName)
         {
             builder.AddMongoDBClient(connectionName: mongoConnectionName);
+            builder.Services.AddKeyedScoped<IRpcSyncDataServiceProvider, MongoRpcSyncDataServiceProvider>(idRepository);
 
             return builder;
         }
