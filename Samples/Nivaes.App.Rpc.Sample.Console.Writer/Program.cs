@@ -29,7 +29,7 @@ internal static class Program
         });
 
         SerializerModel.Register<UserDataModel>();
-        Nivaes.App.Rpc.Sample.GeneratedRegisterRpcDataModelsExtensions.RegisterRpcDataModelsActions();
+        //Nivaes.App.Rpc.Sample.GeneratedRegisterRpcDataModelsExtensions.RegisterRpcDataModelsActions();
 
         using var host = builder.Build();
 

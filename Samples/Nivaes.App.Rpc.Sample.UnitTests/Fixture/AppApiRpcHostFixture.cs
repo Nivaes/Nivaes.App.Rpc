@@ -24,9 +24,9 @@ namespace Nivaes.App.Rpc.Sample.Tests
 
         public async ValueTask InitializeAsync()
         {
-            RpcDataModelTypeContainerHelper.RegisterRpcDataModels([
-                RpcDataModelTypeContainerHelper.New<UserDataModel>()
-            ]);
+            //RpcDataModelTypeContainerHelper.RegisterRpcDataModels([
+            //    RpcDataModelTypeContainerHelper.New<UserDataModel>()
+            //]);
 
             AppHost = await DistributedApplicationTestingBuilder.CreateAsync<Projects.Nivaes_App_Rpc_Sample_AppHost>();
 

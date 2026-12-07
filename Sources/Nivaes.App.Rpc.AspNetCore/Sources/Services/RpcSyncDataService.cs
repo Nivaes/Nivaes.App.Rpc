@@ -22,35 +22,7 @@ internal sealed class RpcSyncDataService(ILogger<RpcSyncDataService> logger)
     {
         logger.LogDebug("Rpc connect");
 
-        var channel = Channel.CreateUnbounded<SyncData>();
-
-        Connections[request.IdClient] = channel;
-
-        try
-        {
-            await foreach (var message in ReadMessages(channel.Reader, context.CancellationToken))
-            {
-                await responseStream.WriteAsync(message);
-            }
-        }
-        catch (OperationCanceledException) when (context.CancellationToken.IsCancellationRequested)
-        {
-            logger.LogDebug("Rpc connect cancelled");
-        }
-        finally
-        {
-            Connections.TryRemove(request.IdClient, out _);
-            logger.LogInformation("Connection closed: {ClientId}", request.IdClient);
-        }
-    }
-
-    private async IAsyncEnumerable<SyncData> ReadMessages(ChannelReader<SyncData> reader, [EnumeratorCancellation] CancellationToken cancellationToken)
-    {
-        await foreach (var message in reader.ReadAllAsync(cancellationToken))
-        {
-            logger.LogTrace($"Send item (Connect): {message.Id}");
-            yield return message;
-        }
+        throw new NotImplementedException();
     }
     #endregion
 
@@ -72,22 +44,4 @@ internal sealed class RpcSyncDataService(ILogger<RpcSyncDataService> logger)
 
         throw new NotImplementedException();
     }
-
-    //private static SyncDataMessage ToMessage(SyncData data) => new()
-    //{
-    //    Id = data.Id.ToString("D"),
-    //    EntityType = data.EntityType,
-    //    Data = ByteString.CopyFrom(data.Data),
-    //    TimeStampTicks = data.TimeStampTicks
-    //};
-
-    //private static SyncData FromMessage(SyncDataMessage data) => new()
-    //{
-    //    Id = Guid.Parse(data.Id),
-    //    EntityType = data.EntityType,
-    //    Data = data.Data.ToByteArray(),
-    //    TimeStampTicks = data.TimeStampTicks
-    //};
 }
-
-

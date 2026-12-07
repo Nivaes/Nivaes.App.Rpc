@@ -25,7 +25,7 @@ internal static class Program
             optionAction.UseSqlite($"Data Source={databasePath}");
         });
 
-        Nivaes.App.Rpc.Sample.GeneratedRegisterRpcDataModelsExtensions.RegisterRpcDataModelsActions();
+        //Nivaes.App.Rpc.Sample.GeneratedRegisterRpcDataModelsExtensions.RegisterRpcDataModelsActions();
 
         using var host = builder.Build();
 

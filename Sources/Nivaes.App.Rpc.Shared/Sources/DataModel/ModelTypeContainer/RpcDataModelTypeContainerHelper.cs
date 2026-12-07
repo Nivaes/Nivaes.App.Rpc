@@ -18,14 +18,14 @@ public static class RpcDataModelTypeContainerHelper
             };
     }
 
-    [Obsolete]
-    public static void RegisterRpcDataModels(RpcDataModelTypeItem[] items)
-    {
-        var combinersContainer = Singleton<RpcDataModelsTypeContainer>.Instance;
+    //[Obsolete]
+    //public static void RegisterRpcDataModels(RpcDataModelTypeItem[] items)
+    //{
+    //    var combinersContainer = Singleton<RpcDataModelsTypeContainer>.Instance;
 
-        foreach(var item in items)
-        {
-            combinersContainer.RpcDataModelsType.Add(item.TypeNameRpcDataModel, item.TypeRpcDataModel);
-        }
-    }
+    //    foreach(var item in items)
+    //    {
+    //        combinersContainer.RpcDataModelsType.Add(item.TypeNameRpcDataModel, item.TypeRpcDataModel);
+    //    }
+    //}
 }

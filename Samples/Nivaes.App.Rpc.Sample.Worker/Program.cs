@@ -26,7 +26,7 @@ builder.AddRpcClient<DatabaseContext>(new Uri(url!), idRepository: 2, idTenant: 
 builder.Services.AddHostedService<Worker>();
 
 SerializerModel.Register<UserDataModel>();
-Nivaes.App.Rpc.Sample.GeneratedRegisterRpcDataModelsExtensions.RegisterRpcDataModelsActions();
+//Nivaes.App.Rpc.Sample.GeneratedRegisterRpcDataModelsExtensions.RegisterRpcDataModelsActions();
 
 builder.AddServiceDefaults();
 
