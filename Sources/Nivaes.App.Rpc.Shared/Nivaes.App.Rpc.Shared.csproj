@@ -38,7 +38,7 @@
 
 	<ItemGroup>
 		<Protobuf Include="Protos\RpcEcho.proto" GrpcServices="Both" />
-		<Protobuf Include="Protos\RdpSyncData.proto" GrpcServices="Both" />
+		<Protobuf Include="Protos\RpcSyncData.proto" GrpcServices="Both" />
 	</ItemGroup>
 
 	<ItemGroup>
