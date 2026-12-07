@@ -17,18 +17,19 @@ message SyncData {
   int64 time_stamp_ticks = 4;
 }
 
+message SyncConnectionRequest {
+  uint32 id_repository = 1;
+  uint32 id_tenant = 2;
+  uint32 id_client = 3;
+  uint32 id_channel = 4;
+}
+
 message SyncDataRequest {
   uint32 id_repository = 1;
   uint32 id_tenant = 2;
   uint32 id_client = 3;
   uint32 id_channel = 4;
   int64 last_timestamp_ticks = 5;
-}
-
-message SyncConnectionRequest {
-  uint32 id_repository = 1;
-  uint32 id_client = 2;
-  uint32 id_channel = 3;
 }
 
 message SyncDataResult {

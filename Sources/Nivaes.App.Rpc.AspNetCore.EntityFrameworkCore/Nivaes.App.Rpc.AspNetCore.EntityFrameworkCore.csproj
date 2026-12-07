@@ -23,6 +23,7 @@
 	<ItemGroup>
 		<PackageReference Include="Grpc.AspNetCore.Server" />
 		<PackageReference Include="Grpc.AspNetCore.Web" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" />
 	</ItemGroup>
 
 	<ItemGroup>

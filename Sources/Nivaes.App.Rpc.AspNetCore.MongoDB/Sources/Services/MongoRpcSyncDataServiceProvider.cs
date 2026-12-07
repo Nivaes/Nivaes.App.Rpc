@@ -74,8 +74,7 @@ internal class MongoRpcSyncDataServiceProvider(IMongoClient mongoClient, ILogger
             Sort = Builders<MongoDocument>.Sort.Ascending(nameof(MongoDocument.TimeStampTicks))
         };
 
-        using var syncDatas = await collection
-            .FindAsync(filter, findOptions, context.CancellationToken);
+        using var syncDatas = await collection.FindAsync(filter, findOptions, context.CancellationToken);
 
         while (await syncDatas.MoveNextAsync(context.CancellationToken))
         {

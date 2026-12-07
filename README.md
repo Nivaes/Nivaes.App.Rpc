@@ -43,13 +43,13 @@ El proyecto que contiene los modelos debe referenciar `Nivaes.App.Rpc`. El gener
 El paquete `Nivaes.App.Rpc.AspNetCore.Server` proporciona las extensiones para registrar y mapear los servicios. El nombre de conexión debe corresponder al cliente MongoDB configurado en el host Aspire:
 
 ```csharp
-using Nivaes.App.Rpc.AspNetCore.Server.Hosting;
+using Nivaes.App.Rpc.AspNetCore.Hosting;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.AddRpcService()
-	.AddMongoRpcService(mongoConnectionName: "DbAppMongo")
-	.AddEfcRpcService();
+builder.RpcService()
+	.AddMongoRpcService(idRepository: 1, mongoConnectionName: "DbAppMongo")
+	.AddEfcRpcService<AppDbContext>(idRepository: 2);
 var app = builder.Build();
 
 Nivaes.App.Rpc.Sample.GeneratedRegisterRpcDataModelsExtensions
@@ -60,6 +60,8 @@ await app.RunAsync();
 ```
 
 En este ejemplo, la llamada generada pertenece al *namespace* `Nivaes.App.Rpc.Sample`, que es el *namespace* raíz del proyecto compartido de modelos. En tu aplicación, usa el *namespace* raíz y el ensamblado donde se definieron tus modelos. El servidor expone los servicios de sincronización y guarda los documentos en MongoDB.
+
+Puedes encadenar varias llamadas a `AddEfcRpcService<TDbContext>` para registrar contextos distintos. Cada llamada debe usar un `IdRepository` único, y cada `TDbContext` debe estar registrado en el contenedor de dependencias.
 
 Las llamadas de sincronización se enrutan al proveedor registrado para su `IdRepository`. Incluye ese identificador en `SyncConnectionRequest` y `SyncDataRequest`; `SendData` lo transmite automáticamente como metadato gRPC desde el argumento `idRepository` del cliente.
 

@@ -25,7 +25,7 @@ internal class Program
 
         builder.RpcService()
             .AddMongoRpcService(idRepository: 1, mongoConnectionName: "DbAppMongo")
-            .AddEfcRpcService(idRepository: 2);
+            .AddEfcRpcService<ServerDatabaseContext>(idRepository: 2);
 
         //Nivaes.App.Rpc.Sample.GeneratedRegisterRpcDataModelsExtensions.RegisterRpcDataModelsActions();
         //RpcDataModelTypeContainerHelper.RegisterRpcDataModels([
