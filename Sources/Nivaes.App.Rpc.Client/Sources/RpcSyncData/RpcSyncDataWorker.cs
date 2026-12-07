@@ -54,7 +54,7 @@
 //            {
 //                await Task.Delay(TimeSpan.FromSeconds(10), cancellationToken);
 //            }
-//            catch(TaskCanceledException) when(cancellationToken.IsCancellationRequested)
+//            catch (TaskCanceledException) when (cancellationToken.IsCancellationRequested)
 //            {
 //                logger.LogDebug("Rpc Cancelation RpcSyncDataWorker.ExecuteAsync");
 
@@ -206,7 +206,7 @@
 //                await db.SaveChangesAsync(cancellationToken);
 //            }
 //            logger.LogDebug("Rpc Reciving saving");
-//        }       
+//        }
 //    }
 
 //    private const string keyLastTimestamp = "LastTimestamp";
@@ -220,7 +220,7 @@
 //        if (lastTimestampSetting != null)
 //        {
 //            long.TryParse(lastTimestampSetting.Value, out var timestamp);
-//            return timestamp;            
+//            return timestamp;
 //        }
 
 //        return 0;

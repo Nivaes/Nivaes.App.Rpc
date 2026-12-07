@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Nivaes.App.Rpc.Client;
-using Nivaes.App.Rpc.Client.RpcSyncData;
 using Nivaes.App.RPC.Client;
 using Nivaes.App.Rpc.Protocol;
 using Nivaes.Serializer;
@@ -54,7 +53,7 @@ internal class RpcSyncDataWorker<TContext>(
             {
                 await Task.Delay(TimeSpan.FromSeconds(10), cancellationToken);
             }
-            catch(TaskCanceledException) when(cancellationToken.IsCancellationRequested)
+            catch (TaskCanceledException) when (cancellationToken.IsCancellationRequested)
             {
                 logger.LogDebug("Rpc Cancelation RpcSyncDataWorker.ExecuteAsync");
 
@@ -206,7 +205,7 @@ internal class RpcSyncDataWorker<TContext>(
                 await db.SaveChangesAsync(cancellationToken);
             }
             logger.LogDebug("Rpc Reciving saving");
-        }       
+        }
     }
 
     private const string keyLastTimestamp = "LastTimestamp";
@@ -220,7 +219,7 @@ internal class RpcSyncDataWorker<TContext>(
         if (lastTimestampSetting != null)
         {
             long.TryParse(lastTimestampSetting.Value, out var timestamp);
-            return timestamp;            
+            return timestamp;
         }
 
         return 0;

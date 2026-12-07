@@ -3,7 +3,7 @@ using Aspire.Hosting.Testing;
 using Grpc.Net.Client;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using Nivaes.App.Rpc.Client.RpcSyncData;
+using Nivaes.App.Rpc.Client;
 using Nivaes.App.Rpc.Protocol;
 
 namespace Nivaes.App.Rpc.Sample.Tests

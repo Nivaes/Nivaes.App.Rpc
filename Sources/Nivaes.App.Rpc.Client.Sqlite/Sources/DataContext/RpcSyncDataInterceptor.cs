@@ -2,7 +2,6 @@
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Logging;
-using Nivaes.App.Rpc.Client.RpcSyncData;
 using Nivaes.App.RPC.Client;
 using Nivaes.Serializer;
 
@@ -20,30 +19,6 @@ namespace Nivaes.App.Rpc.Client
             _rpcSyncDbFactory = rpcSyncDbFactory;
             _rpcSyncSignal = signal;
             _logger = logger;
-        }
-
-        public override void SaveChangesCanceled(DbContextEventData eventData)
-        {
-            System.Diagnostics.Debugger.Break();
-            base.SaveChangesCanceled(eventData);
-        }
-
-        public override Task SaveChangesCanceledAsync(DbContextEventData eventData, CancellationToken cancellationToken = default)
-        {
-            System.Diagnostics.Debugger.Break();
-            return base.SaveChangesCanceledAsync(eventData, cancellationToken);
-        }
-
-        public override void SaveChangesFailed(DbContextErrorEventData eventData)
-        {
-            System.Diagnostics.Debugger.Break();
-            base.SaveChangesFailed(eventData);
-        }
-
-        public override Task SaveChangesFailedAsync(DbContextErrorEventData eventData, CancellationToken cancellationToken = default)
-        {
-            System.Diagnostics.Debugger.Break();
-            return base.SaveChangesFailedAsync(eventData, cancellationToken);
         }
 
         #region SavingChanges
@@ -171,17 +146,5 @@ namespace Nivaes.App.Rpc.Client
             };
         }
         #endregion
-
-        public override InterceptionResult ThrowingConcurrencyException(ConcurrencyExceptionEventData eventData, InterceptionResult result)
-        {
-            System.Diagnostics.Debugger.Break();
-            return base.ThrowingConcurrencyException(eventData, result);
-        }
-
-        public override ValueTask<InterceptionResult> ThrowingConcurrencyExceptionAsync(ConcurrencyExceptionEventData eventData, InterceptionResult result, CancellationToken cancellationToken = default)
-        {
-            System.Diagnostics.Debugger.Break();
-            return base.ThrowingConcurrencyExceptionAsync(eventData, result, cancellationToken);
-        }
     }
 }
