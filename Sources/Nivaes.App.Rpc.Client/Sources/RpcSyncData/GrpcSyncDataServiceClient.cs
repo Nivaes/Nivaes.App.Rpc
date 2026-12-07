@@ -11,21 +11,21 @@ public sealed class GrpcSyncDataServiceClient(GrpcChannel channel) : ISyncDataSe
 {
     private readonly SyncDataService.SyncDataServiceClient client = new(channel);
 
-    public IAsyncEnumerable<SyncData> Connect(SyncConnectionRequestMessage request, CancellationToken cancellationToken = default)
+    public IAsyncEnumerable<SyncData> Connect(SyncConnectionRequest request, CancellationToken cancellationToken = default)
     {
         var call = client.Connect(request, cancellationToken: cancellationToken);
 
         return ReadResponse(call, cancellationToken);
     }
 
-    public IAsyncEnumerable<SyncData> GetData(SyncDataRequestMessage request, CancellationToken cancellationToken = default)
+    public IAsyncEnumerable<SyncData> GetData(SyncDataRequest request, CancellationToken cancellationToken = default)
     {
         var call = client.GetData(request, cancellationToken: cancellationToken);
 
         return ReadResponse(call, cancellationToken);
     }
 
-    public async Task<SyncDataResultMessage> SendData(
+    public async Task<SyncDataResult> SendData(
         IAsyncEnumerable<SyncData> datas,
         uint idRepository,
         uint idTenant,
@@ -42,7 +42,7 @@ public sealed class GrpcSyncDataServiceClient(GrpcChannel channel) : ISyncDataSe
 
         await foreach (var data in datas.WithCancellation(cancellationToken))
         {
-            await call.RequestStream.WriteAsync(ToMessage(data));
+            await call.RequestStream.WriteAsync(data);
         }
 
         await call.RequestStream.CompleteAsync();
@@ -51,31 +51,31 @@ public sealed class GrpcSyncDataServiceClient(GrpcChannel channel) : ISyncDataSe
     }
 
     private static async IAsyncEnumerable<SyncData> ReadResponse(
-        AsyncServerStreamingCall<SyncDataMessage> call,
+        AsyncServerStreamingCall<SyncData> call,
         [EnumeratorCancellation] CancellationToken cancellationToken)
     {
         using (call)
         {
             while (await call.ResponseStream.MoveNext(cancellationToken))
             {
-                yield return FromMessage(call.ResponseStream.Current);
+                yield return call.ResponseStream.Current;
             }
         }
     }
 
-    private static SyncDataMessage ToMessage(SyncData data) => new()
-    {
-        Id = data.Id.ToString("D"),
-        EntityType = data.EntityType,
-        Data = ByteString.CopyFrom(data.Data),
-        TimeStampTicks = data.TimeStampTicks
-    };
+    //private static SyncData ToMessage(SyncData data) => new()
+    //{
+    //    Id = data.Id.ToString("D"),
+    //    EntityType = data.EntityType,
+    //    Data = ByteString.CopyFrom(data.Data),
+    //    TimeStampTicks = data.TimeStampTicks
+    //};
 
-    private static SyncData FromMessage(SyncDataMessage data) => new()
-    {
-        Id = Guid.Parse(data.Id),
-        EntityType = data.EntityType,
-        Data = data.Data.ToByteArray(),
-        TimeStampTicks = data.TimeStampTicks
-    };
+    //private static SyncData FromMessage(SyncData data) => new()
+    //{
+    //    Id = Guid.Parse(data.Id),
+    //    EntityType = data.EntityType,
+    //    Data = data.Data.ToByteArray(),
+    //    TimeStampTicks = data.TimeStampTicks
+    //};
 }

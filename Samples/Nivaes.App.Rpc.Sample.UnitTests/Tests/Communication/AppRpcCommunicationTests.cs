@@ -9,6 +9,7 @@ using Nivaes.App.Rpc.Sample;
 using Nivaes.App.Rpc.Protocol;
 using Nivaes.DataTestGenerator;
 using Nivaes.Serializer;
+using Google.Protobuf;
 
 namespace Nivaes.App.Rpc.Sample.Tests
 {
@@ -78,8 +79,8 @@ namespace Nivaes.App.Rpc.Sample.Tests
 
                 yield return new SyncData
                 {
-                    Id = item.Id,
-                    Data = itemData,
+                    Id = item.Id.ToString("D"),
+                    Data = ByteString.CopyFrom(itemData),
                     EntityType = idType,
                     TimeStampTicks = DateTime.UtcNow.Ticks
                 };
@@ -88,7 +89,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
 
             await syncDataService.SendData(items, 2, 10, 1, fixture.CancellationToken);
 
-            var requestGet = new SyncDataRequestMessage
+            var requestGet = new SyncDataRequest
             {
                 IdTenant = 10,
                 IdClient = 1,
@@ -100,7 +101,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
             var syncDataCopy = await itemsCopy.FirstOrDefaultAsync();
             syncDataCopy.ShouldNotBeNull();
 
-            var itemData = SerializerModel.Deserialize(syncDataCopy.EntityType, syncDataCopy.Data);
+            var itemData = SerializerModel.Deserialize(syncDataCopy.EntityType, syncDataCopy.Data.Span);
 
             itemData.ShouldNotBeNull();
         }
@@ -112,7 +113,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
 
             var connectionTask = Task.Run(async() =>
             {
-                var requestSend = new SyncConnectionRequestMessage
+                var requestSend = new SyncConnectionRequest
                 {
                     IdClient = 1
                 };
@@ -122,7 +123,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
                 {
                     item.ShouldNotBeNull();
 
-                    var itemData = SerializerModel.Deserialize(item.EntityType, item.Data);
+                    var itemData = SerializerModel.Deserialize(item.EntityType, item.Data.Span);
 
                     itemData.ShouldNotBeNull();
                     var user = (UserDataModel)itemData;
@@ -157,8 +158,8 @@ namespace Nivaes.App.Rpc.Sample.Tests
 
                     yield return new SyncData
                     {
-                        Id = item.Id,
-                        Data = itemData.ToArray(),
+                        Id = item.Id.ToString("D"),
+                        Data = ByteString.CopyFrom(itemData),
                         EntityType = idType,
                         TimeStampTicks = DateTime.UtcNow.Ticks
                     };
@@ -194,7 +195,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
 
             async Task Connection(uint i)
             {
-                var requestSend = new SyncConnectionRequestMessage
+                var requestSend = new SyncConnectionRequest
                 {
                     IdClient = i
                 };
@@ -207,7 +208,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
                     {
                         item.ShouldNotBeNull();
 
-                        var itemData = SerializerModel.Deserialize(item.EntityType, item.Data);
+                        var itemData = SerializerModel.Deserialize(item.EntityType, item.Data.Span);
 
                         itemData.ShouldNotBeNull();
                         var user = (UserDataModel)itemData;
@@ -253,8 +254,8 @@ namespace Nivaes.App.Rpc.Sample.Tests
 
                     yield return new SyncData
                     {
-                        Id = item.Id,
-                        Data = itemData,
+                        Id = item.Id.ToString("D"),
+                        Data = ByteString.CopyFrom(itemData),
                         EntityType = idClass,
                         TimeStampTicks = DateTime.UtcNow.Ticks
                     };

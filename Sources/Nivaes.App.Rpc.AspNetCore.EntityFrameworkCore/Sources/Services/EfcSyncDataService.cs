@@ -10,15 +10,15 @@ namespace Nivaes.App.Rpc.AspNetCore.MongoDB;
 
 [Obsolete]
 internal sealed class EfcSyncDataService(ILogger<EfcSyncDataService> logger)
-    : global::Nivaes.App.Rpc.Protocol.SyncDataService.SyncDataServiceBase
+    : global::Nivaes.App.Rpc.SyncDataService.SyncDataServiceBase
 {
     private const string CollectionName = "Items";
     private static readonly ConcurrentDictionary<uint, Channel<SyncData>> Connections = new();
 
     #region Connect
     public override async Task Connect(
-        SyncConnectionRequestMessage request,
-        IServerStreamWriter<SyncDataMessage> responseStream,
+        SyncConnectionRequest request,
+        IServerStreamWriter<SyncData> responseStream,
         ServerCallContext context)
     {
         logger.LogDebug("Rpc connect");
@@ -31,7 +31,7 @@ internal sealed class EfcSyncDataService(ILogger<EfcSyncDataService> logger)
         {
             await foreach (var message in ReadMessages(channel.Reader, context.CancellationToken))
             {
-                await responseStream.WriteAsync(ToMessage(message));
+                await responseStream.WriteAsync(message);
             }
         }
         catch (OperationCanceledException) when (context.CancellationToken.IsCancellationRequested)
@@ -56,8 +56,8 @@ internal sealed class EfcSyncDataService(ILogger<EfcSyncDataService> logger)
     #endregion
 
     public override async Task GetData(
-        SyncDataRequestMessage request,
-        IServerStreamWriter<SyncDataMessage> responseStream,
+        SyncDataRequest request,
+        IServerStreamWriter<SyncData> responseStream,
         ServerCallContext context)
     {
         logger.LogDebug("Rpc GetData");
@@ -65,8 +65,8 @@ internal sealed class EfcSyncDataService(ILogger<EfcSyncDataService> logger)
         throw new NotImplementedException();
     }
 
-    public override async Task<SyncDataResultMessage> SendData(
-        IAsyncStreamReader<SyncDataMessage> datas,
+    public override async Task<SyncDataResult> SendData(
+        IAsyncStreamReader<SyncData> datas,
         ServerCallContext context)
     {
         logger.LogDebug("Rpc SendData");
@@ -74,21 +74,21 @@ internal sealed class EfcSyncDataService(ILogger<EfcSyncDataService> logger)
         throw new NotImplementedException();
     }
 
-    private static SyncDataMessage ToMessage(SyncData data) => new()
-    {
-        Id = data.Id.ToString("D"),
-        EntityType = data.EntityType,
-        Data = ByteString.CopyFrom(data.Data),
-        TimeStampTicks = data.TimeStampTicks
-    };
+    //private static SyncData ToMessage(SyncData data) => new()
+    //{
+    //    Id = data.Id.ToString("D"),
+    //    EntityType = data.EntityType,
+    //    Data = ByteString.CopyFrom(data.Data),
+    //    TimeStampTicks = data.TimeStampTicks
+    //};
 
-    private static SyncData FromMessage(SyncDataMessage data) => new()
-    {
-        Id = Guid.Parse(data.Id),
-        EntityType = data.EntityType,
-        Data = data.Data.ToByteArray(),
-        TimeStampTicks = data.TimeStampTicks
-    };
+    //private static SyncData FromMessage(SyncDataMessage data) => new()
+    //{
+    //    Id = Guid.Parse(data.Id),
+    //    EntityType = data.EntityType,
+    //    Data = data.Data.ToByteArray(),
+    //    TimeStampTicks = data.TimeStampTicks
+    //};
 }
 
 

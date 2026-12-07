@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Google.Protobuf;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Logging;
@@ -139,8 +140,8 @@ namespace Nivaes.App.Rpc.Client
 
             return new SyncData
             {
-                Id = item.Id,
-                Data = itemData.ToArray(),
+                Id = item.Id.ToString("D"),
+                Data = ByteString.CopyFrom(itemData),
                 EntityType = entityType,
                 TimeStampTicks = item.DateTimeStampTicks,
             };

@@ -130,7 +130,7 @@ internal class RpcSyncDataWorker<TContext>(
     {
         logger.LogDebug("Rpc RpcSyncDataWorker.ReadDatas.");
 
-        var rquest = new SyncDataRequestMessage
+        var rquest = new SyncDataRequest
         {
             IdTenant = clientConfiguration.IdTenant,
             IdClient = clientConfiguration.IdClient,
@@ -159,7 +159,7 @@ internal class RpcSyncDataWorker<TContext>(
     private async Task ReceiverDatas(CancellationToken cancellationToken)
     {
         logger.LogDebug("Rpc RpcSyncDataWorker.ReceiverDatas.");
-        var requestSend = new SyncConnectionRequestMessage
+        var requestSend = new SyncConnectionRequest
         {
             IdClient = clientConfiguration.IdClient
         };
@@ -196,7 +196,7 @@ internal class RpcSyncDataWorker<TContext>(
             //    continue;
             //}
 
-            var dataItem = (IRpcDataModel?)SerializerModel.Deserialize(item.EntityType, item.Data);
+            var dataItem = (IRpcDataModel?)SerializerModel.Deserialize(item.EntityType, item.Data.Span);
 
             await db.UpdateItemAsync(dataItem!);
 

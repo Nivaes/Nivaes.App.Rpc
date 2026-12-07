@@ -2,22 +2,22 @@ syntax = "proto3";
 
 package nivaes.app.rpc.v1;
 
-option csharp_namespace = "Nivaes.App.Rpc.Protocol";
+option csharp_namespace = "Nivaes.App.Rpc";
 
 service SyncDataService {
-  rpc Connect (SyncConnectionRequestMessage) returns (stream SyncDataMessage);
-  rpc GetData (SyncDataRequestMessage) returns (stream SyncDataMessage);
-  rpc SendData (stream SyncDataMessage) returns (SyncDataResultMessage);
+  rpc Connect (SyncConnectionRequest) returns (stream SyncData);
+  rpc GetData (SyncDataRequest) returns (stream SyncData);
+  rpc SendData (stream SyncData) returns (SyncDataResult);
 }
 
-message SyncDataMessage {
+message SyncData {
   string id = 1;
   uint32 entity_type = 2;
   bytes data = 3;
   int64 time_stamp_ticks = 4;
 }
 
-message SyncDataRequestMessage {
+message SyncDataRequest {
   uint32 id_repository = 1;
   uint32 id_tenant = 2;
   uint32 id_client = 3;
@@ -25,12 +25,12 @@ message SyncDataRequestMessage {
   int64 last_timestamp_ticks = 5;
 }
 
-message SyncConnectionRequestMessage {
+message SyncConnectionRequest {
   uint32 id_repository = 1;
   uint32 id_client = 2;
   uint32 id_channel = 3;
 }
 
-message SyncDataResultMessage {
+message SyncDataResult {
   bool success = 1;
 }

@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Nivaes.App.Rpc;
 using Nivaes.App.Rpc.Client;
+using Nivaes.App.Rpc.Protocol;
 
 namespace Nivaes.App.RPC.Client;
 
