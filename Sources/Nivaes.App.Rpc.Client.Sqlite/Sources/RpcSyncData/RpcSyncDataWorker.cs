@@ -160,7 +160,8 @@ internal class RpcSyncDataWorker<TContext>(
         var requestSend = new SyncConnectionRequest
         {
             IdRepository = clientConfiguration.IdRepository,
-            IdClient = clientConfiguration.IdClient
+            IdTenant = clientConfiguration.IdTenant,
+            IdClient = clientConfiguration.IdClient,
         };
 
         var connection = syncDataService.Connect(requestSend, cancellationToken);

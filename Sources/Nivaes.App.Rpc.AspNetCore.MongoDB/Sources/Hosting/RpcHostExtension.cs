@@ -11,10 +11,10 @@ namespace Nivaes.App.Rpc.AspNetCore.Hosting
 {
     public static class MongoRpcServiceHostExtensions
     {
-        public static IRpcHostApplicationBuilder AddMongoRpcService(this IRpcHostApplicationBuilder builder, uint idRepository, string mongoConnectionName)
+        public static IRpcHostApplicationBuilder AddMongoRpcService(this IRpcHostApplicationBuilder builder, string repositoryName, string mongoConnectionName)
         {
             builder.AddMongoDBClient(connectionName: mongoConnectionName);
-            builder.Services.AddKeyedScoped<IRpcSyncDataServiceProvider, MongoRpcSyncDataServiceProvider>(idRepository);
+            builder.Services.AddKeyedScoped<IRpcSyncDataServiceProvider, MongoRpcSyncDataServiceProvider>(repositoryName);
 
             return builder;
         }

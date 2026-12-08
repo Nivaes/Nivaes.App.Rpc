@@ -7,7 +7,7 @@ using Nivaes.App.Rpc.Protocol;
 
 namespace Nivaes.App.Rpc.Client;
 
-public sealed class GrpcSyncDataServiceClient(GrpcChannel channel) : ISyncDataService
+public sealed class RpcSyncDataServiceClient(GrpcChannel channel) : ISyncDataService
 {
     private readonly SyncDataService.SyncDataServiceClient client = new(channel);
 
@@ -27,14 +27,14 @@ public sealed class GrpcSyncDataServiceClient(GrpcChannel channel) : ISyncDataSe
 
     public async Task<SyncDataResult> SendData(
         IAsyncEnumerable<SyncData> datas,
-        uint idRepository,
+        uint IdRepository,
         uint idTenant,
         uint idClient,
         CancellationToken cancellationToken = default)
     {
         var headers = new Metadata
         {
-            { "idrepository", idRepository.ToString(CultureInfo.InvariantCulture) },
+            { "idrepository", IdRepository.ToString(CultureInfo.InvariantCulture) },
             { "idtenant", idTenant.ToString(CultureInfo.InvariantCulture) },
             { "idclient", idClient.ToString(CultureInfo.InvariantCulture) }
         };
@@ -63,20 +63,4 @@ public sealed class GrpcSyncDataServiceClient(GrpcChannel channel) : ISyncDataSe
             }
         }
     }
-
-    //private static SyncData ToMessage(SyncData data) => new()
-    //{
-    //    Id = data.Id.ToString("D"),
-    //    EntityType = data.EntityType,
-    //    Data = ByteString.CopyFrom(data.Data),
-    //    TimeStampTicks = data.TimeStampTicks
-    //};
-
-    //private static SyncData FromMessage(SyncData data) => new()
-    //{
-    //    Id = Guid.Parse(data.Id),
-    //    EntityType = data.EntityType,
-    //    Data = data.Data.ToByteArray(),
-    //    TimeStampTicks = data.TimeStampTicks
-    //};
 }

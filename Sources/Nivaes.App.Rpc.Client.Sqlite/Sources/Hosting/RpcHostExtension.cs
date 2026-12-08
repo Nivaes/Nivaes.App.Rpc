@@ -13,7 +13,7 @@ namespace Nivaes.App.Rpc.Client.Hosting
 
         public static IHostApplicationBuilder AddRpcClient<TContext>(this IHostApplicationBuilder builder,
             Uri url,
-            uint idRepository,
+            string repositoryName,
             uint idTenant,
             uint idClient,
             Action<IServiceProvider, DbContextOptionsBuilder> optionsAction)
@@ -50,7 +50,7 @@ namespace Nivaes.App.Rpc.Client.Hosting
             {
                 var channel = sp.GetRequiredService<GrpcChannel>();
 
-                return new GrpcSyncDataServiceClient(channel);
+                return new RpcSyncDataServiceClient(channel);
             });
 
             builder.Services.AddSingleton<RpcSyncDataSignal>();
@@ -58,9 +58,9 @@ namespace Nivaes.App.Rpc.Client.Hosting
             builder.Services.AddSingleton<SyncClientConfiguration>(
                 new SyncClientConfiguration 
                 {
+                    IdRepository = repositoryName.RepositoryHash(),
                     IdClient = idClient,
                     IdTenant = idTenant,
-                    IdRepository = idRepository
                 }
             );
 

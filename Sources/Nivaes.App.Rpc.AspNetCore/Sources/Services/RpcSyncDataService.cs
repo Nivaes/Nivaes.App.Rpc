@@ -41,11 +41,11 @@ internal sealed class RpcSyncDataService(
     private static uint GetIdRepository(ServerCallContext context)
     {
         var value = context.RequestHeaders.FirstOrDefault(header => header.Key == "idrepository")?.Value;
-        if (uint.TryParse(value, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var idRepository))
+        if (!uint.TryParse(value, out var idRepository))
         {
-            return idRepository;
+            throw new RpcException(new Status(StatusCode.InvalidArgument, "The idrepository header is required."));
         }
 
-        throw new RpcException(new Status(StatusCode.InvalidArgument, "The idrepository header is required and must be an unsigned integer."));
+        return idRepository;
     }
 }

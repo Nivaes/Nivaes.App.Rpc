@@ -87,11 +87,11 @@ namespace Nivaes.App.Rpc.Sample.Tests
             }
             var items = GetUsers();
 
-            await syncDataService.SendData(items, 2, 10, 1, fixture.CancellationToken);
+            await syncDataService.SendData(items, "DbAppMongo".RepositoryHash(), 10, 1, fixture.CancellationToken);
 
             var requestGet = new SyncDataRequest
             {
-                IdRepository = 2,
+                IdRepository = "DbAppMongo".RepositoryHash(),
                 IdTenant = 10,
                 IdClient = 1,
                 LastTimestampTicks = DateTime.UtcNow.Ticks
@@ -116,7 +116,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
             {
                 var requestSend = new SyncConnectionRequest
                 {
-                    IdRepository = 2,
+                    IdRepository = "DbAppMongo".RepositoryHash(),
                     IdClient = 1
                 };
                 var connection = syncDataService.Connect(requestSend, fixture.CancellationToken);
@@ -171,7 +171,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
 
             try
             {
-                await syncDataService.SendData(items, 2, 12, 1, fixture.CancellationToken);
+                await syncDataService.SendData(items, "DbAppMongo".RepositoryHash(), 12, 1, fixture.CancellationToken);
             }
             catch (RpcException ex)
             {
@@ -199,7 +199,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
             {
                 var requestSend = new SyncConnectionRequest
                 {
-                    IdRepository = 2,
+                    IdRepository = "DbAppMongo".RepositoryHash(),
                     IdClient = i
                 };
                 var connection = syncDataService.Connect(requestSend, fixture.CancellationToken);
@@ -265,7 +265,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
                 }
             }
             var items = GetUsers();
-            await syncDataService.SendData(items, 2, 13, 1, fixture.CancellationToken);
+            await syncDataService.SendData(items, "DbAppMongo".RepositoryHash(), 13, 1, fixture.CancellationToken);
         }
     }
 }

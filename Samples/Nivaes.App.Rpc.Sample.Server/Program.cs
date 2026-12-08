@@ -24,8 +24,8 @@ internal class Program
         builder.Services.AddHealthChecks();
 
         builder.RpcService()
-            .AddMongoRpcService(idRepository: 1, mongoConnectionName: "DbAppMongo")
-            .AddEfcRpcService<ServerDatabaseContext>(idRepository: 2);
+            .AddMongoRpcService(repositoryName: "DbAppMongo", mongoConnectionName: "DbAppMongo")
+            .AddEfcRpcService<ServerDatabaseContext>(repositoryName: "ServerDatabaseContext");
 
         //Nivaes.App.Rpc.Sample.GeneratedRegisterRpcDataModelsExtensions.RegisterRpcDataModelsActions();
         //RpcDataModelTypeContainerHelper.RegisterRpcDataModels([

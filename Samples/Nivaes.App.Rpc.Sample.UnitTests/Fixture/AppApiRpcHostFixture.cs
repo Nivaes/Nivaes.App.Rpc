@@ -94,7 +94,7 @@ namespace Nivaes.App.Rpc.Sample.Tests
 
             var channel = GrpcChannel.ForAddress(httpClient.BaseAddress!);
 
-            return new GrpcSyncDataServiceClient(channel);
+            return new RpcSyncDataServiceClient(channel);
         }
 
         public async ValueTask DisposeAsync()

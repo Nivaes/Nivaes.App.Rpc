@@ -43,7 +43,12 @@
 
 	<ItemGroup>
 		<InternalsVisibleTo Include="Nivaes.App.Rpc.Client" />
-		<InternalsVisibleTo Include="Nivaes.App.Rpc.AspNetCore.Server" />
+		<InternalsVisibleTo Include="Nivaes.App.Rpc.Client.Sqlite" />
+		<InternalsVisibleTo Include="Nivaes.App.Rpc.Client.LiteDB" />
+		<InternalsVisibleTo Include="Nivaes.App.Rpc.AspNetCore" />
+		<InternalsVisibleTo Include="Nivaes.App.Rpc.AspNetCore.EntityFrameworkCore" />
+		<InternalsVisibleTo Include="Nivaes.App.Rpc.AspNetCore.MongoDB" />
+		<InternalsVisibleTo Include="Nivaes.App.Rpc.Sample.UnitTests" />
 		<InternalsVisibleTo Include="Nivaes.App.Rpc.Sample.Tests" />
 	</ItemGroup>
 
