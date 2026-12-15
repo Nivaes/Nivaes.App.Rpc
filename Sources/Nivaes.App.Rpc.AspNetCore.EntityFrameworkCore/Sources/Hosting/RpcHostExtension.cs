@@ -13,8 +13,8 @@ namespace Nivaes.App.Rpc.AspNetCore.Hosting
         public static IRpcHostApplicationBuilder AddEfcRpcService<TDbContext>(this IRpcHostApplicationBuilder builder, string repositoryName)
             where TDbContext : DbContext
         {
-            //var idRepository = repositoryName.RepositoryHash();
-            builder.Services.AddKeyedScoped<IRpcSyncDataServiceProvider, EfcSyncDataServiceProvider<TDbContext>>(repositoryName);
+            var idRepository = repositoryName.RepositoryHash();
+            builder.Services.AddKeyedScoped<IRpcSyncDataServiceProvider, EfcSyncDataServiceProvider<TDbContext>>(idRepository);
 
             return builder;
         }

@@ -11,7 +11,10 @@ namespace Nivaes.App.Rpc.AspNetCore
     {
         public static IRpcHostApplicationBuilder RpcService(this IHostApplicationBuilder builder)
         {
-            builder.Services.AddGrpc();
+            builder.Services.AddGrpc(options =>
+            {
+                options.EnableDetailedErrors = builder.Environment.IsDevelopment();
+            });
             builder.Services.TryAddScoped<RpcSyncHandlerFactory>();
 
             return new RpcHostApplicationBuilder(builder);
