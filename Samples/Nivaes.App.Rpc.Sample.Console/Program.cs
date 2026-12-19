@@ -22,13 +22,13 @@ internal static class Program
         var url = builder.Configuration["services:RpcSampleSerice:Grpc:0"];
         var databasePath = "client.db";
 
-        builder.AddRpcClient<DatabaseContext>(new Uri(url!), repositoryName: "DbAppMongo", idTenant: 100, idClient: 1, (sp, optionAction) =>
-        {
-            optionAction.UseSqlite($"Data Source={databasePath}");
-        });
+        builder.AddRpcClient<DatabaseContext>(new Uri(url!), repositoryName: "DbAppMongo", idTenant: 100, idClient: 1, 
+            (sp, optionAction) =>
+            {
+                optionAction.UseSqlite($"Data Source={databasePath}");
+            });
 
         SerializerModel.Register<UserDataModel>();
-        //Nivaes.App.Rpc.Sample.GeneratedRegisterRpcDataModelsExtensions.RegisterRpcDataModelsActions();
 
         using var host = builder.Build();
 
@@ -40,7 +40,7 @@ internal static class Program
 
         try
         {
-            await DatabaseStart.InitializeDatabase(host);
+            await ClientDatabaseStart.InitializeDatabase(host);
 
             await SaveUsers(host);
 
@@ -54,7 +54,6 @@ internal static class Program
 
     private static async Task SaveUsers(IHost host)
     {
-        //await using DatabaseContext db = new DatabaseContext();
         var factory = host.Services.GetService<IDbContextFactory<DatabaseContext>>();
 
         await using var db = await factory!.CreateDbContextAsync();

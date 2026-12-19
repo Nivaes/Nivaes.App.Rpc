@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Design;
 
 namespace Nivaes.App.Rpc.Sample.Client;
 
-public class DatabaseContextFactory
+public class ClientDatabaseContextFactory
     : IDesignTimeDbContextFactory<DatabaseContext>
 {
     public DatabaseContext CreateDbContext(string[] args)

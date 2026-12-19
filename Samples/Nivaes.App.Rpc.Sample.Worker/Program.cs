@@ -30,7 +30,7 @@ var host = builder.Build();
 
 await host.Services.InitializeRpcClientAsync();
 
-await DatabaseStart.InitializeDatabase(host);
+await ClientDatabaseStart.InitializeDatabase(host);
 
 await host.RunAsync();
 

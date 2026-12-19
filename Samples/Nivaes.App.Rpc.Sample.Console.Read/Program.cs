@@ -37,7 +37,7 @@ internal static class Program
 
         try
         {
-            await DatabaseStart.InitializeDatabase(host);
+            await ClientDatabaseStart.InitializeDatabase(host);
 
             //await SaveUsers(host);
             await Task.Delay(6000);

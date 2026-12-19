@@ -6,7 +6,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Nivaes.App.Rpc.Sample.Client;
 
-public static class DatabaseStart
+public static class ClientDatabaseStart
 {
     public static async Task InitializeDatabase(IHost host)
     {
