@@ -114,9 +114,6 @@ internal abstract class RpcSyncDataWorker<TContext>(
 
             items.Delete(item.Id);
         }
-
-        //await db.SaveChangesAsync(cancellationToken);
-        yield return null;
     }
 
     /// <summary>
@@ -128,14 +125,14 @@ internal abstract class RpcSyncDataWorker<TContext>(
     {
         logger.LogDebug("Rpc RpcSyncDataWorker.ReadDatas.");
 
-        //var rquest = new SyncDataRequestMessage
-        //{
-        //    IdTenant = clientConfiguration.IdTenant,
-        //    IdClient = clientConfiguration.IdClient,
-        //    LastTimestampTicks = await LastTimestampSetting(cancellationToken) - TimeSpan.FromMinutes(5).Ticks
-        //};
+        var request = new SyncDataRequest
+        {
+            IdTenant = clientConfiguration.IdTenant,
+            IdClient = clientConfiguration.IdClient,
+            LastTimestampTicks = await LastTimestampSetting(cancellationToken) - TimeSpan.FromMinutes(5).Ticks
+        };
 
-        //var items = syncDataService.GetData(rquest, cancellationToken);
+        var items = syncDataService.GetData(request, cancellationToken);
 
         //try
         //{
@@ -206,22 +203,21 @@ internal abstract class RpcSyncDataWorker<TContext>(
     //    //}
     //}
 
-    //private const string keyLastTimestamp = "LastTimestamp";
+    private const string keyLastTimestamp = "LastTimestamp";
 
-    ////private async Task<long> LastTimestampSetting(CancellationToken cancellationToken)
-    ////{
-    ////    await using var db = await syncDbFactory.CreateDbContextAsync(cancellationToken);
+    private async Task<long> LastTimestampSetting(CancellationToken cancellationToken)
+    {
+        var items = syncCacheLiteDb.GetCollection<SyncSetting>();
+        var setting = items.Query().Where(x => x.Key == keyLastTimestamp).FirstOrDefault();
 
-    ////    var lastTimestampSetting = await db.SyncSetting.Where(x => x.Key == keyLastTimestamp).FirstOrDefaultAsync(cancellationToken);
+        if (setting != null)
+        {
+            long.TryParse(setting.Value, out var timestamp);
+            return timestamp;
+        }
 
-    ////    if (lastTimestampSetting != null)
-    ////    {
-    ////        long.TryParse(lastTimestampSetting.Value, out var timestamp);
-    ////        return timestamp;
-    ////    }
-
-    ////    return 0;
-    ////}
+        return 0;
+    }
 
     //private async Task UpdateLastTimestampSetting(CancellationToken cancellationToken)
     //{

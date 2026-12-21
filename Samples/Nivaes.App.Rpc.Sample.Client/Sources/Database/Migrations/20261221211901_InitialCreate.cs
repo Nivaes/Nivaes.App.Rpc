@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Nivaes.App.RPC.Sample.Client.Sources.Database.Migrations;
 
 /// <inheritdoc />
-public partial class _20261219121043_InitialCreate : Migration
+public partial class _20261221211901_InitialCreate : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)

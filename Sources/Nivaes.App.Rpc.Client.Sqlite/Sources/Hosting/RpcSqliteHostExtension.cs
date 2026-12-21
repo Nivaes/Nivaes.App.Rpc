@@ -20,7 +20,7 @@ namespace Nivaes.App.Rpc.Client.Hosting
             Action<IServiceProvider, DbContextOptionsBuilder> optionsAction)
             where TContext : DbContext
         {
-            return RpcHostExtension.AddRpcClient(builder, url, repositoryName.RepositoryHash(), idTenant, idClient);
+            return AddRpcClient<TContext>(builder, url, repositoryName.RepositoryHash(), idTenant, idClient, optionsAction);
         }
 
         public static IHostApplicationBuilder AddRpcClient<TContext>(this IHostApplicationBuilder builder,

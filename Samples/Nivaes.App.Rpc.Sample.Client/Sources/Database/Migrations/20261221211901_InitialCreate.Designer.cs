@@ -11,8 +11,8 @@ using Nivaes.App.Rpc.Sample.Client;
 namespace Nivaes.App.RPC.Sample.Client.Sources.Database.Migrations;
 
 [DbContext(typeof(ClientDatabaseContext))]
-[Migration("20261219121043_InitialCreate")]
-partial class _20261219121043_InitialCreate
+[Migration("20261221211901_InitialCreate")]
+partial class _20261221211901_InitialCreate
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
