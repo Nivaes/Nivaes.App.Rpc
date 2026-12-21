@@ -42,23 +42,23 @@ builder.AddDotnetProject(
                 .WithReference(appWebApi)
                 .WaitFor(appWebApi);
 
-builder.AddDotnetProject(
-                    "RpcSampleConsoleRead",
-                    Path.Combine("..", "..", "..", "Samples", "Nivaes.App.Rpc.Sample.Console.Read", "Nivaes.App.Rpc.Sample.Console.Reader.csproj"))
-                .WithReference(appWebApi)
-                .WaitFor(appWebApi);
+//builder.AddDotnetProject(
+//                    "RpcSampleConsoleRead",
+//                    Path.Combine("..", "..", "..", "Samples", "Nivaes.App.Rpc.Sample.Console.Read", "Nivaes.App.Rpc.Sample.Console.Reader.csproj"))
+//                .WithReference(appWebApi)
+//                .WaitFor(appWebApi);
 
-builder.AddDotnetProject(
-                    "RpcSampleConsoleWriter",
-                    Path.Combine("..", "..", "..", "Samples", "Nivaes.App.Rpc.Sample.Console.Writer", "Nivaes.App.Rpc.Sample.Console.Writer.csproj"))
-                .WithReference(appWebApi)
-                .WaitFor(appWebApi);
+//builder.AddDotnetProject(
+//                    "RpcSampleConsoleWriter",
+//                    Path.Combine("..", "..", "..", "Samples", "Nivaes.App.Rpc.Sample.Console.Writer", "Nivaes.App.Rpc.Sample.Console.Writer.csproj"))
+//                .WithReference(appWebApi)
+//                .WaitFor(appWebApi);
 
-builder.AddDotnetProject(
-                    "RpcSampleConsoleWorker",
-                    Path.Combine("..", "..", "..", "Samples", "Nivaes.App.Rpc.Sample.Worker", "Nivaes.App.Rpc.Sample.Worker.csproj"))
-                .WithReference(appWebApi)
-                .WaitFor(appWebApi);
+//builder.AddDotnetProject(
+//                    "RpcSampleConsoleWorker",
+//                    Path.Combine("..", "..", "..", "Samples", "Nivaes.App.Rpc.Sample.Worker", "Nivaes.App.Rpc.Sample.Worker.csproj"))
+//                .WithReference(appWebApi)
+//                .WaitFor(appWebApi);
 #endregion
 
 builder.Build().Run();

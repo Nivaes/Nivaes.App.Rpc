@@ -1,5 +1,6 @@
 ﻿using System.Data.Common;
 using Grpc.Net.Client;
+using LiteDB;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -32,51 +33,23 @@ namespace Nivaes.App.Rpc.Client.Hosting
         {
             RpcHostExtension.AddRpcClient(builder, url, idRepository, idTenant, idClient);
 
-            //builder.Services.AddPooledDbContextFactory<TContext>((sp, optionsbuilder) =>
-            //{
-            //    optionsAction.Invoke(sp, optionsbuilder);
+            builder.Services.AddSingleton<RpcSyncCacheLiteDatabase<TContext>>(sp =>
+            {
+                var contextType = typeof(TContext);
+                return new RpcSyncCacheLiteDatabase<TContext>($"syncache-{contextType.Name}.db");
+            });
 
-            //    var interceptor = ActivatorUtilities.CreateInstance<RpcSyncDataInterceptor>(sp);
+            builder.Services.AddPooledDbContextFactory<TContext>((sp, optionsbuilder) =>
+            {
+                optionsAction.Invoke(sp, optionsbuilder);
 
-            //    optionsbuilder.AddInterceptors(interceptor);
-            //});
+                var interceptor = ActivatorUtilities.CreateInstance<RpcSyncDataInterceptor>(sp);
 
-            //builder.Services.AddPooledDbContextFactory<RpcSyncDatabaseContext>(options =>
-            //{
-            //    options.UseSqlite("Data Source=syncache.db");
-            //});
+                optionsbuilder.AddInterceptors(interceptor);
+            });
 
-            //builder.Services.AddSingleton<GrpcChannel>(sp =>
-            //{
-            //    return GrpcChannel.ForAddress(url, new GrpcChannelOptions
-            //    {
-            //        HttpHandler = new SocketsHttpHandler
-            //        {
-            //            KeepAlivePingDelay = TimeSpan.FromSeconds(30),
-            //            KeepAlivePingTimeout = TimeSpan.FromSeconds(10),
-            //            EnableMultipleHttp2Connections = true
-            //        }
-            //    });
-            //});
-
-            //builder.Services.AddSingleton<ISyncDataService>(sp =>
-            //{
-            //    var channel = sp.GetRequiredService<GrpcChannel>();
-
-            //    return new RpcSyncDataServiceClient(channel);
-            //});
-
-            //builder.Services.AddSingleton<RpcSyncDataSignal>();
-            //builder.Services.AddHostedService<RpcSyncDataWorker<TContext>>();
-            //builder.Services.AddSingleton<SyncClientConfiguration>(
-            //    new SyncClientConfiguration 
-            //    {
-            //        IdRepository = repositoryName.RepositoryHash(),
-            //        IdClient = idClient,
-            //        IdTenant = idTenant,
-            //    }
-            //);
-
+            builder.Services.AddHostedService<Nivaes.App.Rpc.Client.Sqlite.RpcSyncDataWorker<TContext>>();
+          
             return builder;
         }
 

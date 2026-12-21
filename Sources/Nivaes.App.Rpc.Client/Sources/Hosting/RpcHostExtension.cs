@@ -17,15 +17,6 @@ namespace Nivaes.App.Rpc.Client.Hosting
             uint idTenant,
             uint idClient)
         {
-            //builder.Services.AddPooledDbContextFactory<RpcSyncDatabaseContext>(options =>
-            //{
-            //    options.UseSqlite("Data Source=syncache.db");
-            //});
-            builder.Services.AddSingleton<RpcSyncCacheLiteDatabase>(sp =>
-            {
-                return new RpcSyncCacheLiteDatabase("syncache.db");
-            });
-
             builder.Services.AddSingleton<GrpcChannel>(sp =>
             {
                 return GrpcChannel.ForAddress(url, new GrpcChannelOptions
