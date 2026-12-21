@@ -10,7 +10,7 @@ using Nivaes.App.Rpc.Sample.Client;
 
 namespace Nivaes.App.RPC.Sample.Client.Sources.Database.Migrations;
 
-[DbContext(typeof(DatabaseContext))]
+[DbContext(typeof(ClientDatabaseContext))]
 [Migration("20261219121043_InitialCreate")]
 partial class _20261219121043_InitialCreate
 {

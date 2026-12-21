@@ -4,14 +4,14 @@ using Microsoft.EntityFrameworkCore.Design;
 namespace Nivaes.App.Rpc.Sample.Client;
 
 public class ClientDatabaseContextFactory
-    : IDesignTimeDbContextFactory<DatabaseContext>
+    : IDesignTimeDbContextFactory<ClientDatabaseContext>
 {
-    public DatabaseContext CreateDbContext(string[] args)
+    public ClientDatabaseContext CreateDbContext(string[] args)
     {
-        var options = new DbContextOptionsBuilder<DatabaseContext>();
+        var options = new DbContextOptionsBuilder<ClientDatabaseContext>();
 
         options.UseSqlite("Data Source=client.db");
 
-        return new DatabaseContext(options.Options);
+        return new ClientDatabaseContext(options.Options);
     }
 }

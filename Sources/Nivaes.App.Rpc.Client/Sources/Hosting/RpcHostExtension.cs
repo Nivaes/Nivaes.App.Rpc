@@ -1,5 +1,6 @@
 ﻿using System.Data.Common;
 using Grpc.Net.Client;
+using LiteDB;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -16,19 +17,14 @@ namespace Nivaes.App.Rpc.Client.Hosting
             uint idTenant,
             uint idClient)
         {
-            //builder.Services.AddPooledDbContextFactory<TContext>((sp, optionsbuilder) =>
-            //{
-            //    optionsAction.Invoke(sp, optionsbuilder);
-
-            //    var interceptor = ActivatorUtilities.CreateInstance<RpcSyncDataInterceptor>(sp);
-
-            //    optionsbuilder.AddInterceptors(interceptor);
-            //});
-
             //builder.Services.AddPooledDbContextFactory<RpcSyncDatabaseContext>(options =>
             //{
             //    options.UseSqlite("Data Source=syncache.db");
             //});
+            builder.Services.AddSingleton<RpcSyncCacheLiteDatabase>(sp =>
+            {
+                return new RpcSyncCacheLiteDatabase("syncache.db");
+            });
 
             builder.Services.AddSingleton<GrpcChannel>(sp =>
             {
@@ -51,7 +47,7 @@ namespace Nivaes.App.Rpc.Client.Hosting
             });
 
             builder.Services.AddSingleton<RpcSyncDataSignal>();
-            //builder.Services.AddHostedService<RpcSyncDataWorker<TContext>>();
+
             builder.Services.AddSingleton<SyncClientConfiguration>(
                 new SyncClientConfiguration
                 {

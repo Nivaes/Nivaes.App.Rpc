@@ -3,7 +3,7 @@ using Nivaes.App.Rpc.Client;
 
 namespace Nivaes.App.Rpc.Sample.Client;
 
-public class DatabaseContext : DbContext
+public class ClientDatabaseContext : DbContext
 {
     #region Constructors
     //public DatabaseContext()
@@ -11,7 +11,7 @@ public class DatabaseContext : DbContext
     //{
     //}
 
-    public DatabaseContext(DbContextOptions<DatabaseContext> options)
+    public ClientDatabaseContext(DbContextOptions<ClientDatabaseContext> options)
         : base(options)
     {
     }

@@ -16,7 +16,7 @@ public static class ClientDatabaseStart
         }
         catch (DbException)
         {
-            var factory = host.Services.GetService<IDbContextFactory<DatabaseContext>>();
+            var factory = host.Services.GetService<IDbContextFactory<ClientDatabaseContext>>();
 
             await using var db = await factory!.CreateDbContextAsync();
 
@@ -33,7 +33,7 @@ public static class ClientDatabaseStart
     {
         try
         {
-            var factory = host.Services.GetService<IDbContextFactory<DatabaseContext>>();
+            var factory = host.Services.GetService<IDbContextFactory<ClientDatabaseContext>>();
 
             await using var db = await factory!.CreateDbContextAsync();
             //await using var db = new DatabaseContext();
@@ -49,7 +49,7 @@ public static class ClientDatabaseStart
     public static async Task ResetData(IHost host)
     {
         //using var db = new DatabaseContext();
-        var factory = host.Services.GetService<IDbContextFactory<DatabaseContext>>();
+        var factory = host.Services.GetService<IDbContextFactory<ClientDatabaseContext>>();
 
         await using var db = await factory!.CreateDbContextAsync();
 

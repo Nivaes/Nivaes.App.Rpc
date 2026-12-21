@@ -4,6 +4,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Nivaes.App.Rpc.Client.Hosting;
 using Nivaes.App.Rpc.Sample.Client;
+using Nivaes.App.Rpc.Sample.Client.LiteDB;
 using Nivaes.DataTestGenerator;
 using Nivaes.Serializer;
 
@@ -22,10 +23,16 @@ internal static class Program
         var url = builder.Configuration["services:RpcSampleSerice:Grpc:0"];
         var databasePath = "client.db";
 
-        builder.AddRpcClient<DatabaseContext>(new Uri(url!), repositoryName: "DbAppMongo", idTenant: 100, idClient: 1, 
+        builder.AddRpcClient<ClientDatabaseContext>(new Uri(url!), repositoryName: nameof(Repositories.DbAppSqlite), idTenant: 100, idClient: 1, 
             (sp, optionAction) =>
             {
                 optionAction.UseSqlite($"Data Source={databasePath}");
+            });
+
+        builder.AddRpcClient<ClientLiteDatabaseContext>(new Uri(url!), repositoryName: nameof(Repositories.DbAppMongo), idTenant: 100, idClient: 1, 
+            (sp) =>
+            {
+                //optionAction.UseLiteDB($"Data Source={databasePath}");
             });
 
         SerializerModel.Register<UserDataModel>();
@@ -54,7 +61,7 @@ internal static class Program
 
     private static async Task SaveUsers(IHost host)
     {
-        var factory = host.Services.GetService<IDbContextFactory<DatabaseContext>>();
+        var factory = host.Services.GetService<IDbContextFactory<ClientDatabaseContext>>();
 
         await using var db = await factory!.CreateDbContextAsync();
 

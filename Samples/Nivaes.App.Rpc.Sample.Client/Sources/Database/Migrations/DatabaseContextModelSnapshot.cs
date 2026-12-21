@@ -9,7 +9,7 @@ using Nivaes.App.Rpc.Sample.Client;
 
 namespace Nivaes.App.RPC.Sample.Client.Sources.Database.Migrations;
 
-[DbContext(typeof(DatabaseContext))]
+[DbContext(typeof(ClientDatabaseContext))]
 partial class DatabaseContextModelSnapshot : ModelSnapshot
 {
     // If you encounter a merge conflict in the line below, it means you need to

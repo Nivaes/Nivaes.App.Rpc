@@ -3,6 +3,7 @@ using Grpc.Net.Client;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using Nivaes.App.Rpc.Client.LiteDB;
 
 namespace Nivaes.App.Rpc.Client.Hosting
 {
@@ -10,20 +11,24 @@ namespace Nivaes.App.Rpc.Client.Hosting
     {
         internal static IServiceProvider? ServiceProvider;
 
-        public static IHostApplicationBuilder AddRpcClient(this IHostApplicationBuilder builder,
+        public static IHostApplicationBuilder AddRpcClient<TContext>(this IHostApplicationBuilder builder,
            Uri url,
            string repositoryName,
            uint idTenant,
-           uint idClient)
+           uint idClient,
+           Action<IServiceProvider> optionsAction)
+            where TContext : LiteDBContext
         {
-            return AddRpcClient(builder, url, repositoryName.RepositoryHash(), idTenant, idClient);
+            return AddRpcClient<TContext>(builder, url, repositoryName.RepositoryHash(), idTenant, idClient, optionsAction);
         }
 
-        public static IHostApplicationBuilder AddRpcClient(this IHostApplicationBuilder builder,
+        public static IHostApplicationBuilder AddRpcClient<TContext>(this IHostApplicationBuilder builder,
             Uri url,
             uint idRepository,
             uint idTenant,
-            uint idClient)
+            uint idClient,
+            Action<IServiceProvider> optionsAction)
+            where TContext : LiteDBContext
         {
             RpcHostExtension.AddRpcClient(builder, url, idRepository, idTenant, idClient);
 

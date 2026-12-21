@@ -23,7 +23,7 @@ internal static class Program
         var url = "https://localhost:7121";
 
         var databasePath = "client.db";
-        builder.AddRpcClient<DatabaseContext>(new Uri(url!), repositoryName: "DbAppMongo", idTenant: 100, idClient: 3, (sp, optionAction) =>
+        builder.AddRpcClient<ClientDatabaseContext>(new Uri(url!), repositoryName: "DbAppMongo", idTenant: 100, idClient: 3, (sp, optionAction) =>
         {
             optionAction.UseSqlite($"Data Source={databasePath}");
         });
@@ -58,7 +58,7 @@ internal static class Program
         int i = 0;
         while (true)
         {
-            var factory = host.Services.GetService<IDbContextFactory<DatabaseContext>>();
+            var factory = host.Services.GetService<IDbContextFactory<ClientDatabaseContext>>();
 
             await using var db = await factory!.CreateDbContextAsync();
 

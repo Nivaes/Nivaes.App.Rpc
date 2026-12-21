@@ -4,7 +4,7 @@ using Nivaes.DataTestGenerator;
 
 namespace Nivaes.App.Rpc.Sample.Worker
 {
-    internal class Worker(IDbContextFactory<DatabaseContext> factory, ILogger<Worker> logger) : BackgroundService
+    internal class Worker(IDbContextFactory<ClientDatabaseContext> factory, ILogger<Worker> logger) : BackgroundService
     {
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
