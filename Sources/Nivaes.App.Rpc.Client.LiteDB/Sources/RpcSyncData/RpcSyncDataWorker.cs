@@ -11,4 +11,8 @@ internal class RpcSyncDataWorker<TContext>(
     : Nivaes.App.Rpc.Client.RpcSyncDataWorker<TContext>(clientConfiguration, syncCacheLiteDb, syncDataService, signal, logger)
     where TContext : LiteDBContext
 {
+    public override Task SaveDatas(IAsyncEnumerable<SyncData> items, CancellationToken cancellationToken)
+    {
+        throw new NotImplementedException();
+    }
 }

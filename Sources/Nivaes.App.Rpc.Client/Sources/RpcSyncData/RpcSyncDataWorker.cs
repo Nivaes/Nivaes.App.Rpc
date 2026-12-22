@@ -127,6 +127,8 @@ internal abstract class RpcSyncDataWorker<TContext>(
 
         var request = new SyncDataRequest
         {
+            //IdChannel = -1,
+            IdRepository = clientConfiguration.IdRepository,
             IdTenant = clientConfiguration.IdTenant,
             IdClient = clientConfiguration.IdClient,
             LastTimestampTicks = await LastTimestampSetting(cancellationToken) - TimeSpan.FromMinutes(5).Ticks
@@ -134,16 +136,16 @@ internal abstract class RpcSyncDataWorker<TContext>(
 
         var items = syncDataService.GetData(request, cancellationToken);
 
-        //try
-        //{
-        //    await SaveDatas(items, cancellationToken);
+        try
+        {
+            await SaveDatas(items, cancellationToken);
 
-        //    await UpdateLastTimestampSetting(cancellationToken);
-        //}
-        //catch (Exception ex)
-        //{
-        //    logger.LogError(ex, "RPC read datas error.");
-        //}
+            await UpdateLastTimestampSetting(cancellationToken);
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "RPC read datas error.");
+        }
     }
 
     /// <summary>
@@ -153,90 +155,88 @@ internal abstract class RpcSyncDataWorker<TContext>(
     /// <returns></returns>
     private async Task ReceiverDatas(CancellationToken cancellationToken)
     {
-        //logger.LogDebug("Rpc RpcSyncDataWorker.ReceiverDatas.");
-        //var requestSend = new SyncConnectionRequestMessage
-        //{
-        //    IdClient = clientConfiguration.IdClient
-        //};
+        logger.LogDebug("Rpc RpcSyncDataWorker.ReceiverDatas.");
+        var requestSend = new SyncConnectionRequest
+        {
+            IdClient = clientConfiguration.IdClient
+        };
 
-        //var connection = syncDataService.Connect(requestSend, cancellationToken);
+        var connection = syncDataService.Connect(requestSend, cancellationToken);
 
-        //try
-        //{
-        //    await SaveDatas(connection, cancellationToken);
-        //}
-        //catch (RpcException ex) when (ex.StatusCode == StatusCode.Cancelled)
-        //{
-        //    logger.LogDebug("Rpc connection cancelled");
-        //}
-        //catch (Exception ex)
-        //{
-        //    logger.LogError(ex, "RPC receiver datas error.");
-        //}
+        try
+        {
+            await SaveDatas(connection, cancellationToken);
+        }
+        catch (RpcException ex) when (ex.StatusCode == StatusCode.Cancelled)
+        {
+            logger.LogDebug("Rpc connection cancelled");
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "RPC receiver datas error.");
+        }
     }
 
-    //private async Task SaveDatas(IAsyncEnumerable<SyncData> items, CancellationToken cancellationToken)
+    public abstract Task SaveDatas(IAsyncEnumerable<SyncData> items, CancellationToken cancellationToken);
     //{
     //    logger.LogDebug("Rpc RpcSyncDataWorker.SaveDatas.");
 
-    //    //await foreach (var item in items.WithCancellation(cancellationToken))
-    //    //{
-    //    //    logger.LogTrace($"RPC receiving item: {item.Id} . {item.EntityType}");
+    //    await foreach (var item in items.WithCancellation(cancellationToken))
+    //    {
+    //        logger.LogTrace($"RPC receiving item: {item.Id} . {item.EntityType}");
 
-    //    //    await using var db = await dbFactory.CreateDbContextAsync(cancellationToken);
+    //        await using var db = await dbFactory.CreateDbContextAsync(cancellationToken);
 
-    //    //    //if (!Singleton<RpcDataModelsTypeContainer>.Instance.RpcDataModelsType.TryGetValue(item.EntityType, out var syncDataType))
-    //    //    //{
-    //    //    //    logger.LogError($"The type {item.EntityType} not register.");
-    //    //    //    continue;
-    //    //    //}
+    //        if (!Singleton<RpcDataModelsTypeContainer>.Instance.RpcDataModelsType.TryGetValue(item.EntityType, out var syncDataType))
+    //        {
+    //            logger.LogError($"The type {item.EntityType} not register.");
+    //            continue;
+    //        }
 
-    //    //    var dataItem = (IRpcDataModel?)SerializerModel.Deserialize(item.EntityType, item.Data);
+    //        var dataItem = (IRpcDataModel?)SerializerModel.Deserialize(item.EntityType, item.Data);
 
-    //    //    await db.UpdateItemAsync(dataItem!);
+    //        await db.UpdateItemAsync(dataItem!);
 
-    //    //    using (RpcSyncDataInterceptorScope.Suppress(db.ContextId))
-    //    //    {
-    //    //        await db.SaveChangesAsync(cancellationToken);
-    //    //    }
-    //    //    logger.LogDebug("Rpc Reciving saving");
-    //    //}
+    //        using (RpcSyncDataInterceptorScope.Suppress(db.ContextId))
+    //        {
+    //            await db.SaveChangesAsync(cancellationToken);
+    //        }
+    //        logger.LogDebug("Rpc Reciving saving");
+    //    }
     //}
 
     private const string keyLastTimestamp = "LastTimestamp";
 
     private async Task<long> LastTimestampSetting(CancellationToken cancellationToken)
     {
-        var items = syncCacheLiteDb.GetCollection<SyncSetting>();
-        var setting = items.Query().Where(x => x.Key == keyLastTimestamp).FirstOrDefault();
+        var collectionSetting = syncCacheLiteDb.GetCollection<SyncSetting>();
+        var lastTimestampSetting = collectionSetting.Query().Where(x => x.Key == keyLastTimestamp).FirstOrDefault();
 
-        if (setting != null)
+        if (lastTimestampSetting != null)
         {
-            long.TryParse(setting.Value, out var timestamp);
+            long.TryParse(lastTimestampSetting.Value, out var timestamp);
             return timestamp;
         }
 
         return 0;
     }
 
-    //private async Task UpdateLastTimestampSetting(CancellationToken cancellationToken)
-    //{
-    //    //await using var db = await syncDbFactory.CreateDbContextAsync(cancellationToken);
+    private async Task UpdateLastTimestampSetting(CancellationToken cancellationToken)
+    {
+        var collectionSetting = syncCacheLiteDb.GetCollection<SyncSetting>();
+        var lastTimestampSetting = collectionSetting.Query().Where(x => x.Key == keyLastTimestamp).FirstOrDefault();
 
-    //    //var lastTimestampSetting = await db.SyncSetting.Where(x => x.Key == keyLastTimestamp).FirstOrDefaultAsync(cancellationToken);
+        long lastTimestamp = DateTime.UtcNow.Ticks;
 
-    //    //long lastTimestamp = DateTime.UtcNow.Ticks;
-
-    //    //if (lastTimestampSetting == null)
-    //    //{
-    //    //    lastTimestampSetting = new SyncSetting { Key = keyLastTimestamp, Value = lastTimestamp.ToString() };
-    //    //    db.SyncSetting.Add(lastTimestampSetting);
-    //    //}
-    //    //else
-    //    //{
-    //    //    lastTimestampSetting.Value = lastTimestampSetting.Value;
-    //    //}
-
-    //    //await db.SaveChangesAsync(cancellationToken);
-    //}
+        if (lastTimestampSetting == null)
+        {
+            lastTimestampSetting = new SyncSetting { Key = keyLastTimestamp, Value = lastTimestamp.ToString() };
+            collectionSetting.Update(lastTimestampSetting);
+        }
+        else
+        {
+            lastTimestampSetting.Value = lastTimestamp.ToString();
+            collectionSetting.Update(lastTimestampSetting);
+        }
+    }
 }
