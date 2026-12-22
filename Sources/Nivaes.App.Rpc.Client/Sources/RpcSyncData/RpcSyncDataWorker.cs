@@ -127,7 +127,6 @@ internal abstract class RpcSyncDataWorker<TContext>(
 
         var request = new SyncDataRequest
         {
-            //IdChannel = -1,
             IdRepository = clientConfiguration.IdRepository,
             IdTenant = clientConfiguration.IdTenant,
             IdClient = clientConfiguration.IdClient,
@@ -158,6 +157,8 @@ internal abstract class RpcSyncDataWorker<TContext>(
         logger.LogDebug("Rpc RpcSyncDataWorker.ReceiverDatas.");
         var requestSend = new SyncConnectionRequest
         {
+            IdRepository = clientConfiguration.IdRepository,
+            IdTenant = clientConfiguration.IdTenant,
             IdClient = clientConfiguration.IdClient
         };
 
