@@ -21,7 +21,7 @@ internal class MongoRpcSyncDataServiceProvider(IMongoClient mongoClient, ILogger
         IServerStreamWriter<SyncData> responseStream,
         ServerCallContext context)
     {
-        logger.LogDebug("Rpc connect");
+        logger.LogTrace($"Rpc Connect: {request.IdClient} - {request.IdRepository} - {request.IdTenant} - {request.IdClient}");
 
         var channel = Channel.CreateUnbounded<SyncData>();
 
@@ -60,7 +60,7 @@ internal class MongoRpcSyncDataServiceProvider(IMongoClient mongoClient, ILogger
         IServerStreamWriter<SyncData> responseStream,
         ServerCallContext context)
     {
-        logger.LogDebug("Rpc GetData");
+        logger.LogTrace($"RpcGetData: {request.IdClient} - {request.IdRepository} - {request.IdTenant} - {request.IdClient}");
 
         var database = mongoClient.GetDatabase($"Db-{request.IdTenant}");
         var collection = database.GetCollection<MongoDocument>(CollectionName);
@@ -99,7 +99,7 @@ internal class MongoRpcSyncDataServiceProvider(IMongoClient mongoClient, ILogger
         IAsyncStreamReader<SyncData> datas,
         ServerCallContext context)
     {
-        logger.LogDebug("Rpc SendData");
+        logger.LogTrace($"Rpc SendData: {context.Peer} - {context.Method} - {context.Host}");
 
         var headers = context.RequestHeaders;
         var idTenant = int.Parse(headers.FirstOrDefault(x => x.Key == "idtenant")!.Value!);

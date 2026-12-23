@@ -12,7 +12,7 @@ internal class EfcSyncDataServiceProvider<TDbContext>(
 {
     public Task Connect(SyncConnectionRequest request, IServerStreamWriter<SyncData> responseStream, ServerCallContext context)
     {
-        logger.LogTrace($"Connect: {request.IdClient} - {request.IdRepository} - {request.IdTenant} - {request.IdClient}");
+        logger.LogTrace($"Rpc Connect: {request.IdClient} - {request.IdRepository} - {request.IdTenant} - {request.IdClient}");
         var aa = dbContext.ContextId;
 
         throw new NotImplementedException();
@@ -20,14 +20,14 @@ internal class EfcSyncDataServiceProvider<TDbContext>(
 
     public Task GetData(SyncDataRequest request, IServerStreamWriter<SyncData> responseStream, ServerCallContext context)
     {
-        logger.LogTrace($"GetData: {request.IdClient} - {request.IdRepository} - {request.IdTenant} - {request.IdClient}");
+        logger.LogTrace($"RpcGetData: {request.IdClient} - {request.IdRepository} - {request.IdTenant} - {request.IdClient}");
         var aa = dbContext.ContextId;
         throw new NotImplementedException();
     }
 
     public Task<SyncDataResult> SendData(IAsyncStreamReader<SyncData> datas, ServerCallContext context)
     {
-        logger.LogTrace($"SendData: {context.Peer} - {context.Method} - {context.Host}");
+        logger.LogTrace($"Rpc SendData: {context.Peer} - {context.Method} - {context.Host}");
         var aa = dbContext.ContextId;
 
         throw new NotImplementedException();

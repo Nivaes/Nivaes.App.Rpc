@@ -29,11 +29,11 @@ internal static class Program
                 optionAction.UseSqlite($"Data Source={databasePath}");
             });
 
-        builder.AddRpcClient<ClientLiteDatabaseContext>(new Uri(url!), repositoryName: nameof(Repositories.DbAppMongo), idTenant: 100, idClient: 1, 
-            (sp) =>
-            {
-                //optionAction.UseLiteDB($"Data Source={databasePath}");
-            });
+        //builder.AddRpcClient<ClientLiteDatabaseContext>(new Uri(url!), repositoryName: nameof(Repositories.DbAppMongo), idTenant: 100, idClient: 1, 
+        //    (sp) =>
+        //    {
+        //        //optionAction.UseLiteDB($"Data Source={databasePath}");
+        //    });
 
         SerializerModel.Register<UserDataModel>();
 
