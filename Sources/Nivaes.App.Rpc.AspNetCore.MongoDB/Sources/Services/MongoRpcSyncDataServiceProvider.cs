@@ -5,9 +5,10 @@ using Google.Protobuf;
 using Grpc.Core;
 using Microsoft.Extensions.Logging;
 using MongoDB.Driver;
+using Nivaes.App.Rpc.AspNetCore.MongoDB;
 using Nivaes.Serializer;
 
-namespace Nivaes.App.Rpc.AspNetCore.MongoDB;
+namespace Nivaes.App.Rpc.AspNetCore;
 
 internal class MongoRpcSyncDataServiceProvider(IMongoClient mongoClient, ILogger<MongoRpcSyncDataServiceProvider> logger)
     : IRpcSyncDataServiceProvider
@@ -103,7 +104,7 @@ internal class MongoRpcSyncDataServiceProvider(IMongoClient mongoClient, ILogger
 
         var headers = context.RequestHeaders;
         var idTenant = int.Parse(headers.FirstOrDefault(x => x.Key == "idtenant")!.Value!);
-        var idUser = int.Parse(headers.FirstOrDefault(x => x.Key == "idclient")!.Value!);
+        var idClient = int.Parse(headers.FirstOrDefault(x => x.Key == "idclient")!.Value!);
 
         var database = mongoClient.GetDatabase($"Db-{idTenant}");
         var collection = database.GetCollection<MongoDocument>(CollectionName);
@@ -120,7 +121,7 @@ internal class MongoRpcSyncDataServiceProvider(IMongoClient mongoClient, ILogger
                     {
                         foreach (var channel in Connections)
                         {
-                            if (channel.Key != idUser)
+                            if (channel.Key != idClient)
                                 await channel.Value.Writer.WriteAsync(item, context.CancellationToken);
                         }
                     }),

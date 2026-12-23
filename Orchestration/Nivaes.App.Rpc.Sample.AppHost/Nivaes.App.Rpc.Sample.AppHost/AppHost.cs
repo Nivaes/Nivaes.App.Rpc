@@ -4,7 +4,9 @@ var builder = DistributedApplication.CreateBuilder(args);
 var postgres = builder.AddPostgres("RpcPostgres", port: 5432)
                       .WithLifetime(ContainerLifetime.Session)
                       .WithDataVolume()
-                      .WithPgAdmin();
+                      .WithPgAdmin()
+                      .WithPgWeb();
+
 var serverDb = postgres.AddDatabase("DbAppSample");
 
 var dbMongo = builder.AddMongoDB("RpcMongoDB")

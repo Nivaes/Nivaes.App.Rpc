@@ -1,0 +1,39 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net11.0</TargetFramework>
+
+		<AssemblyName>Nivaes.App.Rpc.AspNetCore.Marten</AssemblyName>
+		<RootNamespace>Nivaes.App.Rpc.AspNetCore.Marten</RootNamespace>
+
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<PackageId>Nivaes.App.Rpc.AspNetCore.Marten</PackageId>
+		<Title>Nivaes.App.Rpc.AspNetCore.Marten</Title>
+
+		<Product>Nivaes.App.Rpc.AspNetCore.Marten</Product>
+		<Description>Nivaes.App.Rpc.AspNetCore.Marten.</Description>
+		<PackageTags>Nivaes.App.Rpc.AspNetCore.Marten</PackageTags>
+		<PackageReadmeFile>Readme.md</PackageReadmeFile>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Grpc.AspNetCore.Server" />
+		<PackageReference Include="Grpc.AspNetCore.Web" />
+		<PackageReference Include="Marten.AspNetCore" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Nivaes.App.Rpc.AspNetCore\Nivaes.App.Rpc.AspNetCore.csproj" />
+		<ProjectReference Include="..\Nivaes.App.Rpc.Shared\Nivaes.App.Rpc.Shared.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="Images\icon.png" Pack="true" PackagePath="icon.png" />
+		<None Include="Docs\Readme.md" Pack="true" PackagePath="Readme.md" />
+	</ItemGroup>
+
+</Project>

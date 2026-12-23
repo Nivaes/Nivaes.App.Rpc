@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Grpc.Core;
 using Microsoft.Extensions.Logging;
 
@@ -18,6 +19,7 @@ internal sealed class RpcSyncDataService(
         return handlerFactory.Create(request.IdRepository).Connect(request, responseStream, context);
     }
 
+    [DebuggerHidden]
     public override Task GetData(
         SyncDataRequest request,
         IServerStreamWriter<SyncData> responseStream,
