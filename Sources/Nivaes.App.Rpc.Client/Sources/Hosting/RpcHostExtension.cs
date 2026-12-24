@@ -1,9 +1,6 @@
-﻿using System.Data.Common;
-using Grpc.Net.Client;
-using LiteDB;
+﻿using Grpc.Net.Client;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
 
 namespace Nivaes.App.Rpc.Client.Hosting
 {

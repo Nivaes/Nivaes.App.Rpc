@@ -19,7 +19,7 @@
     <PackageVersion Include="Grpc.Tools" Version="2.86.0" />
     <PackageVersion Include="Google.Protobuf" Version="3.37.1" />
     <PackageVersion Include="LiteDB" Version="5.0.21" />
-    <PackageVersion Include="Marten.AspNetCore" Version="10.6.0" />
+    <PackageVersion Include="Marten.AspNetCore" Version="10.7.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.13.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.9.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.101" />

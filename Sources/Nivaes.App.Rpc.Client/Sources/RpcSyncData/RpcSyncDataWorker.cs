@@ -70,51 +70,50 @@ internal abstract class RpcSyncDataWorker<TContext>(
     {
         logger.LogDebug("Rpc RpcSyncDataWorker.ProcessAsync");
 
-        //try
-        //{
-        //    await UpdateLastTimestampSetting(cancellationToken);
-
-        //    var syncDatas = SyncGetDatas(cancellationToken);
-
-        //    await syncDataService.SendData(
-        //        syncDatas,
-        //        clientConfiguration.IdRepository,
-        //        clientConfiguration.IdTenant,
-        //        clientConfiguration.IdClient,
-        //        cancellationToken);
-        //}
-        //catch (Exception ex)
-        //{
-        //    logger.LogWarning(ex, "Unable to sync data");
-        //}
-    }
-
-    /// <summary>
-    /// Get data for buffer database.
-    /// </summary>
-    /// <param name="cancellationToken">Cancelotion token.</param>
-    /// <returns>Enumeble with data of server.</returns>
-    private async IAsyncEnumerable<SyncData> SyncGetDatas([EnumeratorCancellation] CancellationToken cancellationToken)
-    {
-        logger.LogDebug("Rpc RpcSyncDataWorker.SyncGetDatas");
-
-        var items = syncCacheLiteDb.GetCollection<SyncData>();
-
-        foreach (var item in items.FindAll())
+        try
         {
-            if (cancellationToken.IsCancellationRequested)
-            {
-                yield break;
-            }
-            ;
+            await syncCacheLiteDb.UpdateLastTimestampSetting(cancellationToken);
 
-            logger.LogTrace($"Rpc Send item: {item.Id} . {item.EntityType}");
+            var syncDatas = syncCacheLiteDb.SyncGetDatas(cancellationToken);
 
-            yield return item;
-
-            items.Delete(item.Id);
+            await syncDataService.SendData(
+                syncDatas,
+                clientConfiguration.IdRepository,
+                clientConfiguration.IdTenant,
+                clientConfiguration.IdClient,
+                cancellationToken);
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Unable to sync data");
         }
     }
+
+    ///// <summary>
+    ///// Get data for buffer database.
+    ///// </summary>
+    ///// <param name="cancellationToken">Cancelotion token.</param>
+    ///// <returns>Enumeble with data of server.</returns>
+    //private async IAsyncEnumerable<SyncData> SyncGetDatas([EnumeratorCancellation] CancellationToken cancellationToken)
+    //{
+    //    logger.LogDebug("Rpc RpcSyncDataWorker.SyncGetDatas");
+
+    //    var collectionSync = syncCacheLiteDb.GetCollection<SyncData>();
+
+    //    foreach (var item in collectionSync.FindAll())
+    //    {
+    //        if (cancellationToken.IsCancellationRequested)
+    //        {
+    //            yield break;
+    //        }
+
+    //        logger.LogTrace($"Rpc Send item: {item.Id} . {item.EntityType}");
+
+    //        yield return item;
+
+    //        collectionSync.Delete(item.Id);
+    //    }
+    //}
 
     /// <summary>
     /// Read datas of web service and write in database.
@@ -130,7 +129,7 @@ internal abstract class RpcSyncDataWorker<TContext>(
             IdRepository = clientConfiguration.IdRepository,
             IdTenant = clientConfiguration.IdTenant,
             IdClient = clientConfiguration.IdClient,
-            LastTimestampTicks = await LastTimestampSetting(cancellationToken) - TimeSpan.FromMinutes(5).Ticks
+            LastTimestampTicks = await syncCacheLiteDb.LastTimestampSetting(cancellationToken) - TimeSpan.FromMinutes(5).Ticks
         };
 
         var items = syncDataService.GetData(request, cancellationToken);
@@ -139,7 +138,7 @@ internal abstract class RpcSyncDataWorker<TContext>(
         {
             await SaveDatas(items, cancellationToken);
 
-            await UpdateLastTimestampSetting(cancellationToken);
+            await syncCacheLiteDb.UpdateLastTimestampSetting(cancellationToken);
         }
         catch (Exception ex)
         {
@@ -179,65 +178,4 @@ internal abstract class RpcSyncDataWorker<TContext>(
     }
 
     public abstract Task SaveDatas(IAsyncEnumerable<SyncData> items, CancellationToken cancellationToken);
-    //{
-    //    logger.LogDebug("Rpc RpcSyncDataWorker.SaveDatas.");
-
-    //    await foreach (var item in items.WithCancellation(cancellationToken))
-    //    {
-    //        logger.LogTrace($"RPC receiving item: {item.Id} . {item.EntityType}");
-
-    //        await using var db = await dbFactory.CreateDbContextAsync(cancellationToken);
-
-    //        if (!Singleton<RpcDataModelsTypeContainer>.Instance.RpcDataModelsType.TryGetValue(item.EntityType, out var syncDataType))
-    //        {
-    //            logger.LogError($"The type {item.EntityType} not register.");
-    //            continue;
-    //        }
-
-    //        var dataItem = (IRpcDataModel?)SerializerModel.Deserialize(item.EntityType, item.Data);
-
-    //        await db.UpdateItemAsync(dataItem!);
-
-    //        using (RpcSyncDataInterceptorScope.Suppress(db.ContextId))
-    //        {
-    //            await db.SaveChangesAsync(cancellationToken);
-    //        }
-    //        logger.LogDebug("Rpc Reciving saving");
-    //    }
-    //}
-
-    private const string keyLastTimestamp = "LastTimestamp";
-
-    private async Task<long> LastTimestampSetting(CancellationToken cancellationToken)
-    {
-        var collectionSetting = syncCacheLiteDb.GetCollection<SyncSetting>();
-        var lastTimestampSetting = collectionSetting.Query().Where(x => x.Key == keyLastTimestamp).FirstOrDefault();
-
-        if (lastTimestampSetting != null)
-        {
-            long.TryParse(lastTimestampSetting.Value, out var timestamp);
-            return timestamp;
-        }
-
-        return 0;
-    }
-
-    private async Task UpdateLastTimestampSetting(CancellationToken cancellationToken)
-    {
-        var collectionSetting = syncCacheLiteDb.GetCollection<SyncSetting>();
-        var lastTimestampSetting = collectionSetting.Query().Where(x => x.Key == keyLastTimestamp).FirstOrDefault();
-
-        long lastTimestamp = DateTime.UtcNow.Ticks;
-
-        if (lastTimestampSetting == null)
-        {
-            lastTimestampSetting = new SyncSetting { Key = keyLastTimestamp, Value = lastTimestamp.ToString() };
-            collectionSetting.Update(lastTimestampSetting);
-        }
-        else
-        {
-            lastTimestampSetting.Value = lastTimestamp.ToString();
-            collectionSetting.Update(lastTimestampSetting);
-        }
-    }
 }

@@ -1,7 +1,4 @@
-﻿using System.Data.Common;
-using Grpc.Net.Client;
-using LiteDB;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Nivaes.App.Rpc.Client.Sqlite;
@@ -36,14 +33,18 @@ namespace Nivaes.App.Rpc.Client.Hosting
             builder.Services.AddSingleton<RpcSyncCacheLiteDatabase<TContext>>(sp =>
             {
                 var contextType = typeof(TContext);
-                return new RpcSyncCacheLiteDatabase<TContext>($"syncache-{contextType.Name}.db");
+                //var appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+                //var filePath = Path.Combine(appDataPath, $"syncache-{contextType.Name}.db");
+                var filePath = $"syncache-{contextType.Name}.db";
+
+                return new RpcSyncCacheLiteDatabase<TContext>(filePath);
             });
 
             builder.Services.AddPooledDbContextFactory<TContext>((sp, optionsbuilder) =>
             {
                 optionsAction.Invoke(sp, optionsbuilder);
 
-                var interceptor = ActivatorUtilities.CreateInstance<RpcSyncDataInterceptor>(sp);
+                var interceptor = ActivatorUtilities.CreateInstance<RpcSyncDataInterceptor<TContext>>(sp);
 
                 optionsbuilder.AddInterceptors(interceptor);
             });

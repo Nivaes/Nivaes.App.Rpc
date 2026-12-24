@@ -21,18 +21,19 @@ internal static class Program
         builder.Logging.AddFilter("Nivaes", LogLevel.Trace);
 
         var url = builder.Configuration["services:RpcSampleSerice:Grpc:0"];
-        var databasePath = "client.db";
+        var sqliteDatabasePath = "sqliteclient.db";
+        var liteDatabasePath = "litedbclient.db";
 
         builder.AddRpcClient<ClientDatabaseContext>(new Uri(url!), repositoryName: nameof(Repositories.DbAppSqlite), idTenant: 100, idClient: 1, 
             (sp, optionAction) =>
             {
-                optionAction.UseSqlite($"Data Source={databasePath}");
+                optionAction.UseSqlite($"Data Source={sqliteDatabasePath}");
             });
 
         //builder.AddRpcClient<ClientLiteDatabaseContext>(new Uri(url!), repositoryName: nameof(Repositories.DbAppMongo), idTenant: 100, idClient: 1, 
         //    (sp) =>
         //    {
-        //        //optionAction.UseLiteDB($"Data Source={databasePath}");
+        //        //optionAction.UseLiteDB($"Data Source={liteDatabasePath}");
         //    });
 
         SerializerModel.Register<UserDataModel>();

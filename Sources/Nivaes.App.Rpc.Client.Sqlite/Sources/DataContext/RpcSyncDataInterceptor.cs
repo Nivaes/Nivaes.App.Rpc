@@ -1,4 +1,5 @@
-﻿using Google.Protobuf;
+﻿using System.Net.Security;
+using Google.Protobuf;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Diagnostics;
@@ -7,24 +8,29 @@ using Nivaes.Serializer;
 
 namespace Nivaes.App.Rpc.Client.Sqlite;
 
-internal class RpcSyncDataInterceptor : SaveChangesInterceptor
+internal class RpcSyncDataInterceptor<TContext>(/*IDbContextFactory<RpcSyncDatabaseContext> rpcSyncDbFactory,*/
+        RpcSyncCacheLiteDatabase<TContext> syncCacheLiteDb,
+        RpcSyncDataSignal rpcSyncSignal, 
+        ILogger<RpcSyncDataInterceptor<TContext>> logger) 
+    : SaveChangesInterceptor
 {
     //private readonly IDbContextFactory<RpcSyncDatabaseContext> _rpcSyncDbFactory;
-    private readonly RpcSyncDataSignal _rpcSyncSignal;
-    private readonly ILogger _logger;
+    //private readonly RpcSyncDataSignal _rpcSyncSignal;
+    //private readonly ILogger _logger;
 
-    public RpcSyncDataInterceptor(/*IDbContextFactory<RpcSyncDatabaseContext> rpcSyncDbFactory,*/
-        RpcSyncDataSignal signal, ILogger<RpcSyncDataInterceptor> logger)
-    {
-        //_rpcSyncDbFactory = rpcSyncDbFactory;
-        _rpcSyncSignal = signal;
-        _logger = logger;
-    }
+    //public RpcSyncDataInterceptor(/*IDbContextFactory<RpcSyncDatabaseContext> rpcSyncDbFactory,*/
+    //    RpcSyncCacheLiteDatabase<TContext> syncCacheLiteDb,
+    //    RpcSyncDataSignal signal, ILogger<RpcSyncDataInterceptor<TContext>> logger)
+    //{
+    //    //_rpcSyncDbFactory = rpcSyncDbFactory;
+    //    _rpcSyncSignal = signal;
+    //    _logger = logger;
+    //}
 
     #region SavingChanges
     public override InterceptionResult<int> SavingChanges(DbContextEventData eventData, InterceptionResult<int> result)
     {
-        _logger.LogDebug("Rpc SavingChangesAsync");
+        logger.LogDebug("Rpc SavingChangesAsync");
 
         if (RpcSyncDataInterceptorScope.IsSuppressed(eventData.Context!.ContextId))
             return result;
@@ -42,7 +48,9 @@ internal class RpcSyncDataInterceptor : SaveChangesInterceptor
             if (syncData is null)
                 continue;
 
-            _logger.LogTrace($"Rpc buffer {syncData.Id} - {syncData.EntityType} - {syncData.TimeStamp}");
+            logger.LogTrace($"Rpc buffer {syncData.Id} - {syncData.EntityType} - {syncData.TimeStamp}");
+
+            syncCacheLiteDb.SaveSyncData(syncData);
 
             //var syncDataItem = rpcSyncDb.SyncDatas.Find(syncData.Id);
 
@@ -60,7 +68,7 @@ internal class RpcSyncDataInterceptor : SaveChangesInterceptor
 
         //rpcSyncDb.SaveChanges();
 
-        _rpcSyncSignal.Signal();
+        rpcSyncSignal.Signal();
 
         return base.SavingChanges(eventData, result);
     }
@@ -70,7 +78,7 @@ internal class RpcSyncDataInterceptor : SaveChangesInterceptor
         InterceptionResult<int> result,
         CancellationToken cancellationToken = default)
     {
-        _logger.LogDebug("Rpc SavingChangesAsync");
+        logger.LogDebug("Rpc SavingChangesAsync");
 
         if (RpcSyncDataInterceptorScope.IsSuppressed(eventData.Context!.ContextId))
             return result;
@@ -88,7 +96,9 @@ internal class RpcSyncDataInterceptor : SaveChangesInterceptor
             if (syncData is null)
                 continue;
 
-            _logger.LogTrace($"Rpc buffer {syncData.Id} - {syncData.EntityType} - {syncData.TimeStamp}");
+            logger.LogTrace($"Rpc buffer {syncData.Id} - {syncData.EntityType} - {syncData.TimeStamp}");
+
+            syncCacheLiteDb.SaveSyncData(syncData);
 
             //var syncDataItem = await rpcSyncDb.SyncDatas.FindAsync(syncData.Id, cancellationToken);
 
@@ -106,7 +116,7 @@ internal class RpcSyncDataInterceptor : SaveChangesInterceptor
 
         //await rpcSyncDb.SaveChangesAsync(cancellationToken);
 
-        _rpcSyncSignal.Signal();
+        rpcSyncSignal.Signal();
 
         return await base.SavingChangesAsync(
             eventData,
