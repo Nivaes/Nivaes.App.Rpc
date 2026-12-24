@@ -20,10 +20,7 @@
 	  <None Remove="Sources\**" />
 	</ItemGroup>
 
-	<ItemGroup>	
-		<PackageReference Include="Grpc.Net.Client.Web" />
-		<PackageReference Include="Grpc.Net.Client" />
-		
+	<ItemGroup>		
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Tasks">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>

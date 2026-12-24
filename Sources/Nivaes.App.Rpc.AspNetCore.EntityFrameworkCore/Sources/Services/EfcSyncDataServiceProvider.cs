@@ -96,9 +96,8 @@ internal class EfcSyncDataServiceProvider<TDbContext>(
     {
         logger.LogTrace($"Rpc SendData: {context.Peer} - {context.Method} - {context.Host}");
 
-        var headers = context.RequestHeaders;
-        var idTenant = int.Parse(headers.FirstOrDefault(x => x.Key == "idtenant")!.Value!);
-        var idClient = int.Parse(headers.FirstOrDefault(x => x.Key == "idClient")!.Value!);
+        var idTenant = GetRequiredIntHeader(context, "idtenant");
+        var idClient = GetRequiredIntHeader(context, "idclient");
 
         try
         {
@@ -155,6 +154,17 @@ internal class EfcSyncDataServiceProvider<TDbContext>(
         }
 
         return false;
+    }
+
+    private static int GetRequiredIntHeader(ServerCallContext context, string key)
+    {
+        var value = context.RequestHeaders?.FirstOrDefault(header => header.Key == key)?.Value;
+        if (!int.TryParse(value, out var result))
+        {
+            throw new RpcException(new Status(StatusCode.InvalidArgument, $"The {key} header is required and must be a valid integer."));
+        }
+
+        return result;
     }
 
     private async Task UpdateItemAsync(IRpcDataModel entity, CancellationToken cancellationToken)
