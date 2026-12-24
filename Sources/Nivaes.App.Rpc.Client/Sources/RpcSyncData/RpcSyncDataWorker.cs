@@ -83,9 +83,17 @@ internal abstract class RpcSyncDataWorker<TContext>(
                 clientConfiguration.IdClient,
                 cancellationToken);
         }
-        catch (Exception ex)
+        catch(RpcException ex) when (ex.StatusCode == StatusCode.Cancelled)
+        {
+            logger.LogDebug("Rpc send data cancelled");
+        }
+        catch (RpcException ex)
         {
             logger.LogWarning(ex, "Unable to sync data");
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Unable to sync data");
         }
     }
 

@@ -1,4 +1,5 @@
 ﻿using System.Runtime.CompilerServices;
+using Google.Protobuf;
 using LiteDB;
 using Microsoft.Extensions.Logging;
 
@@ -6,8 +7,20 @@ namespace Nivaes.App.Rpc.Client;
 
 public class RpcSyncCacheLiteDatabase<TContext> : LiteDatabase
 {
-    public RpcSyncCacheLiteDatabase(string connectionString, BsonMapper? mapper = null) : base(connectionString, mapper)
+    public RpcSyncCacheLiteDatabase(string connectionString, BsonMapper? mapper = null) : base(connectionString, ConfigureMapper(mapper))
     {
+    }
+
+    private static BsonMapper ConfigureMapper(BsonMapper? mapper)
+    {
+        mapper ??= new BsonMapper();
+        mapper.RegisterType<ByteString>(
+            value => new BsonValue(value.ToByteArray()),
+            value => value.IsArray
+                ? ByteString.CopyFrom(value.AsArray.Select(item => (byte)item.AsInt32).ToArray())
+                : ByteString.CopyFrom(value.AsBinary));
+
+        return mapper;
     }
 
     public async Task SaveSyncData(SyncData syncData)
