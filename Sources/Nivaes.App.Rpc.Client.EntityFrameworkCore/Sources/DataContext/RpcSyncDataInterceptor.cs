@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Logging;
 using Nivaes.Serializer;
 
-namespace Nivaes.App.Rpc.Client.Sqlite;
+namespace Nivaes.App.Rpc.Client.EntityFrameworkCore;
 
 internal class RpcSyncDataInterceptor<TContext>(/*IDbContextFactory<RpcSyncDatabaseContext> rpcSyncDbFactory,*/
         RpcSyncCacheLiteDatabase<TContext> syncCacheLiteDb,
@@ -14,19 +14,6 @@ internal class RpcSyncDataInterceptor<TContext>(/*IDbContextFactory<RpcSyncDatab
         ILogger<RpcSyncDataInterceptor<TContext>> logger) 
     : SaveChangesInterceptor
 {
-    //private readonly IDbContextFactory<RpcSyncDatabaseContext> _rpcSyncDbFactory;
-    //private readonly RpcSyncDataSignal _rpcSyncSignal;
-    //private readonly ILogger _logger;
-
-    //public RpcSyncDataInterceptor(/*IDbContextFactory<RpcSyncDatabaseContext> rpcSyncDbFactory,*/
-    //    RpcSyncCacheLiteDatabase<TContext> syncCacheLiteDb,
-    //    RpcSyncDataSignal signal, ILogger<RpcSyncDataInterceptor<TContext>> logger)
-    //{
-    //    //_rpcSyncDbFactory = rpcSyncDbFactory;
-    //    _rpcSyncSignal = signal;
-    //    _logger = logger;
-    //}
-
     #region SavingChanges
     public override InterceptionResult<int> SavingChanges(DbContextEventData eventData, InterceptionResult<int> result)
     {

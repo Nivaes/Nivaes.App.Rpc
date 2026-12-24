@@ -1,7 +1,7 @@
 ﻿using System.Collections.Concurrent;
 using Microsoft.EntityFrameworkCore;
 
-namespace Nivaes.App.Rpc.Client.Sqlite;
+namespace Nivaes.App.Rpc.Client.EntityFrameworkCore;
 
 internal static class RpcSyncDataInterceptorScope
 {

@@ -27,7 +27,7 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\..\Sources\Nivaes.App.Rpc.Client.LiteDB\Nivaes.App.Rpc.Client.LiteDB.csproj" />
-		<ProjectReference Include="..\..\Sources\Nivaes.App.Rpc.Client.Sqlite\Nivaes.App.Rpc.Client.Sqlite.csproj" />
+		<ProjectReference Include="..\..\Sources\Nivaes.App.Rpc.Client.EntityFrameworkCore\Nivaes.App.Rpc.Client.EntityFrameworkCore.csproj" />
 		<ProjectReference Include="..\Nivaes.App.Rpc.Sample.Shared\Nivaes.App.Rpc.Sample.Shared.csproj" />
 	</ItemGroup>
 

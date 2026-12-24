@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Nivaes.App.Rpc.Client.Sqlite;
+using Nivaes.App.Rpc.Client.EntityFrameworkCore;
 
 namespace Nivaes.App.Rpc.Client.Hosting
 {
@@ -49,7 +49,7 @@ namespace Nivaes.App.Rpc.Client.Hosting
                 optionsbuilder.AddInterceptors(interceptor);
             });
 
-            builder.Services.AddHostedService<Nivaes.App.Rpc.Client.Sqlite.RpcSyncDataWorker<TContext>>();
+            builder.Services.AddHostedService<Nivaes.App.Rpc.Client.EntityFrameworkCore.RpcSyncDataWorker<TContext>>();
           
             return builder;
         }

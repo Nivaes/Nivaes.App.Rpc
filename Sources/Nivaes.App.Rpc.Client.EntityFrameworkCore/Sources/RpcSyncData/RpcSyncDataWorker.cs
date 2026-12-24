@@ -2,7 +2,7 @@
 using Microsoft.Extensions.Logging;
 using Nivaes.Serializer;
 
-namespace Nivaes.App.Rpc.Client.Sqlite;
+namespace Nivaes.App.Rpc.Client.EntityFrameworkCore;
 
 internal class RpcSyncDataWorker<TContext>(
         SyncClientConfiguration clientConfiguration,

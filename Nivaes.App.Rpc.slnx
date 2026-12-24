@@ -44,9 +44,8 @@
   <Project Path="Sources/Nivaes.App.Rpc.AspNetCore.Marten/Nivaes.App.Rpc.AspNetCore.Marten.csproj" Id="836bebe0-4d7b-42cd-a30a-5887809fde1a" />
   <Project Path="Sources/Nivaes.App.Rpc.AspNetCore.MongoDB/Nivaes.App.Rpc.AspNetCore.MongoDB.csproj" />
   <Project Path="Sources/Nivaes.App.Rpc.AspNetCore/Nivaes.App.Rpc.AspNetCore.csproj" Id="16ba9335-1d9a-4a90-9fc0-95a35d312ed5" />
+  <Project Path="Sources/Nivaes.App.Rpc.Client.EntityFrameworkCore/Nivaes.App.Rpc.Client.EntityFrameworkCore.csproj" />
   <Project Path="Sources/Nivaes.App.Rpc.Client.LiteDB/Nivaes.App.Rpc.Client.LiteDB.csproj" />
-  <Project Path="Sources/Nivaes.App.Rpc.Client.Sqlite.Database.Tools/Nivaes.App.Rpc.Client.Sqlite.Database.Tools.csproj" />
-  <Project Path="Sources/Nivaes.App.Rpc.Client.Sqlite/Nivaes.App.Rpc.Client.Sqlite.csproj" />
   <Project Path="Sources/Nivaes.App.Rpc.Client/Nivaes.App.Rpc.Client.csproj" Id="a2ff7403-a586-4b16-8c1b-d1c803c032bc" />
   <Project Path="Sources/Nivaes.App.Rpc.Shared/Nivaes.App.Rpc.Shared.csproj" Id="0bf402f2-8ff2-40ee-99d1-780a1a63c27f" />
   <Project Path="Sources/Nivaes.App.Rpc.SourceGenerator.UnitTests/Nivaes.App.Rpc.SourceGenerator.UnitTests.csproj" Id="8d818a3b-dbc5-42c5-ad07-96e0e8a2ccb6" />
