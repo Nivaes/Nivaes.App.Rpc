@@ -10,7 +10,7 @@ public class RpcSyncCacheLiteDatabase<TContext> : LiteDatabase
     {
     }
 
-    public void SaveSyncData(SyncData syncData)
+    public async Task SaveSyncData(SyncData syncData)
     {
         var syncCollection = base.GetCollection<SyncData>();
 
@@ -33,8 +33,6 @@ public class RpcSyncCacheLiteDatabase<TContext> : LiteDatabase
     /// <returns>Enumeble with data of server.</returns>
     public async IAsyncEnumerable<SyncData> SyncGetDatas([EnumeratorCancellation] CancellationToken cancellationToken)
     {
-        //logger.LogDebug("Rpc RpcSyncDataWorker.SyncGetDatas");
-
         var collectionSync = base.GetCollection<SyncData>();
 
         foreach (var item in collectionSync.FindAll())
@@ -43,8 +41,6 @@ public class RpcSyncCacheLiteDatabase<TContext> : LiteDatabase
             {
                 yield break;
             }
-
-            //logger.LogTrace($"Rpc Send item: {item.Id} . {item.EntityType}");
 
             yield return item;
 
@@ -68,7 +64,7 @@ public class RpcSyncCacheLiteDatabase<TContext> : LiteDatabase
         return 0;
     }
 
-    public void UpdateLastTimestampSetting(CancellationToken cancellationToken)
+    public async Task UpdateLastTimestampSetting(CancellationToken cancellationToken)
     {
         var collectionSetting = base.GetCollection<SyncSetting>();
 

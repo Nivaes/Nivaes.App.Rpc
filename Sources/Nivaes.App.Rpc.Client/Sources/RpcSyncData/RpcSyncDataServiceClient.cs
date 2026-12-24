@@ -34,9 +34,9 @@ public sealed class RpcSyncDataServiceClient(GrpcChannel channel) : ISyncDataSer
     {
         var headers = new Metadata
         {
-            { "idrepository", IdRepository.ToString(CultureInfo.InvariantCulture) },
-            { "idtenant", idTenant.ToString(CultureInfo.InvariantCulture) },
-            { "idclient", idClient.ToString(CultureInfo.InvariantCulture) }
+            { "id_repository", IdRepository.ToString(CultureInfo.InvariantCulture) },
+            { "id_tenant", idTenant.ToString(CultureInfo.InvariantCulture) },
+            { "id_client", idClient.ToString(CultureInfo.InvariantCulture) }
         };
 
         using var call = client.SendData(headers, cancellationToken: cancellationToken);

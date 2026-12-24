@@ -96,8 +96,8 @@ internal class EfcSyncDataServiceProvider<TDbContext>(
     {
         logger.LogTrace($"Rpc SendData: {context.Peer} - {context.Method} - {context.Host}");
 
-        var idTenant = GetRequiredIntHeader(context, "idtenant");
-        var idClient = GetRequiredIntHeader(context, "idclient");
+        var idTenant = GetRequiredIntHeader(context, "id_tenant");
+        var idClient = GetRequiredIntHeader(context, "id_client");
 
         try
         {

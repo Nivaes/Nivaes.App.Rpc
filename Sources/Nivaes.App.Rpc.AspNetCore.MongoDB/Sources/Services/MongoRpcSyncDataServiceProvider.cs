@@ -103,8 +103,8 @@ internal class MongoRpcSyncDataServiceProvider(IMongoClient mongoClient, ILogger
         logger.LogTrace($"Rpc SendData: {context.Peer} - {context.Method} - {context.Host}");
 
         var headers = context.RequestHeaders;
-        var idTenant = int.Parse(headers.FirstOrDefault(x => x.Key == "idtenant")!.Value!);
-        var idClient = int.Parse(headers.FirstOrDefault(x => x.Key == "idclient")!.Value!);
+        var idTenant = int.Parse(headers.FirstOrDefault(x => x.Key == "id_tenant")!.Value!);
+        var idClient = int.Parse(headers.FirstOrDefault(x => x.Key == "id_client")!.Value!);
 
         var database = mongoClient.GetDatabase($"Db-{idTenant}");
         var collection = database.GetCollection<MongoDocument>(CollectionName);

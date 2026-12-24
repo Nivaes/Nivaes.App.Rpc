@@ -39,8 +39,6 @@ internal class RpcSyncDataInterceptor<TContext>(/*IDbContextFactory<RpcSyncDatab
 
         var changes = GetChanges(context);
 
-        //using var rpcSyncDb = _rpcSyncDbFactory.CreateDbContext();
-
         foreach (var entry in changes)
         {
             var syncData = CreateSyncData(entry);
@@ -50,23 +48,8 @@ internal class RpcSyncDataInterceptor<TContext>(/*IDbContextFactory<RpcSyncDatab
 
             logger.LogTrace($"Rpc buffer {syncData.Id} - {syncData.EntityType} - {syncData.TimeStamp}");
 
-            syncCacheLiteDb.SaveSyncData(syncData);
-
-            //var syncDataItem = rpcSyncDb.SyncDatas.Find(syncData.Id);
-
-            //if (syncDataItem is null)
-            //{
-            //    rpcSyncDb.SyncDatas.Add(syncData);
-            //}
-            //else
-            //{
-            //    rpcSyncDb.Entry(syncDataItem)
-            //        .CurrentValues
-            //        .SetValues(syncData);
-            //}
+            syncCacheLiteDb.SaveSyncData(syncData).GetAwaiter().GetResult();
         }
-
-        //rpcSyncDb.SaveChanges();
 
         rpcSyncSignal.Signal();
 
@@ -87,8 +70,6 @@ internal class RpcSyncDataInterceptor<TContext>(/*IDbContextFactory<RpcSyncDatab
 
         var changes = GetChanges(context);
 
-        //await using var rpcSyncDb = await _rpcSyncDbFactory.CreateDbContextAsync(cancellationToken);
-
         foreach (var entry in changes)
         {
             var syncData = CreateSyncData(entry);
@@ -98,23 +79,8 @@ internal class RpcSyncDataInterceptor<TContext>(/*IDbContextFactory<RpcSyncDatab
 
             logger.LogTrace($"Rpc buffer {syncData.Id} - {syncData.EntityType} - {syncData.TimeStamp}");
 
-            syncCacheLiteDb.SaveSyncData(syncData);
-
-            //var syncDataItem = await rpcSyncDb.SyncDatas.FindAsync(syncData.Id, cancellationToken);
-
-            //if (syncDataItem is null)
-            //{
-            //    await rpcSyncDb.SyncDatas.AddAsync(syncData);
-            //}
-            //else
-            //{
-            //    rpcSyncDb.Entry(syncDataItem)
-            //        .CurrentValues
-            //        .SetValues(syncData);
-            //}
+            await syncCacheLiteDb.SaveSyncData(syncData);
         }
-
-        //await rpcSyncDb.SaveChangesAsync(cancellationToken);
 
         rpcSyncSignal.Signal();
 

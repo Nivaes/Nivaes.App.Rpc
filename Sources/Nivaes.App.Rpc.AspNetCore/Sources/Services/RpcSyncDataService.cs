@@ -42,7 +42,7 @@ internal sealed class RpcSyncDataService(
 
     private static uint GetIdRepository(ServerCallContext context)
     {
-        var value = context.RequestHeaders.FirstOrDefault(header => header.Key == "idrepository")?.Value;
+        var value = context.RequestHeaders.FirstOrDefault(header => header.Key == "id_repository")?.Value;
         if (!uint.TryParse(value, out var idRepository))
         {
             throw new RpcException(new Status(StatusCode.InvalidArgument, "The idrepository header is required."));
