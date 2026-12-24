@@ -18,11 +18,11 @@ internal static class Program
         builder.Logging.AddConsole();
 
         var url = builder.Configuration["services:RpcSampleSerice:Grpc:0"];
-        var databasePath = "client.db";
+        var sqliteDatabasePath = "sqliteclient.db";
 
-        builder.AddRpcClient<ClientDatabaseContext>(new Uri(url!), repositoryName: "DbAppMongo", idTenant: 100, idClient: 2, (sp, optionAction) =>
+        builder.AddRpcClient<ClientDatabaseContext>(new Uri(url!), repositoryName: nameof(Repositories.DbAppSqlite), idTenant: 100, idClient: 2, (sp, optionAction) =>
         {
-            optionAction.UseSqlite($"Data Source={databasePath}");
+            optionAction.UseSqlite($"Data Source={sqliteDatabasePath}");
         });
 
         //Nivaes.App.Rpc.Sample.GeneratedRegisterRpcDataModelsExtensions.RegisterRpcDataModelsActions();

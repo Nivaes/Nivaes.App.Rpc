@@ -22,10 +22,10 @@ internal static class Program
         //var url = builder.Configuration["services:RpcSampleSerice:Grpc:0"];
         var url = "https://localhost:7121";
 
-        var databasePath = "client.db";
-        builder.AddRpcClient<ClientDatabaseContext>(new Uri(url!), repositoryName: "DbAppMongo", idTenant: 100, idClient: 3, (sp, optionAction) =>
+        var sqliteDatabasePath = "sqliteclient.db";
+        builder.AddRpcClient<ClientDatabaseContext>(new Uri(url!), repositoryName: nameof(Repositories.DbAppSqlite), idTenant: 100, idClient: 3, (sp, optionAction) =>
         {
-            optionAction.UseSqlite($"Data Source={databasePath}");
+            optionAction.UseSqlite($"Data Source={sqliteDatabasePath}");
         });
 
         SerializerModel.Register<UserDataModel>();

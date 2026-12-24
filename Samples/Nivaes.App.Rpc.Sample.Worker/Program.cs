@@ -12,11 +12,11 @@ builder.Logging.AddFilter("Microsoft", LogLevel.Information);
 builder.Logging.AddFilter("Nivaes", LogLevel.Trace);
 
 var url = builder.Configuration["services:RpcSampleSerice:Grpc:0"];
-var databasePath = "client.db";
+var sqliteDatabasePath = "sqliteclient.db";
 
-builder.AddRpcClient<ClientDatabaseContext>(new Uri(url!), repositoryName: "DbAppMongo", idTenant: 100, idClient: 4, (sp, optionAction) =>
+builder.AddRpcClient<ClientDatabaseContext>(new Uri(url!), repositoryName: nameof(Repositories.DbAppSqlite), idTenant: 100, idClient: 4, (sp, optionAction) =>
 {
-    optionAction.UseSqlite($"Data Source={databasePath}");
+    optionAction.UseSqlite($"Data Source={sqliteDatabasePath}");
 });
 
 builder.Services.AddHostedService<Worker>();
