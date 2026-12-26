@@ -24,15 +24,9 @@ internal class RpcSyncDataWorker<TContext>(
 
             await using var db = await dbFactory.CreateDbContextAsync(cancellationToken);
 
-            //if (!Singleton<RpcDataModelsTypeContainer>.Instance.RpcDataModelsType.TryGetValue(item.EntityType, out var syncDataType))
-            //{
-            //    logger.LogError($"The type {item.EntityType} not register.");
-            //    continue;
-            //}
-
             var dataItem = (IRpcDataModel?)SerializerModel.Deserialize(item.EntityType, item.Data.Span);
 
-            await db.UpdateItemAsync(dataItem!);
+            await db.UpdateItemAsync(dataItem!, logger);
 
             using (RpcSyncDataInterceptorScope.Suppress(db.ContextId))
             {

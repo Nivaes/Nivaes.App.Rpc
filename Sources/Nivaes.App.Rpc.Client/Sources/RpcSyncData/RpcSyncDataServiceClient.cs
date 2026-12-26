@@ -43,7 +43,7 @@ public sealed class RpcSyncDataServiceClient(GrpcChannel channel) : ISyncDataSer
         {
             await call.RequestStream.WriteAsync(data);
         }
-
+         
         await call.RequestStream.CompleteAsync();
 
         return await call.ResponseAsync;

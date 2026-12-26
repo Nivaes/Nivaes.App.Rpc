@@ -69,6 +69,9 @@ internal class EfcSyncDataServiceProvider<TDbContext>(
         var items = new List<IRpcDataModel>();
         foreach (var entityType in entityTypes)
         {
+            if (context.CancellationToken.IsCancellationRequested)
+                return;
+
             var loadTask = (Task<List<IRpcDataModel>>)LoadItemsMethod
                 .MakeGenericMethod(entityType)
                 .Invoke(null, [dbContext, request.LastTimestampTicks, context.CancellationToken])!;
@@ -78,6 +81,9 @@ internal class EfcSyncDataServiceProvider<TDbContext>(
         foreach (var syncData in items
             .OrderBy(item => item.DateTimeStampTicks))
         {
+            if (context.CancellationToken.IsCancellationRequested)
+                return;
+
             var type = syncData.GetType();
             var idClass = SerializerModel.GetIdClass(type);
             var data = SerializerModel.Serialize(type, syncData);
@@ -169,26 +175,33 @@ internal class EfcSyncDataServiceProvider<TDbContext>(
 
     private async Task UpdateItemAsync(IRpcDataModel entity, CancellationToken cancellationToken)
     {
-        var entityType = dbContext.Model.FindEntityType(entity.GetType())
-            ?? throw new InvalidOperationException($"The entity {entity.GetType().FullName} is not mapped.");
-        var primaryKey = entityType.FindPrimaryKey()
-            ?? throw new InvalidOperationException($"The entity {entity.GetType().FullName} doesn't have a primary key.");
-        var keyValues = primaryKey.Properties
-            .Select(property => property.PropertyInfo?.GetValue(entity)
-                ?? property.FieldInfo?.GetValue(entity)
-                ?? throw new InvalidOperationException($"The key property {property.Name} cannot be read."))
-            .ToArray();
-
-        var existing = await dbContext.FindAsync(entityType.ClrType, keyValues, cancellationToken);
-        if (existing is null)
+        try
         {
-            dbContext.Add(entity);
-        }
-        else
-        {
-            dbContext.Entry(existing).CurrentValues.SetValues(entity);
-        }
+            var entityType = dbContext.Model.FindEntityType(entity.GetType())
+                ?? throw new InvalidOperationException($"The entity {entity.GetType().FullName} is not mapped.");
+            var primaryKey = entityType.FindPrimaryKey()
+                ?? throw new InvalidOperationException($"The entity {entity.GetType().FullName} doesn't have a primary key.");
+            var keyValues = primaryKey.Properties
+                .Select(property => property.PropertyInfo?.GetValue(entity)
+                    ?? property.FieldInfo?.GetValue(entity)
+                    ?? throw new InvalidOperationException($"The key property {property.Name} cannot be read."))
+                .ToArray();
 
-        await dbContext.SaveChangesAsync(cancellationToken);
+            var existing = await dbContext.FindAsync(entityType.ClrType, keyValues, cancellationToken);
+            if (existing is null)
+            {
+                dbContext.Add(entity);
+            }
+            else
+            {
+                dbContext.Entry(existing).CurrentValues.SetValues(entity);
+            }
+
+            await dbContext.SaveChangesAsync(cancellationToken);
+        }
+        catch (InvalidOperationException ex)
+        {
+            logger.LogError(ex, "An error occurred while updating the entity.");
+        }
     }
 }
