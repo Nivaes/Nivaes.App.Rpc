@@ -3,6 +3,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Nivaes.App.Rpc.Client.Hosting;
 using Nivaes.App.Rpc.Sample.Client;
+using Nivaes.Serializer;
 
 namespace Nivaes.App.Rpc.Sample.Reader;
 
@@ -24,6 +25,13 @@ internal static class Program
         {
             optionAction.UseSqlite($"Data Source={sqliteDatabasePath}");
         });
+
+        SerializerModel.Register<UserDataModel>();
+        SerializerModel.Register<ProductDataModel>();
+        SerializerModel.Register<OrderDataModel>();
+        SerializerModel.Register<AddressDataModel>();
+        SerializerModel.Register<CategoryDataModel>();
+        SerializerModel.Register<InventoryDataModel>();
 
         //Nivaes.App.Rpc.Sample.GeneratedRegisterRpcDataModelsExtensions.RegisterRpcDataModelsActions();
 

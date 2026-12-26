@@ -37,6 +37,11 @@ internal static class Program
         //    });
 
         SerializerModel.Register<UserDataModel>();
+        SerializerModel.Register<ProductDataModel>();
+        SerializerModel.Register<OrderDataModel>();
+        SerializerModel.Register<AddressDataModel>();
+        SerializerModel.Register<CategoryDataModel>();
+        SerializerModel.Register<InventoryDataModel>();
 
         using var host = builder.Build();
 
@@ -50,7 +55,7 @@ internal static class Program
         {
             await ClientDatabaseStart.InitializeDatabase(host);
 
-            await SaveUsers(host);
+            await CreateDatas.InitializeCreateDatas(host);
 
             await Task.Delay(600);
         }
@@ -60,33 +65,5 @@ internal static class Program
         }
     }
 
-    private static async Task SaveUsers(IHost host)
-    {
-        var factory = host.Services.GetService<IDbContextFactory<ClientDatabaseContext>>();
-
-        await using var db = await factory!.CreateDbContextAsync();
-
-        var users = new List<UserDataModel>();
-
-        for (int i = 1; i <= 10; i++)
-        {
-            var contact = ContactGenerator.GenerateContact();
-
-            var user = new UserDataModel
-            {
-                IdUser = Guid.NewGuid(),
-                Identification = $"ID{i:00000}",
-                Name = contact.SortName,
-                GivenName = contact.GivenName,
-                FamilyName = contact.FamilyName,
-                Email = contact.Email,
-                PhoneNumber = contact.TelephoneNumber
-            };
-
-            users.Add(user);
-        }
-
-        await db.Users.AddRangeAsync(users);
-        await db.SaveChangesAsync();
-    }
+    
 }

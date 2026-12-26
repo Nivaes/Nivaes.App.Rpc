@@ -19,6 +19,11 @@ public class ClientDatabaseContext : DbContext
 
     #region DbSet
     public DbSet<UserDataModel> Users { get; set; }
+    public DbSet<ProductDataModel> Products { get; set; }
+    public DbSet<OrderDataModel> Orders { get; set; }
+    public DbSet<AddressDataModel> Addresses { get; set; }
+    public DbSet<CategoryDataModel> Categories { get; set; }
+    public DbSet<InventoryDataModel> Inventories { get; set; }
     #endregion
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -78,6 +83,64 @@ public class ClientDatabaseContext : DbContext
             entity.Property(up => up.DeleteDateTimeStampTicks)
                 .IsRequired(false)
                 .HasColumnName("DeleteDateTimeStampTicks");
+        });
+
+        modelBuilder.Entity<ProductDataModel>(entity =>
+        {
+            entity.ToTable("Products");
+            entity.HasKey(e => e.IdProduct);
+            entity.HasOne(e => e.Category)
+                .WithMany()
+                .HasForeignKey(e => e.IdCategory)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<OrderDataModel>(entity =>
+        {
+            entity.ToTable("Orders");
+            entity.HasKey(e => e.IdOrder);
+            entity.HasOne(e => e.User)
+                .WithMany()
+                .HasForeignKey(e => e.IdUser)
+                .OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne(e => e.Address)
+                .WithMany()
+                .HasForeignKey(e => e.IdAddress)
+                .OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne(e => e.Product)
+                .WithMany()
+                .HasForeignKey(e => e.IdProduct)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<AddressDataModel>(entity =>
+        {
+            entity.ToTable("Addresses");
+            entity.HasKey(e => e.IdAddress);
+            entity.HasOne(e => e.User)
+                .WithMany()
+                .HasForeignKey(e => e.IdUser)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<CategoryDataModel>(entity =>
+        {
+            entity.ToTable("Categories");
+            entity.HasKey(e => e.IdCategory);
+            entity.HasOne(e => e.ParentCategory)
+                .WithMany()
+                .HasForeignKey(e => e.IdParentCategory)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<InventoryDataModel>(entity =>
+        {
+            entity.ToTable("Inventories");
+            entity.HasKey(e => e.IdInventory);
+            entity.HasOne(e => e.Product)
+                .WithMany()
+                .HasForeignKey(e => e.IdProduct)
+                .OnDelete(DeleteBehavior.Restrict);
         });
     }
 

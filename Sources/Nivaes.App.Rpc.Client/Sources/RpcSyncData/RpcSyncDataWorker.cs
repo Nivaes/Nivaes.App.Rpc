@@ -89,7 +89,7 @@ internal abstract class RpcSyncDataWorker<TContext>(
         }
         catch (RpcException ex)
         {
-            logger.LogWarning(ex, "Unable to sync data");
+            logger.LogWarning(ex, "Unable to send sync data");
         }
         catch (Exception ex)
         {

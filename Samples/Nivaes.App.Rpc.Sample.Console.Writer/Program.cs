@@ -29,6 +29,11 @@ internal static class Program
         });
 
         SerializerModel.Register<UserDataModel>();
+        SerializerModel.Register<ProductDataModel>();
+        SerializerModel.Register<OrderDataModel>();
+        SerializerModel.Register<AddressDataModel>();
+        SerializerModel.Register<CategoryDataModel>();
+        SerializerModel.Register<InventoryDataModel>();
         //Nivaes.App.Rpc.Sample.GeneratedRegisterRpcDataModelsExtensions.RegisterRpcDataModelsActions();
 
         using var host = builder.Build();

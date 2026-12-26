@@ -38,6 +38,11 @@ internal class Program
         app.InitializeRpcServer();
 
         SerializerModel.Register<UserDataModel>();
+        SerializerModel.Register<ProductDataModel>();
+        SerializerModel.Register<OrderDataModel>();
+        SerializerModel.Register<AddressDataModel>();
+        SerializerModel.Register<CategoryDataModel>();
+        SerializerModel.Register<InventoryDataModel>();
 
         //app.UseRouting();
         //app.UseEndpoints(endpoints =>

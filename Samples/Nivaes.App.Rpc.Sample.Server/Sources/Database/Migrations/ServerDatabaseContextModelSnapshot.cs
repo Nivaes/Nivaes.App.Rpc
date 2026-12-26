@@ -16,7 +16,7 @@ partial class ServerDatabaseContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261224160057_MakeDeleteDateTimeStampTicksNullable";
+    public override string LastMigrationId => "20261226131352_InitialCreate";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -26,6 +26,204 @@ partial class ServerDatabaseContextModelSnapshot : ModelSnapshot
             .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
         NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+
+        modelBuilder.Entity("Nivaes.App.Rpc.Sample.AddressDataModel", b =>
+            {
+                b.Property<Guid>("IdAddress")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<string>("City")
+                    .HasColumnType("text");
+
+                b.Property<string>("Country")
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("DateTimeStamp")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<long>("DateTimeStampTicks")
+                    .HasColumnType("bigint");
+
+                b.Property<DateTime?>("DeleteDateTimeStamp")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<long?>("DeleteDateTimeStampTicks")
+                    .HasColumnType("bigint");
+
+                b.Property<Guid>("IdUser")
+                    .HasColumnType("uuid");
+
+                b.Property<string>("PostalCode")
+                    .HasColumnType("text");
+
+                b.Property<string>("Street")
+                    .HasColumnType("text");
+
+                b.HasKey("IdAddress");
+
+                b.HasIndex("IdUser");
+
+                b.ToTable("Addresses");
+            });
+
+        modelBuilder.Entity("Nivaes.App.Rpc.Sample.CategoryDataModel", b =>
+            {
+                b.Property<Guid>("IdCategory")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<DateTime>("DateTimeStamp")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<long>("DateTimeStampTicks")
+                    .HasColumnType("bigint");
+
+                b.Property<DateTime?>("DeleteDateTimeStamp")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<long?>("DeleteDateTimeStampTicks")
+                    .HasColumnType("bigint");
+
+                b.Property<string>("Description")
+                    .HasColumnType("text");
+
+                b.Property<Guid?>("IdParentCategory")
+                    .HasColumnType("uuid");
+
+                b.Property<string>("Name")
+                    .HasColumnType("text");
+
+                b.Property<int>("SortOrder")
+                    .HasColumnType("integer");
+
+                b.HasKey("IdCategory");
+
+                b.HasIndex("IdParentCategory");
+
+                b.ToTable("Categories");
+            });
+
+        modelBuilder.Entity("Nivaes.App.Rpc.Sample.InventoryDataModel", b =>
+            {
+                b.Property<Guid>("IdInventory")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<DateTime>("DateTimeStamp")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<long>("DateTimeStampTicks")
+                    .HasColumnType("bigint");
+
+                b.Property<DateTime?>("DeleteDateTimeStamp")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<long?>("DeleteDateTimeStampTicks")
+                    .HasColumnType("bigint");
+
+                b.Property<Guid>("IdProduct")
+                    .HasColumnType("uuid");
+
+                b.Property<string>("Location")
+                    .HasColumnType("text");
+
+                b.Property<int>("Quantity")
+                    .HasColumnType("integer");
+
+                b.HasKey("IdInventory");
+
+                b.HasIndex("IdProduct");
+
+                b.ToTable("Inventories");
+            });
+
+        modelBuilder.Entity("Nivaes.App.Rpc.Sample.OrderDataModel", b =>
+            {
+                b.Property<Guid>("IdOrder")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<DateTime>("DateTimeStamp")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<long>("DateTimeStampTicks")
+                    .HasColumnType("bigint");
+
+                b.Property<DateTime?>("DeleteDateTimeStamp")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<long?>("DeleteDateTimeStampTicks")
+                    .HasColumnType("bigint");
+
+                b.Property<Guid>("IdAddress")
+                    .HasColumnType("uuid");
+
+                b.Property<Guid>("IdProduct")
+                    .HasColumnType("uuid");
+
+                b.Property<Guid>("IdUser")
+                    .HasColumnType("uuid");
+
+                b.Property<string>("OrderNumber")
+                    .HasColumnType("text");
+
+                b.Property<string>("Status")
+                    .HasColumnType("text");
+
+                b.Property<decimal>("Total")
+                    .HasColumnType("numeric");
+
+                b.HasKey("IdOrder");
+
+                b.HasIndex("IdAddress");
+
+                b.HasIndex("IdProduct");
+
+                b.HasIndex("IdUser");
+
+                b.ToTable("Orders");
+            });
+
+        modelBuilder.Entity("Nivaes.App.Rpc.Sample.ProductDataModel", b =>
+            {
+                b.Property<Guid>("IdProduct")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<DateTime>("DateTimeStamp")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<long>("DateTimeStampTicks")
+                    .HasColumnType("bigint");
+
+                b.Property<DateTime?>("DeleteDateTimeStamp")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<long?>("DeleteDateTimeStampTicks")
+                    .HasColumnType("bigint");
+
+                b.Property<string>("Description")
+                    .HasColumnType("text");
+
+                b.Property<Guid>("IdCategory")
+                    .HasColumnType("uuid");
+
+                b.Property<bool>("IsAvailable")
+                    .HasColumnType("boolean");
+
+                b.Property<string>("Name")
+                    .HasColumnType("text");
+
+                b.Property<decimal>("Price")
+                    .HasColumnType("numeric");
+
+                b.HasKey("IdProduct");
+
+                b.HasIndex("IdCategory");
+
+                b.ToTable("Products");
+            });
 
         modelBuilder.Entity("Nivaes.App.Rpc.Sample.UserDataModel", b =>
             {
@@ -92,6 +290,76 @@ partial class ServerDatabaseContextModelSnapshot : ModelSnapshot
                 b.HasIndex("Name");
 
                 b.ToTable("Users");
+            });
+
+        modelBuilder.Entity("Nivaes.App.Rpc.Sample.AddressDataModel", b =>
+            {
+                b.HasOne("Nivaes.App.Rpc.Sample.UserDataModel", "User")
+                    .WithMany()
+                    .HasForeignKey("IdUser")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("User");
+            });
+
+        modelBuilder.Entity("Nivaes.App.Rpc.Sample.CategoryDataModel", b =>
+            {
+                b.HasOne("Nivaes.App.Rpc.Sample.CategoryDataModel", "ParentCategory")
+                    .WithMany()
+                    .HasForeignKey("IdParentCategory")
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                b.Navigation("ParentCategory");
+            });
+
+        modelBuilder.Entity("Nivaes.App.Rpc.Sample.InventoryDataModel", b =>
+            {
+                b.HasOne("Nivaes.App.Rpc.Sample.ProductDataModel", "Product")
+                    .WithMany()
+                    .HasForeignKey("IdProduct")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Product");
+            });
+
+        modelBuilder.Entity("Nivaes.App.Rpc.Sample.OrderDataModel", b =>
+            {
+                b.HasOne("Nivaes.App.Rpc.Sample.AddressDataModel", "Address")
+                    .WithMany()
+                    .HasForeignKey("IdAddress")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("Nivaes.App.Rpc.Sample.ProductDataModel", "Product")
+                    .WithMany()
+                    .HasForeignKey("IdProduct")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("Nivaes.App.Rpc.Sample.UserDataModel", "User")
+                    .WithMany()
+                    .HasForeignKey("IdUser")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Address");
+
+                b.Navigation("Product");
+
+                b.Navigation("User");
+            });
+
+        modelBuilder.Entity("Nivaes.App.Rpc.Sample.ProductDataModel", b =>
+            {
+                b.HasOne("Nivaes.App.Rpc.Sample.CategoryDataModel", "Category")
+                    .WithMany()
+                    .HasForeignKey("IdCategory")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Category");
             });
 #pragma warning restore 612, 618
     }

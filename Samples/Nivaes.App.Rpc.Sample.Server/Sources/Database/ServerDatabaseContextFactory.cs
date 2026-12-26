@@ -10,14 +10,18 @@ public class ServerDatabaseContextFactory
 {
     public ServerDatabaseContext CreateDbContext(string[] args)
     {
+        var environment = Environment.GetEnvironmentVariable("DOTNET_ENVIRONMENT")
+            ?? Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")
+            ?? "Production";
+
         var configuration = new ConfigurationBuilder()
-            .SetBasePath(Directory.GetCurrentDirectory())
+            .SetBasePath(AppContext.BaseDirectory)
             .AddJsonFile("appsettings.json", optional: true)
+            .AddJsonFile($"appsettings.{environment}.json", optional: true)
             .AddEnvironmentVariables()
             .Build();
 
-        var connectionString = configuration.GetConnectionString("DbAppSample")
-            ?? throw new InvalidOperationException("Connection string 'DbAppSample' is not configured.");
+        var connectionString = configuration.GetConnectionString("DbAppSample");
 
         var optionsBuilder = new DbContextOptionsBuilder<ServerDatabaseContext>();
 
