@@ -3,8 +3,8 @@
 	<PropertyGroup>
 		<TargetFrameworks>$(_CommonTargets)</TargetFrameworks>
 
-		<AssemblyName>Nivaes.App.Rpc.Client.Sqlite</AssemblyName>
-		<RootNamespace>Nivaes.App.Rpc.Client.Sqlite</RootNamespace>
+		<AssemblyName>Nivaes.App.Rpc.Client.EntityFrameworkCore</AssemblyName>
+		<RootNamespace>Nivaes.App.Rpc.Client.EntityFrameworkCore</RootNamespace>
 
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
@@ -19,12 +19,12 @@
 	</PropertyGroup>
 
 	<PropertyGroup>
-		<PackageId>Nivaes.App.Rpc.Client.Sqlite</PackageId>
-		<Title>Nivaes.App.Rpc.Client.Sqlite</Title>
+		<PackageId>Nivaes.App.Rpc.Client.EntityFrameworkCore</PackageId>
+		<Title>Nivaes.App.Rpc.Client.EntityFrameworkCore</Title>
 
-		<Product>Nivaes.App.Rpc.Client.Sqlite</Product>
-		<Description>Nivaes.App.Rpc.Client.Sqlite.</Description>
-		<PackageTags>Nivaes.App.Rpc.Client.Sqlite</PackageTags>
+		<Product>Nivaes.App.Rpc.Client.EntityFrameworkCore</Product>
+		<Description>Nivaes.App.Rpc.Client.EntityFrameworkCore.</Description>
+		<PackageTags>Nivaes.App.Rpc.Client.EntityFrameworkCore</PackageTags>
 		<PackageReadmeFile>Readme.md</PackageReadmeFile>
 	</PropertyGroup>
 

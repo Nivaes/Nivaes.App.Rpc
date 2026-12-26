@@ -39,7 +39,7 @@
 
 	<ItemGroup>
 		<InternalsVisibleTo Include="Nivaes.App.Rpc.Client.LiteDB" />
-		<InternalsVisibleTo Include="Nivaes.App.Rpc.Client.Sqlite" />
+		<InternalsVisibleTo Include="Nivaes.App.Rpc.Client.EntityFrameworkCore" />
 		<InternalsVisibleTo Include="Nivaes.App.Rpc.Sample.UnitTests" />
 	</ItemGroup>
 

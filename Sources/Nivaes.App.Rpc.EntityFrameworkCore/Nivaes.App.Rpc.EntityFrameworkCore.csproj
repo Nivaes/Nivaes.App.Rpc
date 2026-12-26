@@ -19,4 +19,9 @@
 		<ProjectReference Include="..\Nivaes.App.Rpc.Shared\Nivaes.App.Rpc.Shared.csproj" />
 	</ItemGroup>
 
+	<ItemGroup>
+		<InternalsVisibleTo Include="Nivaes.App.Rpc.AspNetCore.EntityFrameworkCore" />
+		<InternalsVisibleTo Include="Nivaes.App.Rpc.Client.EntityFrameworkCore" />
+	</ItemGroup>
+	
 </Project>

@@ -1,9 +1,12 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
-namespace Nivaes.App.Rpc.Client.EntityFrameworkCore;
+namespace Nivaes.App.Rpc.EntityFrameworkCore;
 
-public static class DataContextExtension
+internal static class DataContextExtension
 {
     public static async Task UpdateItemAsync(this DbContext db, object entity, ILogger logger)
     {
@@ -16,8 +19,10 @@ public static class DataContextExtension
                 ?? throw new InvalidOperationException($"The entity {entity.GetType().FullName} doesn't have a primary key.");
 
             var keyValues = primaryKey.Properties
-                .Select(p => p.PropertyInfo!.GetValue(entity))
-                .ToArray();
+               .Select(property => property.PropertyInfo?.GetValue(entity)
+                   ?? property.FieldInfo?.GetValue(entity)
+                   ?? throw new InvalidOperationException($"The key property {property.Name} cannot be read."))
+               .ToArray();
 
             var existing = await db.FindAsync(
                 entityType.ClrType,

@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Nivaes.Serializer;
+using Nivaes.App.Rpc.EntityFrameworkCore;
 
 namespace Nivaes.App.Rpc.Client.EntityFrameworkCore;
 

@@ -7,6 +7,7 @@ using Grpc.Core;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Nivaes.Serializer;
+using Nivaes.App.Rpc.EntityFrameworkCore;
 
 namespace Nivaes.App.Rpc.AspNetCore;
 
@@ -114,7 +115,9 @@ internal class EfcSyncDataServiceProvider<TDbContext>(
 
                 var data = (IRpcDataModel?)SerializerModel.Deserialize(item.EntityType, item.Data.Span)
                     ?? throw new InvalidOperationException($"Unable to deserialize RPC entity type '{item.EntityType}'.");
-                await UpdateItemAsync(data, context.CancellationToken);
+                await dbContext.UpdateItemAsync(data, logger);
+
+                await dbContext.SaveChangesAsync();
 
                 foreach (var channel in Connections)
                 {
@@ -171,37 +174,5 @@ internal class EfcSyncDataServiceProvider<TDbContext>(
         }
 
         return result;
-    }
-
-    private async Task UpdateItemAsync(IRpcDataModel entity, CancellationToken cancellationToken)
-    {
-        try
-        {
-            var entityType = dbContext.Model.FindEntityType(entity.GetType())
-                ?? throw new InvalidOperationException($"The entity {entity.GetType().FullName} is not mapped.");
-            var primaryKey = entityType.FindPrimaryKey()
-                ?? throw new InvalidOperationException($"The entity {entity.GetType().FullName} doesn't have a primary key.");
-            var keyValues = primaryKey.Properties
-                .Select(property => property.PropertyInfo?.GetValue(entity)
-                    ?? property.FieldInfo?.GetValue(entity)
-                    ?? throw new InvalidOperationException($"The key property {property.Name} cannot be read."))
-                .ToArray();
-
-            var existing = await dbContext.FindAsync(entityType.ClrType, keyValues, cancellationToken);
-            if (existing is null)
-            {
-                dbContext.Add(entity);
-            }
-            else
-            {
-                dbContext.Entry(existing).CurrentValues.SetValues(entity);
-            }
-
-            await dbContext.SaveChangesAsync(cancellationToken);
-        }
-        catch (InvalidOperationException ex)
-        {
-            logger.LogError(ex, "An error occurred while updating the entity.");
-        }
     }
 }
