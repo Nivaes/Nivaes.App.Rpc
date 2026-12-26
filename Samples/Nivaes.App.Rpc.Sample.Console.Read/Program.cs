@@ -55,35 +55,4 @@ internal static class Program
             await host.StopAsync();
         }
     }
-
-    //private static async Task SaveUsers(IHost host)
-    //{
-    //    //await using DatabaseContext db = new DatabaseContext();
-    //    var factory = host.Services.GetService<IDbContextFactory<DatabaseContext>>();
-
-    //    await using var db = await factory!.CreateDbContextAsync();
-
-    //    var users = new List<UserDataModel>();
-
-    //    for (int i = 1; i <= 1; i++)
-    //    {
-    //        var contact = ContactGenerator.GenerateContact();
-
-    //        var user = new UserDataModel
-    //        {
-    //            IdUser = Guid.NewGuid(),
-    //            Identification = $"ID{i:00000}",
-    //            Name = contact.SortName,
-    //            GivenName = contact.GivenName,
-    //            FamilyName = contact.FamilyName,
-    //            Email = contact.Email,
-    //            PhoneNumber = contact.TelephoneNumber
-    //        };
-
-    //        users.Add(user);
-    //    }
-
-    //    await db.Users.AddRangeAsync(users);
-    //    await db.SaveChangesAsync();
-    //}
 }
