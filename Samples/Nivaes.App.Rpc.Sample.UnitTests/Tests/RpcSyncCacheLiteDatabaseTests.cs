@@ -29,6 +29,20 @@ public class RpcSyncCacheLiteDatabaseTests
     }
 
     [Fact]
+    public async Task UpdatingTimestampWhileSyncDataEnumerationIsPausedDoesNotLockRecursively()
+    {
+        using var cache = new RpcSyncCacheLiteDatabase<object>("Filename=:memory:");
+        await cache.SaveSyncData(new SyncData { Id = "sync-data-id" });
+        await using var enumerator = cache.SyncGetDatas(CancellationToken.None).GetAsyncEnumerator();
+
+        Assert.True(await enumerator.MoveNextAsync());
+
+        await cache.UpdateLastTimestampSetting(CancellationToken.None);
+
+        Assert.True(await cache.LastTimestampSetting(CancellationToken.None) > 0);
+    }
+
+    [Fact]
     public async Task LegacySyncDataByteArrayCanBeReadFromLiteDb()
     {
         var fileName = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid():N}.db");

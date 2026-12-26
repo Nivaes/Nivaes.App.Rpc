@@ -48,7 +48,7 @@ public class RpcSyncCacheLiteDatabase<TContext> : LiteDatabase
     {
         var collectionSync = base.GetCollection<SyncData>();
 
-        foreach (var item in collectionSync.FindAll())
+        foreach (var item in collectionSync.FindAll().ToList())
         {
             if (cancellationToken.IsCancellationRequested)
             {
