@@ -47,6 +47,7 @@
   <Project Path="Sources/Nivaes.App.Rpc.Client.EntityFrameworkCore/Nivaes.App.Rpc.Client.EntityFrameworkCore.csproj" />
   <Project Path="Sources/Nivaes.App.Rpc.Client.LiteDB/Nivaes.App.Rpc.Client.LiteDB.csproj" />
   <Project Path="Sources/Nivaes.App.Rpc.Client/Nivaes.App.Rpc.Client.csproj" Id="a2ff7403-a586-4b16-8c1b-d1c803c032bc" />
+  <Project Path="Sources/Nivaes.App.Rpc.EntityFrameworkCore/Nivaes.App.Rpc.EntityFrameworkCore.csproj" />
   <Project Path="Sources/Nivaes.App.Rpc.Shared/Nivaes.App.Rpc.Shared.csproj" Id="0bf402f2-8ff2-40ee-99d1-780a1a63c27f" />
   <Project Path="Sources/Nivaes.App.Rpc.SourceGenerator.UnitTests/Nivaes.App.Rpc.SourceGenerator.UnitTests.csproj" Id="8d818a3b-dbc5-42c5-ad07-96e0e8a2ccb6" />
   <Project Path="Sources/Nivaes.App.Rpc.SourceGenerator/Nivaes.App.Rpc.SourceGenerator.csproj" Id="65a21855-7ba1-40fa-8ee7-41707b85e3d3" />

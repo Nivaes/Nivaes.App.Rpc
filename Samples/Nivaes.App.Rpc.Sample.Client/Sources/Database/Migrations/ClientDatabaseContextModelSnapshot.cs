@@ -15,7 +15,7 @@ partial class ClientDatabaseContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261226130206_InitialCreate";
+    public override string LastMigrationId => "20261226144922_InitialCreate";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -38,13 +38,19 @@ partial class ClientDatabaseContextModelSnapshot : ModelSnapshot
                     .HasColumnType("TEXT");
 
                 b.Property<long>("DateTimeStampTicks")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("DateTimeStampTicks");
 
                 b.Property<DateTime?>("DeleteDateTimeStamp")
                     .HasColumnType("TEXT");
 
                 b.Property<long?>("DeleteDateTimeStampTicks")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("DeleteDateTimeStampTicks");
+
+                b.Property<Guid>("IdTenant")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("IdTenant");
 
                 b.Property<Guid>("IdUser")
                     .HasColumnType("TEXT");
@@ -56,6 +62,12 @@ partial class ClientDatabaseContextModelSnapshot : ModelSnapshot
                     .HasColumnType("TEXT");
 
                 b.HasKey("IdAddress");
+
+                b.HasIndex("DateTimeStampTicks");
+
+                b.HasIndex("DeleteDateTimeStampTicks");
+
+                b.HasIndex("IdTenant");
 
                 b.HasIndex("IdUser");
 
@@ -72,19 +84,25 @@ partial class ClientDatabaseContextModelSnapshot : ModelSnapshot
                     .HasColumnType("TEXT");
 
                 b.Property<long>("DateTimeStampTicks")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("DateTimeStampTicks");
 
                 b.Property<DateTime?>("DeleteDateTimeStamp")
                     .HasColumnType("TEXT");
 
                 b.Property<long?>("DeleteDateTimeStampTicks")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("DeleteDateTimeStampTicks");
 
                 b.Property<string>("Description")
                     .HasColumnType("TEXT");
 
                 b.Property<Guid?>("IdParentCategory")
                     .HasColumnType("TEXT");
+
+                b.Property<Guid>("IdTenant")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("IdTenant");
 
                 b.Property<string>("Name")
                     .HasColumnType("TEXT");
@@ -94,7 +112,13 @@ partial class ClientDatabaseContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("IdCategory");
 
+                b.HasIndex("DateTimeStampTicks");
+
+                b.HasIndex("DeleteDateTimeStampTicks");
+
                 b.HasIndex("IdParentCategory");
+
+                b.HasIndex("IdTenant");
 
                 b.ToTable("Categories");
             });
@@ -109,16 +133,22 @@ partial class ClientDatabaseContextModelSnapshot : ModelSnapshot
                     .HasColumnType("TEXT");
 
                 b.Property<long>("DateTimeStampTicks")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("DateTimeStampTicks");
 
                 b.Property<DateTime?>("DeleteDateTimeStamp")
                     .HasColumnType("TEXT");
 
                 b.Property<long?>("DeleteDateTimeStampTicks")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("DeleteDateTimeStampTicks");
 
                 b.Property<Guid>("IdProduct")
                     .HasColumnType("TEXT");
+
+                b.Property<Guid>("IdTenant")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("IdTenant");
 
                 b.Property<string>("Location")
                     .HasColumnType("TEXT");
@@ -128,7 +158,13 @@ partial class ClientDatabaseContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("IdInventory");
 
+                b.HasIndex("DateTimeStampTicks");
+
+                b.HasIndex("DeleteDateTimeStampTicks");
+
                 b.HasIndex("IdProduct");
+
+                b.HasIndex("IdTenant");
 
                 b.ToTable("Inventories");
             });
@@ -143,19 +179,25 @@ partial class ClientDatabaseContextModelSnapshot : ModelSnapshot
                     .HasColumnType("TEXT");
 
                 b.Property<long>("DateTimeStampTicks")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("DateTimeStampTicks");
 
                 b.Property<DateTime?>("DeleteDateTimeStamp")
                     .HasColumnType("TEXT");
 
                 b.Property<long?>("DeleteDateTimeStampTicks")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("DeleteDateTimeStampTicks");
 
                 b.Property<Guid>("IdAddress")
                     .HasColumnType("TEXT");
 
                 b.Property<Guid>("IdProduct")
                     .HasColumnType("TEXT");
+
+                b.Property<Guid>("IdTenant")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("IdTenant");
 
                 b.Property<Guid>("IdUser")
                     .HasColumnType("TEXT");
@@ -171,9 +213,15 @@ partial class ClientDatabaseContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("IdOrder");
 
+                b.HasIndex("DateTimeStampTicks");
+
+                b.HasIndex("DeleteDateTimeStampTicks");
+
                 b.HasIndex("IdAddress");
 
                 b.HasIndex("IdProduct");
+
+                b.HasIndex("IdTenant");
 
                 b.HasIndex("IdUser");
 
@@ -190,19 +238,25 @@ partial class ClientDatabaseContextModelSnapshot : ModelSnapshot
                     .HasColumnType("TEXT");
 
                 b.Property<long>("DateTimeStampTicks")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("DateTimeStampTicks");
 
                 b.Property<DateTime?>("DeleteDateTimeStamp")
                     .HasColumnType("TEXT");
 
                 b.Property<long?>("DeleteDateTimeStampTicks")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("DeleteDateTimeStampTicks");
 
                 b.Property<string>("Description")
                     .HasColumnType("TEXT");
 
                 b.Property<Guid>("IdCategory")
                     .HasColumnType("TEXT");
+
+                b.Property<Guid>("IdTenant")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("IdTenant");
 
                 b.Property<bool>("IsAvailable")
                     .HasColumnType("INTEGER");
@@ -215,7 +269,13 @@ partial class ClientDatabaseContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("IdProduct");
 
+                b.HasIndex("DateTimeStampTicks");
+
+                b.HasIndex("DeleteDateTimeStampTicks");
+
                 b.HasIndex("IdCategory");
+
+                b.HasIndex("IdTenant");
 
                 b.ToTable("Products");
             });
@@ -258,6 +318,10 @@ partial class ClientDatabaseContextModelSnapshot : ModelSnapshot
                     .HasColumnType("TEXT")
                     .HasColumnName("GivenName");
 
+                b.Property<Guid>("IdTenant")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("IdTenant");
+
                 b.Property<string>("Identification")
                     .IsRequired()
                     .HasColumnType("TEXT")
@@ -281,6 +345,8 @@ partial class ClientDatabaseContextModelSnapshot : ModelSnapshot
                 b.HasIndex("FamilyName");
 
                 b.HasIndex("GivenName");
+
+                b.HasIndex("IdTenant");
 
                 b.HasIndex("Name");
 

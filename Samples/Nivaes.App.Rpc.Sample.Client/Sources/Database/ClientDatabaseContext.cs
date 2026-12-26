@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Nivaes.App.Rpc.Client;
+using Nivaes.App.Rpc.EntityFrameworkCore;
 
 namespace Nivaes.App.Rpc.Sample.Client;
 
@@ -35,6 +36,8 @@ public class ClientDatabaseContext : DbContext
             entity.ToTable("Users");
 
             entity.HasKey(e => e.IdUser);
+
+            entity.RpcProperties();
 
             entity.Property(up => up.IdUser)
               .IsRequired()
@@ -89,6 +92,9 @@ public class ClientDatabaseContext : DbContext
         {
             entity.ToTable("Products");
             entity.HasKey(e => e.IdProduct);
+
+            entity.RpcProperties();
+
             entity.HasOne(e => e.Category)
                 .WithMany()
                 .HasForeignKey(e => e.IdCategory)
@@ -99,6 +105,9 @@ public class ClientDatabaseContext : DbContext
         {
             entity.ToTable("Orders");
             entity.HasKey(e => e.IdOrder);
+
+            entity.RpcProperties();
+
             entity.HasOne(e => e.User)
                 .WithMany()
                 .HasForeignKey(e => e.IdUser)
@@ -117,6 +126,9 @@ public class ClientDatabaseContext : DbContext
         {
             entity.ToTable("Addresses");
             entity.HasKey(e => e.IdAddress);
+
+            entity.RpcProperties();
+
             entity.HasOne(e => e.User)
                 .WithMany()
                 .HasForeignKey(e => e.IdUser)
@@ -127,6 +139,9 @@ public class ClientDatabaseContext : DbContext
         {
             entity.ToTable("Categories");
             entity.HasKey(e => e.IdCategory);
+
+            entity.RpcProperties();
+
             entity.HasOne(e => e.ParentCategory)
                 .WithMany()
                 .HasForeignKey(e => e.IdParentCategory)
@@ -137,6 +152,9 @@ public class ClientDatabaseContext : DbContext
         {
             entity.ToTable("Inventories");
             entity.HasKey(e => e.IdInventory);
+
+            entity.RpcProperties();
+
             entity.HasOne(e => e.Product)
                 .WithMany()
                 .HasForeignKey(e => e.IdProduct)

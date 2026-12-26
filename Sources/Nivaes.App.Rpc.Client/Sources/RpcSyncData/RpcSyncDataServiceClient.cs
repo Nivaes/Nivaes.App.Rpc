@@ -1,9 +1,7 @@
 using System.Globalization;
 using System.Runtime.CompilerServices;
-using Google.Protobuf;
 using Grpc.Core;
 using Grpc.Net.Client;
-using Nivaes.App.Rpc.Protocol;
 
 namespace Nivaes.App.Rpc.Client;
 

@@ -13,6 +13,8 @@ public abstract class DataModel
 {
     public abstract Guid Id { get; }
 
+    public Guid IdTenant { get; init; }
+
     #region DateTimeStamp
     [SerializeIgnore]
     public DateTime DateTimeStamp

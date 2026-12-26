@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using Microsoft.EntityFrameworkCore;
+using Nivaes.App.Rpc.EntityFrameworkCore;
 
 namespace Nivaes.App.Rpc.Sample.Server;
 
@@ -42,6 +43,8 @@ public class ServerDatabaseContext : DbContext
               .IsRequired()
               .HasColumnName("IdUser");
 
+            entity.RpcProperties();
+
             entity.Property(e => e.Identification)
                 .IsRequired()
                 .HasColumnName("Identification");
@@ -72,25 +75,16 @@ public class ServerDatabaseContext : DbContext
             entity.Property(e => e.PhoneNumber)
                 .HasColumnName("PhoneNumber");
 
-            entity.HasIndex(up => up.DateTimeStampTicks)
-                .IsUnique(false);
-
-            entity.Property(up => up.DateTimeStampTicks)
-                .IsRequired()
-                .HasColumnName("DateTimeStampTicks");
-
-            entity.HasIndex(up => up.DeleteDateTimeStampTicks)
-               .IsUnique(false);
-
-            entity.Property(up => up.DeleteDateTimeStampTicks)
-                .IsRequired(false)
-                .HasColumnName("DeleteDateTimeStampTicks");
+            
         });
 
         modelBuilder.Entity<ProductDataModel>(entity =>
         {
             entity.ToTable("Products");
             entity.HasKey(e => e.IdProduct);
+
+            entity.RpcProperties();
+
             entity.HasOne(e => e.Category)
                 .WithMany()
                 .HasForeignKey(e => e.IdCategory)
@@ -101,6 +95,9 @@ public class ServerDatabaseContext : DbContext
         {
             entity.ToTable("Orders");
             entity.HasKey(e => e.IdOrder);
+
+            entity.RpcProperties();
+
             entity.HasOne(e => e.User)
                 .WithMany()
                 .HasForeignKey(e => e.IdUser)
@@ -118,6 +115,9 @@ public class ServerDatabaseContext : DbContext
         modelBuilder.Entity<AddressDataModel>(entity =>
         {
             entity.ToTable("Addresses");
+
+            entity.RpcProperties();
+
             entity.HasKey(e => e.IdAddress);
             entity.HasOne(e => e.User)
                 .WithMany()
@@ -128,6 +128,9 @@ public class ServerDatabaseContext : DbContext
         modelBuilder.Entity<CategoryDataModel>(entity =>
         {
             entity.ToTable("Categories");
+
+            entity.RpcProperties();
+
             entity.HasKey(e => e.IdCategory);
             entity.HasOne(e => e.ParentCategory)
                 .WithMany()
@@ -139,6 +142,9 @@ public class ServerDatabaseContext : DbContext
         {
             entity.ToTable("Inventories");
             entity.HasKey(e => e.IdInventory);
+
+            entity.RpcProperties();
+
             entity.HasOne(e => e.Product)
                 .WithMany()
                 .HasForeignKey(e => e.IdProduct)

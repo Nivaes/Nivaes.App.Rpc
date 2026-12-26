@@ -24,7 +24,10 @@ internal static class Program
         var sqliteDatabasePath = "sqliteclient.db";
         var liteDatabasePath = "litedbclient.db";
 
-        builder.AddRpcClient<ClientDatabaseContext>(new Uri(url!), repositoryName: nameof(Repositories.DbAppSqlite), idTenant: 100, idClient: 1, 
+        builder.AddRpcClient<ClientDatabaseContext>(new Uri(url!), 
+            repositoryName: nameof(Repositories.DbAppSqlite), 
+            idTenant: 100, 
+            idClient: 1, 
             (sp, optionAction) =>
             {
                 optionAction.UseSqlite($"Data Source={sqliteDatabasePath}");

@@ -27,6 +27,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<ProjectReference Include="..\Nivaes.App.Rpc.EntityFrameworkCore\Nivaes.App.Rpc.EntityFrameworkCore.csproj" />
 		<ProjectReference Include="..\Nivaes.App.Rpc.AspNetCore\Nivaes.App.Rpc.AspNetCore.csproj" />
 		<ProjectReference Include="..\Nivaes.App.Rpc.Shared\Nivaes.App.Rpc.Shared.csproj" />
 	</ItemGroup>

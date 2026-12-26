@@ -50,26 +50,6 @@ namespace Nivaes.App.Rpc.Client.Hosting
 
         public static async Task<IServiceProvider> InitializeRpcClientAsync(this IServiceProvider serviceProvider)
         {
-            //ServiceProvider = serviceProvider;
-
-            //await using (var scope = serviceProvider.CreateAsyncScope())
-            //{
-            //    var factory = scope.ServiceProvider.GetRequiredService<IDbContextFactory<RpcSyncDatabaseContext>>();
-
-            //    await using var db = await factory.CreateDbContextAsync();
-
-            //    try
-            //    {
-            //        await db.Database.MigrateAsync();
-            //    }
-            //    catch (DbException)
-            //    {
-            //        await db.Database.EnsureDeletedAsync();
-
-            //        await db.Database.MigrateAsync();
-            //    }
-            //}
-
             return serviceProvider;
         }
     }

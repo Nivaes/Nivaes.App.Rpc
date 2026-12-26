@@ -1,10 +1,6 @@
-﻿using System.Runtime.CompilerServices;
-using Grpc.Core;
+﻿using Grpc.Core;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using Nivaes.App.Rpc.Client;
-using Nivaes.App.Rpc.Protocol;
-using Nivaes.Serializer;
 
 namespace Nivaes.App.Rpc.Client;
 
@@ -96,32 +92,6 @@ internal abstract class RpcSyncDataWorker<TContext>(
             logger.LogError(ex, "Unable to sync data");
         }
     }
-
-    ///// <summary>
-    ///// Get data for buffer database.
-    ///// </summary>
-    ///// <param name="cancellationToken">Cancelotion token.</param>
-    ///// <returns>Enumeble with data of server.</returns>
-    //private async IAsyncEnumerable<SyncData> SyncGetDatas([EnumeratorCancellation] CancellationToken cancellationToken)
-    //{
-    //    logger.LogDebug("Rpc RpcSyncDataWorker.SyncGetDatas");
-
-    //    var collectionSync = syncCacheLiteDb.GetCollection<SyncData>();
-
-    //    foreach (var item in collectionSync.FindAll())
-    //    {
-    //        if (cancellationToken.IsCancellationRequested)
-    //        {
-    //            yield break;
-    //        }
-
-    //        logger.LogTrace($"Rpc Send item: {item.Id} . {item.EntityType}");
-
-    //        yield return item;
-
-    //        collectionSync.Delete(item.Id);
-    //    }
-    //}
 
     /// <summary>
     /// Read datas of web service and write in database.

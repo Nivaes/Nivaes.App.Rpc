@@ -11,8 +11,8 @@ using Nivaes.App.Rpc.Sample.Client;
 namespace Nivaes.App.Rpc.Sample.Client.Sources.Database.Migrations;
 
 [DbContext(typeof(ClientDatabaseContext))]
-[Migration("20261226130206_InitialCreate")]
-partial class _20261226130206_InitialCreate
+[Migration("20261226144922_InitialCreate")]
+partial class _20261226144922_InitialCreate
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -36,13 +36,19 @@ partial class _20261226130206_InitialCreate
                     .HasColumnType("TEXT");
 
                 b.Property<long>("DateTimeStampTicks")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("DateTimeStampTicks");
 
                 b.Property<DateTime?>("DeleteDateTimeStamp")
                     .HasColumnType("TEXT");
 
                 b.Property<long?>("DeleteDateTimeStampTicks")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("DeleteDateTimeStampTicks");
+
+                b.Property<Guid>("IdTenant")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("IdTenant");
 
                 b.Property<Guid>("IdUser")
                     .HasColumnType("TEXT");
@@ -54,6 +60,12 @@ partial class _20261226130206_InitialCreate
                     .HasColumnType("TEXT");
 
                 b.HasKey("IdAddress");
+
+                b.HasIndex("DateTimeStampTicks");
+
+                b.HasIndex("DeleteDateTimeStampTicks");
+
+                b.HasIndex("IdTenant");
 
                 b.HasIndex("IdUser");
 
@@ -70,19 +82,25 @@ partial class _20261226130206_InitialCreate
                     .HasColumnType("TEXT");
 
                 b.Property<long>("DateTimeStampTicks")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("DateTimeStampTicks");
 
                 b.Property<DateTime?>("DeleteDateTimeStamp")
                     .HasColumnType("TEXT");
 
                 b.Property<long?>("DeleteDateTimeStampTicks")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("DeleteDateTimeStampTicks");
 
                 b.Property<string>("Description")
                     .HasColumnType("TEXT");
 
                 b.Property<Guid?>("IdParentCategory")
                     .HasColumnType("TEXT");
+
+                b.Property<Guid>("IdTenant")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("IdTenant");
 
                 b.Property<string>("Name")
                     .HasColumnType("TEXT");
@@ -92,7 +110,13 @@ partial class _20261226130206_InitialCreate
 
                 b.HasKey("IdCategory");
 
+                b.HasIndex("DateTimeStampTicks");
+
+                b.HasIndex("DeleteDateTimeStampTicks");
+
                 b.HasIndex("IdParentCategory");
+
+                b.HasIndex("IdTenant");
 
                 b.ToTable("Categories");
             });
@@ -107,16 +131,22 @@ partial class _20261226130206_InitialCreate
                     .HasColumnType("TEXT");
 
                 b.Property<long>("DateTimeStampTicks")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("DateTimeStampTicks");
 
                 b.Property<DateTime?>("DeleteDateTimeStamp")
                     .HasColumnType("TEXT");
 
                 b.Property<long?>("DeleteDateTimeStampTicks")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("DeleteDateTimeStampTicks");
 
                 b.Property<Guid>("IdProduct")
                     .HasColumnType("TEXT");
+
+                b.Property<Guid>("IdTenant")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("IdTenant");
 
                 b.Property<string>("Location")
                     .HasColumnType("TEXT");
@@ -126,7 +156,13 @@ partial class _20261226130206_InitialCreate
 
                 b.HasKey("IdInventory");
 
+                b.HasIndex("DateTimeStampTicks");
+
+                b.HasIndex("DeleteDateTimeStampTicks");
+
                 b.HasIndex("IdProduct");
+
+                b.HasIndex("IdTenant");
 
                 b.ToTable("Inventories");
             });
@@ -141,19 +177,25 @@ partial class _20261226130206_InitialCreate
                     .HasColumnType("TEXT");
 
                 b.Property<long>("DateTimeStampTicks")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("DateTimeStampTicks");
 
                 b.Property<DateTime?>("DeleteDateTimeStamp")
                     .HasColumnType("TEXT");
 
                 b.Property<long?>("DeleteDateTimeStampTicks")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("DeleteDateTimeStampTicks");
 
                 b.Property<Guid>("IdAddress")
                     .HasColumnType("TEXT");
 
                 b.Property<Guid>("IdProduct")
                     .HasColumnType("TEXT");
+
+                b.Property<Guid>("IdTenant")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("IdTenant");
 
                 b.Property<Guid>("IdUser")
                     .HasColumnType("TEXT");
@@ -169,9 +211,15 @@ partial class _20261226130206_InitialCreate
 
                 b.HasKey("IdOrder");
 
+                b.HasIndex("DateTimeStampTicks");
+
+                b.HasIndex("DeleteDateTimeStampTicks");
+
                 b.HasIndex("IdAddress");
 
                 b.HasIndex("IdProduct");
+
+                b.HasIndex("IdTenant");
 
                 b.HasIndex("IdUser");
 
@@ -188,19 +236,25 @@ partial class _20261226130206_InitialCreate
                     .HasColumnType("TEXT");
 
                 b.Property<long>("DateTimeStampTicks")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("DateTimeStampTicks");
 
                 b.Property<DateTime?>("DeleteDateTimeStamp")
                     .HasColumnType("TEXT");
 
                 b.Property<long?>("DeleteDateTimeStampTicks")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("DeleteDateTimeStampTicks");
 
                 b.Property<string>("Description")
                     .HasColumnType("TEXT");
 
                 b.Property<Guid>("IdCategory")
                     .HasColumnType("TEXT");
+
+                b.Property<Guid>("IdTenant")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("IdTenant");
 
                 b.Property<bool>("IsAvailable")
                     .HasColumnType("INTEGER");
@@ -213,7 +267,13 @@ partial class _20261226130206_InitialCreate
 
                 b.HasKey("IdProduct");
 
+                b.HasIndex("DateTimeStampTicks");
+
+                b.HasIndex("DeleteDateTimeStampTicks");
+
                 b.HasIndex("IdCategory");
+
+                b.HasIndex("IdTenant");
 
                 b.ToTable("Products");
             });
@@ -256,6 +316,10 @@ partial class _20261226130206_InitialCreate
                     .HasColumnType("TEXT")
                     .HasColumnName("GivenName");
 
+                b.Property<Guid>("IdTenant")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("IdTenant");
+
                 b.Property<string>("Identification")
                     .IsRequired()
                     .HasColumnType("TEXT")
@@ -279,6 +343,8 @@ partial class _20261226130206_InitialCreate
                 b.HasIndex("FamilyName");
 
                 b.HasIndex("GivenName");
+
+                b.HasIndex("IdTenant");
 
                 b.HasIndex("Name");
 

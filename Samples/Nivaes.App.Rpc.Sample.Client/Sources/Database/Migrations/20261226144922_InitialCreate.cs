@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Nivaes.App.Rpc.Sample.Client.Sources.Database.Migrations;
 
 /// <inheritdoc />
-public partial class _20261226130206_InitialCreate : Migration
+public partial class _20261226144922_InitialCreate : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -20,6 +20,7 @@ public partial class _20261226130206_InitialCreate : Migration
                 Name = table.Column<string>(type: "TEXT", nullable: true),
                 Description = table.Column<string>(type: "TEXT", nullable: true),
                 SortOrder = table.Column<int>(type: "INTEGER", nullable: false),
+                IdTenant = table.Column<Guid>(type: "TEXT", nullable: false),
                 DateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: false),
                 DateTimeStampTicks = table.Column<long>(type: "INTEGER", nullable: false),
                 DeleteDateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: true),
@@ -48,6 +49,7 @@ public partial class _20261226130206_InitialCreate : Migration
                 FamilyName = table.Column<string>(type: "TEXT", nullable: false),
                 PhoneNumber = table.Column<string>(type: "TEXT", nullable: true),
                 Email = table.Column<string>(type: "TEXT", nullable: true),
+                IdTenant = table.Column<Guid>(type: "TEXT", nullable: false),
                 DateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: false),
                 DateTimeStampTicks = table.Column<long>(type: "INTEGER", nullable: false),
                 DeleteDateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: true),
@@ -68,6 +70,7 @@ public partial class _20261226130206_InitialCreate : Migration
                 Description = table.Column<string>(type: "TEXT", nullable: true),
                 Price = table.Column<decimal>(type: "TEXT", nullable: false),
                 IsAvailable = table.Column<bool>(type: "INTEGER", nullable: false),
+                IdTenant = table.Column<Guid>(type: "TEXT", nullable: false),
                 DateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: false),
                 DateTimeStampTicks = table.Column<long>(type: "INTEGER", nullable: false),
                 DeleteDateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: true),
@@ -94,6 +97,7 @@ public partial class _20261226130206_InitialCreate : Migration
                 City = table.Column<string>(type: "TEXT", nullable: true),
                 PostalCode = table.Column<string>(type: "TEXT", nullable: true),
                 Country = table.Column<string>(type: "TEXT", nullable: true),
+                IdTenant = table.Column<Guid>(type: "TEXT", nullable: false),
                 DateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: false),
                 DateTimeStampTicks = table.Column<long>(type: "INTEGER", nullable: false),
                 DeleteDateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: true),
@@ -118,6 +122,7 @@ public partial class _20261226130206_InitialCreate : Migration
                 IdProduct = table.Column<Guid>(type: "TEXT", nullable: false),
                 Quantity = table.Column<int>(type: "INTEGER", nullable: false),
                 Location = table.Column<string>(type: "TEXT", nullable: true),
+                IdTenant = table.Column<Guid>(type: "TEXT", nullable: false),
                 DateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: false),
                 DateTimeStampTicks = table.Column<long>(type: "INTEGER", nullable: false),
                 DeleteDateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: true),
@@ -145,6 +150,7 @@ public partial class _20261226130206_InitialCreate : Migration
                 OrderNumber = table.Column<string>(type: "TEXT", nullable: true),
                 Status = table.Column<string>(type: "TEXT", nullable: true),
                 Total = table.Column<decimal>(type: "TEXT", nullable: false),
+                IdTenant = table.Column<Guid>(type: "TEXT", nullable: false),
                 DateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: false),
                 DateTimeStampTicks = table.Column<long>(type: "INTEGER", nullable: false),
                 DeleteDateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: true),
@@ -174,9 +180,34 @@ public partial class _20261226130206_InitialCreate : Migration
             });
 
         migrationBuilder.CreateIndex(
+            name: "IX_Addresses_DateTimeStampTicks",
+            table: "Addresses",
+            column: "DateTimeStampTicks");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_Addresses_DeleteDateTimeStampTicks",
+            table: "Addresses",
+            column: "DeleteDateTimeStampTicks");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_Addresses_IdTenant",
+            table: "Addresses",
+            column: "IdTenant");
+
+        migrationBuilder.CreateIndex(
             name: "IX_Addresses_IdUser",
             table: "Addresses",
             column: "IdUser");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_Categories_DateTimeStampTicks",
+            table: "Categories",
+            column: "DateTimeStampTicks");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_Categories_DeleteDateTimeStampTicks",
+            table: "Categories",
+            column: "DeleteDateTimeStampTicks");
 
         migrationBuilder.CreateIndex(
             name: "IX_Categories_IdParentCategory",
@@ -184,9 +215,39 @@ public partial class _20261226130206_InitialCreate : Migration
             column: "IdParentCategory");
 
         migrationBuilder.CreateIndex(
+            name: "IX_Categories_IdTenant",
+            table: "Categories",
+            column: "IdTenant");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_Inventories_DateTimeStampTicks",
+            table: "Inventories",
+            column: "DateTimeStampTicks");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_Inventories_DeleteDateTimeStampTicks",
+            table: "Inventories",
+            column: "DeleteDateTimeStampTicks");
+
+        migrationBuilder.CreateIndex(
             name: "IX_Inventories_IdProduct",
             table: "Inventories",
             column: "IdProduct");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_Inventories_IdTenant",
+            table: "Inventories",
+            column: "IdTenant");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_Orders_DateTimeStampTicks",
+            table: "Orders",
+            column: "DateTimeStampTicks");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_Orders_DeleteDateTimeStampTicks",
+            table: "Orders",
+            column: "DeleteDateTimeStampTicks");
 
         migrationBuilder.CreateIndex(
             name: "IX_Orders_IdAddress",
@@ -199,14 +260,34 @@ public partial class _20261226130206_InitialCreate : Migration
             column: "IdProduct");
 
         migrationBuilder.CreateIndex(
+            name: "IX_Orders_IdTenant",
+            table: "Orders",
+            column: "IdTenant");
+
+        migrationBuilder.CreateIndex(
             name: "IX_Orders_IdUser",
             table: "Orders",
             column: "IdUser");
 
         migrationBuilder.CreateIndex(
+            name: "IX_Products_DateTimeStampTicks",
+            table: "Products",
+            column: "DateTimeStampTicks");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_Products_DeleteDateTimeStampTicks",
+            table: "Products",
+            column: "DeleteDateTimeStampTicks");
+
+        migrationBuilder.CreateIndex(
             name: "IX_Products_IdCategory",
             table: "Products",
             column: "IdCategory");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_Products_IdTenant",
+            table: "Products",
+            column: "IdTenant");
 
         migrationBuilder.CreateIndex(
             name: "IX_Users_DateTimeStampTicks",
@@ -227,6 +308,11 @@ public partial class _20261226130206_InitialCreate : Migration
             name: "IX_Users_GivenName",
             table: "Users",
             column: "GivenName");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_Users_IdTenant",
+            table: "Users",
+            column: "IdTenant");
 
         migrationBuilder.CreateIndex(
             name: "IX_Users_Name",

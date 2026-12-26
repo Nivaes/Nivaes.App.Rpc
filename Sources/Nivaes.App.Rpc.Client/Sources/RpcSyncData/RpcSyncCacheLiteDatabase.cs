@@ -1,7 +1,6 @@
 ﻿using System.Runtime.CompilerServices;
 using Google.Protobuf;
 using LiteDB;
-using Microsoft.Extensions.Logging;
 
 namespace Nivaes.App.Rpc.Client;
 

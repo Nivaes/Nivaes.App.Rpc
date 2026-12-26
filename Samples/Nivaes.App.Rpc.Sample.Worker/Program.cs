@@ -14,7 +14,11 @@ builder.Logging.AddFilter("Nivaes", LogLevel.Trace);
 var url = builder.Configuration["services:RpcSampleSerice:Grpc:0"];
 var sqliteDatabasePath = "sqliteclient.db";
 
-builder.AddRpcClient<ClientDatabaseContext>(new Uri(url!), repositoryName: nameof(Repositories.DbAppSqlite), idTenant: 100, idClient: 4, (sp, optionAction) =>
+builder.AddRpcClient<ClientDatabaseContext>(new Uri(url!), 
+    repositoryName: nameof(Repositories.DbAppSqlite), 
+    idTenant: 100, 
+    idClient: 4, 
+    (sp, optionAction) =>
 {
     optionAction.UseSqlite($"Data Source={sqliteDatabasePath}");
 });
