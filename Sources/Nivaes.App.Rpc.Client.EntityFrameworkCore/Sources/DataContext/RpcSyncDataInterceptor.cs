@@ -8,7 +8,7 @@ using Nivaes.Serializer;
 
 namespace Nivaes.App.Rpc.Client.EntityFrameworkCore;
 
-internal class RpcSyncDataInterceptor<TContext>(/*IDbContextFactory<RpcSyncDatabaseContext> rpcSyncDbFactory,*/
+internal class RpcSyncDataInterceptor<TContext>(
         RpcSyncCacheLiteDatabase<TContext> syncCacheLiteDb,
         RpcSyncDataSignal rpcSyncSignal, 
         ILogger<RpcSyncDataInterceptor<TContext>> logger) 
