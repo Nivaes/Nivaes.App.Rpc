@@ -3,10 +3,10 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace Nivaes.App.Rpc.Sample.Client.Sources.Database.Migrations;
+namespace Nivaes.App.Rpc.Sample.Server.Sources.Database.Migrations;
 
 /// <inheritdoc />
-public partial class _20261226144922_InitialCreate : Migration
+public partial class _20261226150302_InitialCreate : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -15,16 +15,15 @@ public partial class _20261226144922_InitialCreate : Migration
             name: "Categories",
             columns: table => new
             {
-                IdCategory = table.Column<Guid>(type: "TEXT", nullable: false),
-                IdParentCategory = table.Column<Guid>(type: "TEXT", nullable: true),
-                Name = table.Column<string>(type: "TEXT", nullable: true),
-                Description = table.Column<string>(type: "TEXT", nullable: true),
-                SortOrder = table.Column<int>(type: "INTEGER", nullable: false),
-                IdTenant = table.Column<Guid>(type: "TEXT", nullable: false),
-                DateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: false),
-                DateTimeStampTicks = table.Column<long>(type: "INTEGER", nullable: false),
-                DeleteDateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: true),
-                DeleteDateTimeStampTicks = table.Column<long>(type: "INTEGER", nullable: true)
+                IdCategory = table.Column<Guid>(type: "uuid", nullable: false),
+                IdParentCategory = table.Column<Guid>(type: "uuid", nullable: true),
+                Name = table.Column<string>(type: "text", nullable: true),
+                Description = table.Column<string>(type: "text", nullable: true),
+                SortOrder = table.Column<int>(type: "integer", nullable: false),
+                DateTimeStamp = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                DateTimeStampTicks = table.Column<long>(type: "bigint", nullable: false),
+                DeleteDateTimeStamp = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                DeleteDateTimeStampTicks = table.Column<long>(type: "bigint", nullable: true)
             },
             constraints: table =>
             {
@@ -41,19 +40,18 @@ public partial class _20261226144922_InitialCreate : Migration
             name: "Users",
             columns: table => new
             {
-                IdUser = table.Column<Guid>(type: "TEXT", nullable: false),
-                Identification = table.Column<string>(type: "TEXT", nullable: false),
-                Name = table.Column<string>(type: "TEXT", nullable: false),
-                Description = table.Column<string>(type: "TEXT", nullable: true),
-                GivenName = table.Column<string>(type: "TEXT", nullable: false),
-                FamilyName = table.Column<string>(type: "TEXT", nullable: false),
-                PhoneNumber = table.Column<string>(type: "TEXT", nullable: true),
-                Email = table.Column<string>(type: "TEXT", nullable: true),
-                IdTenant = table.Column<Guid>(type: "TEXT", nullable: false),
-                DateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: false),
-                DateTimeStampTicks = table.Column<long>(type: "INTEGER", nullable: false),
-                DeleteDateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: true),
-                DeleteDateTimeStampTicks = table.Column<long>(type: "INTEGER", nullable: true)
+                IdUser = table.Column<Guid>(type: "uuid", nullable: false),
+                Identification = table.Column<string>(type: "text", nullable: false),
+                Name = table.Column<string>(type: "text", nullable: false),
+                Description = table.Column<string>(type: "text", nullable: true),
+                GivenName = table.Column<string>(type: "text", nullable: false),
+                FamilyName = table.Column<string>(type: "text", nullable: false),
+                PhoneNumber = table.Column<string>(type: "text", nullable: true),
+                Email = table.Column<string>(type: "text", nullable: true),
+                DateTimeStamp = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                DateTimeStampTicks = table.Column<long>(type: "bigint", nullable: false),
+                DeleteDateTimeStamp = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                DeleteDateTimeStampTicks = table.Column<long>(type: "bigint", nullable: true)
             },
             constraints: table =>
             {
@@ -64,17 +62,16 @@ public partial class _20261226144922_InitialCreate : Migration
             name: "Products",
             columns: table => new
             {
-                IdProduct = table.Column<Guid>(type: "TEXT", nullable: false),
-                IdCategory = table.Column<Guid>(type: "TEXT", nullable: false),
-                Name = table.Column<string>(type: "TEXT", nullable: true),
-                Description = table.Column<string>(type: "TEXT", nullable: true),
-                Price = table.Column<decimal>(type: "TEXT", nullable: false),
-                IsAvailable = table.Column<bool>(type: "INTEGER", nullable: false),
-                IdTenant = table.Column<Guid>(type: "TEXT", nullable: false),
-                DateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: false),
-                DateTimeStampTicks = table.Column<long>(type: "INTEGER", nullable: false),
-                DeleteDateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: true),
-                DeleteDateTimeStampTicks = table.Column<long>(type: "INTEGER", nullable: true)
+                IdProduct = table.Column<Guid>(type: "uuid", nullable: false),
+                IdCategory = table.Column<Guid>(type: "uuid", nullable: false),
+                Name = table.Column<string>(type: "text", nullable: true),
+                Description = table.Column<string>(type: "text", nullable: true),
+                Price = table.Column<decimal>(type: "numeric", nullable: false),
+                IsAvailable = table.Column<bool>(type: "boolean", nullable: false),
+                DateTimeStamp = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                DateTimeStampTicks = table.Column<long>(type: "bigint", nullable: false),
+                DeleteDateTimeStamp = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                DeleteDateTimeStampTicks = table.Column<long>(type: "bigint", nullable: true)
             },
             constraints: table =>
             {
@@ -91,17 +88,16 @@ public partial class _20261226144922_InitialCreate : Migration
             name: "Addresses",
             columns: table => new
             {
-                IdAddress = table.Column<Guid>(type: "TEXT", nullable: false),
-                IdUser = table.Column<Guid>(type: "TEXT", nullable: false),
-                Street = table.Column<string>(type: "TEXT", nullable: true),
-                City = table.Column<string>(type: "TEXT", nullable: true),
-                PostalCode = table.Column<string>(type: "TEXT", nullable: true),
-                Country = table.Column<string>(type: "TEXT", nullable: true),
-                IdTenant = table.Column<Guid>(type: "TEXT", nullable: false),
-                DateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: false),
-                DateTimeStampTicks = table.Column<long>(type: "INTEGER", nullable: false),
-                DeleteDateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: true),
-                DeleteDateTimeStampTicks = table.Column<long>(type: "INTEGER", nullable: true)
+                IdAddress = table.Column<Guid>(type: "uuid", nullable: false),
+                IdUser = table.Column<Guid>(type: "uuid", nullable: false),
+                Street = table.Column<string>(type: "text", nullable: true),
+                City = table.Column<string>(type: "text", nullable: true),
+                PostalCode = table.Column<string>(type: "text", nullable: true),
+                Country = table.Column<string>(type: "text", nullable: true),
+                DateTimeStamp = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                DateTimeStampTicks = table.Column<long>(type: "bigint", nullable: false),
+                DeleteDateTimeStamp = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                DeleteDateTimeStampTicks = table.Column<long>(type: "bigint", nullable: true)
             },
             constraints: table =>
             {
@@ -118,15 +114,14 @@ public partial class _20261226144922_InitialCreate : Migration
             name: "Inventories",
             columns: table => new
             {
-                IdInventory = table.Column<Guid>(type: "TEXT", nullable: false),
-                IdProduct = table.Column<Guid>(type: "TEXT", nullable: false),
-                Quantity = table.Column<int>(type: "INTEGER", nullable: false),
-                Location = table.Column<string>(type: "TEXT", nullable: true),
-                IdTenant = table.Column<Guid>(type: "TEXT", nullable: false),
-                DateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: false),
-                DateTimeStampTicks = table.Column<long>(type: "INTEGER", nullable: false),
-                DeleteDateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: true),
-                DeleteDateTimeStampTicks = table.Column<long>(type: "INTEGER", nullable: true)
+                IdInventory = table.Column<Guid>(type: "uuid", nullable: false),
+                IdProduct = table.Column<Guid>(type: "uuid", nullable: false),
+                Quantity = table.Column<int>(type: "integer", nullable: false),
+                Location = table.Column<string>(type: "text", nullable: true),
+                DateTimeStamp = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                DateTimeStampTicks = table.Column<long>(type: "bigint", nullable: false),
+                DeleteDateTimeStamp = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                DeleteDateTimeStampTicks = table.Column<long>(type: "bigint", nullable: true)
             },
             constraints: table =>
             {
@@ -143,18 +138,17 @@ public partial class _20261226144922_InitialCreate : Migration
             name: "Orders",
             columns: table => new
             {
-                IdOrder = table.Column<Guid>(type: "TEXT", nullable: false),
-                IdUser = table.Column<Guid>(type: "TEXT", nullable: false),
-                IdAddress = table.Column<Guid>(type: "TEXT", nullable: false),
-                IdProduct = table.Column<Guid>(type: "TEXT", nullable: false),
-                OrderNumber = table.Column<string>(type: "TEXT", nullable: true),
-                Status = table.Column<string>(type: "TEXT", nullable: true),
-                Total = table.Column<decimal>(type: "TEXT", nullable: false),
-                IdTenant = table.Column<Guid>(type: "TEXT", nullable: false),
-                DateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: false),
-                DateTimeStampTicks = table.Column<long>(type: "INTEGER", nullable: false),
-                DeleteDateTimeStamp = table.Column<DateTime>(type: "TEXT", nullable: true),
-                DeleteDateTimeStampTicks = table.Column<long>(type: "INTEGER", nullable: true)
+                IdOrder = table.Column<Guid>(type: "uuid", nullable: false),
+                IdUser = table.Column<Guid>(type: "uuid", nullable: false),
+                IdAddress = table.Column<Guid>(type: "uuid", nullable: false),
+                IdProduct = table.Column<Guid>(type: "uuid", nullable: false),
+                OrderNumber = table.Column<string>(type: "text", nullable: true),
+                Status = table.Column<string>(type: "text", nullable: true),
+                Total = table.Column<decimal>(type: "numeric", nullable: false),
+                DateTimeStamp = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                DateTimeStampTicks = table.Column<long>(type: "bigint", nullable: false),
+                DeleteDateTimeStamp = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                DeleteDateTimeStampTicks = table.Column<long>(type: "bigint", nullable: true)
             },
             constraints: table =>
             {
@@ -190,11 +184,6 @@ public partial class _20261226144922_InitialCreate : Migration
             column: "DeleteDateTimeStampTicks");
 
         migrationBuilder.CreateIndex(
-            name: "IX_Addresses_IdTenant",
-            table: "Addresses",
-            column: "IdTenant");
-
-        migrationBuilder.CreateIndex(
             name: "IX_Addresses_IdUser",
             table: "Addresses",
             column: "IdUser");
@@ -215,11 +204,6 @@ public partial class _20261226144922_InitialCreate : Migration
             column: "IdParentCategory");
 
         migrationBuilder.CreateIndex(
-            name: "IX_Categories_IdTenant",
-            table: "Categories",
-            column: "IdTenant");
-
-        migrationBuilder.CreateIndex(
             name: "IX_Inventories_DateTimeStampTicks",
             table: "Inventories",
             column: "DateTimeStampTicks");
@@ -233,11 +217,6 @@ public partial class _20261226144922_InitialCreate : Migration
             name: "IX_Inventories_IdProduct",
             table: "Inventories",
             column: "IdProduct");
-
-        migrationBuilder.CreateIndex(
-            name: "IX_Inventories_IdTenant",
-            table: "Inventories",
-            column: "IdTenant");
 
         migrationBuilder.CreateIndex(
             name: "IX_Orders_DateTimeStampTicks",
@@ -260,11 +239,6 @@ public partial class _20261226144922_InitialCreate : Migration
             column: "IdProduct");
 
         migrationBuilder.CreateIndex(
-            name: "IX_Orders_IdTenant",
-            table: "Orders",
-            column: "IdTenant");
-
-        migrationBuilder.CreateIndex(
             name: "IX_Orders_IdUser",
             table: "Orders",
             column: "IdUser");
@@ -285,11 +259,6 @@ public partial class _20261226144922_InitialCreate : Migration
             column: "IdCategory");
 
         migrationBuilder.CreateIndex(
-            name: "IX_Products_IdTenant",
-            table: "Products",
-            column: "IdTenant");
-
-        migrationBuilder.CreateIndex(
             name: "IX_Users_DateTimeStampTicks",
             table: "Users",
             column: "DateTimeStampTicks");
@@ -308,11 +277,6 @@ public partial class _20261226144922_InitialCreate : Migration
             name: "IX_Users_GivenName",
             table: "Users",
             column: "GivenName");
-
-        migrationBuilder.CreateIndex(
-            name: "IX_Users_IdTenant",
-            table: "Users",
-            column: "IdTenant");
 
         migrationBuilder.CreateIndex(
             name: "IX_Users_Name",

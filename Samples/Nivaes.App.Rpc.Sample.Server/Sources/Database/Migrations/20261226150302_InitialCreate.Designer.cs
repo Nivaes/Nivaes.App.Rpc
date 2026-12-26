@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Nivaes.App.Rpc.Sample.Server.Sources.Database.Migrations;
 
 [DbContext(typeof(ServerDatabaseContext))]
-[Migration("20261226144709_InitialCreate")]
-partial class _20261226144709_InitialCreate
+[Migration("20261226150302_InitialCreate")]
+partial class _20261226150302_InitialCreate
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -51,10 +51,6 @@ partial class _20261226144709_InitialCreate
                     .HasColumnType("bigint")
                     .HasColumnName("DeleteDateTimeStampTicks");
 
-                b.Property<Guid>("IdTenant")
-                    .HasColumnType("uuid")
-                    .HasColumnName("IdTenant");
-
                 b.Property<Guid>("IdUser")
                     .HasColumnType("uuid");
 
@@ -69,8 +65,6 @@ partial class _20261226144709_InitialCreate
                 b.HasIndex("DateTimeStampTicks");
 
                 b.HasIndex("DeleteDateTimeStampTicks");
-
-                b.HasIndex("IdTenant");
 
                 b.HasIndex("IdUser");
 
@@ -103,10 +97,6 @@ partial class _20261226144709_InitialCreate
                 b.Property<Guid?>("IdParentCategory")
                     .HasColumnType("uuid");
 
-                b.Property<Guid>("IdTenant")
-                    .HasColumnType("uuid")
-                    .HasColumnName("IdTenant");
-
                 b.Property<string>("Name")
                     .HasColumnType("text");
 
@@ -120,8 +110,6 @@ partial class _20261226144709_InitialCreate
                 b.HasIndex("DeleteDateTimeStampTicks");
 
                 b.HasIndex("IdParentCategory");
-
-                b.HasIndex("IdTenant");
 
                 b.ToTable("Categories");
             });
@@ -149,10 +137,6 @@ partial class _20261226144709_InitialCreate
                 b.Property<Guid>("IdProduct")
                     .HasColumnType("uuid");
 
-                b.Property<Guid>("IdTenant")
-                    .HasColumnType("uuid")
-                    .HasColumnName("IdTenant");
-
                 b.Property<string>("Location")
                     .HasColumnType("text");
 
@@ -166,8 +150,6 @@ partial class _20261226144709_InitialCreate
                 b.HasIndex("DeleteDateTimeStampTicks");
 
                 b.HasIndex("IdProduct");
-
-                b.HasIndex("IdTenant");
 
                 b.ToTable("Inventories");
             });
@@ -198,10 +180,6 @@ partial class _20261226144709_InitialCreate
                 b.Property<Guid>("IdProduct")
                     .HasColumnType("uuid");
 
-                b.Property<Guid>("IdTenant")
-                    .HasColumnType("uuid")
-                    .HasColumnName("IdTenant");
-
                 b.Property<Guid>("IdUser")
                     .HasColumnType("uuid");
 
@@ -223,8 +201,6 @@ partial class _20261226144709_InitialCreate
                 b.HasIndex("IdAddress");
 
                 b.HasIndex("IdProduct");
-
-                b.HasIndex("IdTenant");
 
                 b.HasIndex("IdUser");
 
@@ -257,10 +233,6 @@ partial class _20261226144709_InitialCreate
                 b.Property<Guid>("IdCategory")
                     .HasColumnType("uuid");
 
-                b.Property<Guid>("IdTenant")
-                    .HasColumnType("uuid")
-                    .HasColumnName("IdTenant");
-
                 b.Property<bool>("IsAvailable")
                     .HasColumnType("boolean");
 
@@ -277,8 +249,6 @@ partial class _20261226144709_InitialCreate
                 b.HasIndex("DeleteDateTimeStampTicks");
 
                 b.HasIndex("IdCategory");
-
-                b.HasIndex("IdTenant");
 
                 b.ToTable("Products");
             });
@@ -321,10 +291,6 @@ partial class _20261226144709_InitialCreate
                     .HasColumnType("text")
                     .HasColumnName("GivenName");
 
-                b.Property<Guid>("IdTenant")
-                    .HasColumnType("uuid")
-                    .HasColumnName("IdTenant");
-
                 b.Property<string>("Identification")
                     .IsRequired()
                     .HasColumnType("text")
@@ -348,8 +314,6 @@ partial class _20261226144709_InitialCreate
                 b.HasIndex("FamilyName");
 
                 b.HasIndex("GivenName");
-
-                b.HasIndex("IdTenant");
 
                 b.HasIndex("Name");
 
