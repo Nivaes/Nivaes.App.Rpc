@@ -4,7 +4,7 @@ public interface IRpcDataModel
 {
     Guid Id { get; }
 
-    Guid IdTenant { get; init; }
+    //Guid IdTenant { get; init; }
 
     long DateTimeStampTicks { get; set; }
 

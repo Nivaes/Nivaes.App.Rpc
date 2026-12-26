@@ -8,12 +8,12 @@ namespace Nivaes.App.Rpc.EntityFrameworkCore
         public static EntityTypeBuilder<TEntry> RpcProperties<TEntry>(this EntityTypeBuilder<TEntry> entity)
             where TEntry : class, IRpcDataModel
         {
-            entity.HasIndex(up => up.IdTenant)
-                .IsUnique(false);
+            //entity.HasIndex(up => up.IdTenant)
+            //    .IsUnique(false);
 
-            entity.Property(up => up.IdTenant)
-                .IsRequired()
-                .HasColumnName("IdTenant");
+            //entity.Property(up => up.IdTenant)
+            //    .IsRequired()
+            //    .HasColumnName("IdTenant");
 
             entity.HasIndex(up => up.DateTimeStampTicks)
              .IsUnique(false);
