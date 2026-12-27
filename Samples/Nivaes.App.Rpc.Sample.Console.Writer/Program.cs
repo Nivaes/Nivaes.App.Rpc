@@ -86,7 +86,7 @@ internal static class Program
             Console.WriteLine($"Write object {user.IdUser} <-> {user.Identification}");
 
             //Console.ReadLine();
-
+            await Task.Delay(5000);
         }
     }
 }
