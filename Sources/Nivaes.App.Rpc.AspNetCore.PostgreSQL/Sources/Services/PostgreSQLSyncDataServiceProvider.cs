@@ -41,62 +41,9 @@ internal class PostgreSQLSyncDataServiceProvider(
         foreach (var syncData in items
             .OrderBy(item => item.DateTimeStampTicks))
         {
-            await WriteData(syncData, responseStream);
-            //var type = syncData.GetType();
-            //var idClass = SerializerModel.GetIdClass(type);
-            //var data = SerializerModel.Serialize(type, syncData);
-
-            //await responseStream.WriteAsync(new SyncData
-            //{
-            //    Id = syncData.Id.ToString("D"),
-            //    EntityType = idClass,
-            //    Data = ByteString.CopyFrom(data),
-            //    TimeStampTicks = syncData.DateTimeStampTicks
-            //});
+            await WriteData(syncData, responseStream);           
         }
     }
-
-    //public async Task<SyncDataResult> SendData(IAsyncStreamReader<SyncData> datas, ServerCallContext context)
-    //{
-    //    logger.LogTrace($"Rpc SendData: {context.Peer} - {context.Method} - {context.Host}");
-
-    //    //var headers = context.RequestHeaders;
-    //    //var idTenant = int.Parse(headers.FirstOrDefault(x => x.Key == "id_tenant")!.Value!);
-    //    //var idClient = uint.Parse(headers.FirstOrDefault(x => x.Key == "id_client")!.Value!);
-    //    using var session = documentStore.LightweightSession(idTenant.ToString());
-
-    //    try
-    //    {
-    //        while (await datas.MoveNext(context.CancellationToken))
-    //        {
-    //            var item = datas.Current;
-    //            logger.LogTrace($"Send item(SendData):{item.Id}");
-
-    //            var data = (IRpcDataModel?)SerializerModel.Deserialize(item.EntityType, item.Data.Span)
-    //                ?? throw new InvalidOperationException($"Unable to deserialize RPC entity type '{item.EntityType}'.");
-    //            session.Store(data);
-    //            await session.SaveChangesAsync(context.CancellationToken);
-
-    //            foreach (var channel in Connections)
-    //            {
-    //                if (channel.Key != idClient)
-    //                    await channel.Value.Writer.WriteAsync(item, context.CancellationToken);
-    //            }
-    //        }
-    //    }
-    //    catch (OperationCanceledException) when (context.CancellationToken.IsCancellationRequested)
-    //    {
-    //        return new SyncDataResult
-    //        {
-    //            Success = false
-    //        };
-    //    }
-
-    //    return new SyncDataResult
-    //    {
-    //        Success = true
-    //    };
-    //}
 
     public override async Task SendData(uint idTenant, uint idClient, IRpcDataModel data, ILogger logger, CancellationToken cancellationToken)
     {
