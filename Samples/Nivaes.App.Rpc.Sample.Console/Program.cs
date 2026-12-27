@@ -59,9 +59,10 @@ internal static class Program
         {
             await ClientDatabaseStart.InitializeDatabase(host);
 
-            await CreateRelationalDatas.InitializeCreateDatas(host);
-
-            await CreateDocumentDatas.InitializeCreateDatas(host);
+            Task.WaitAll(
+                CreateRelationalDatas.InitializeCreateDatas(host),
+                CreateDocumentDatas.InitializeCreateDatas(host)               
+             );
 
             await Task.Delay(600);
         }

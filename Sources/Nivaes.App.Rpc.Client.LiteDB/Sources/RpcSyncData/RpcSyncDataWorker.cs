@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
+using Nivaes.App.Rpc.Client.LiteDB;
 
 namespace Nivaes.App.Rpc.Client.LiteDB;
 

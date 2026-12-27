@@ -92,21 +92,22 @@ internal class RpcSyncDataInterceptor<TContext>(
     {
         var item = entry.Entity as IRpcDataModel;
 
-        if (item is null)
-            return null;
+        return RpcSyncDataInterceptorExtension.CreateSyncData(item!);
+        //if (item is null)
+        //    return null;
 
-        item.DateTimeStampTicks = DateTime.UtcNow.Ticks;
+        //item.DateTimeStampTicks = DateTime.UtcNow.Ticks;
 
-        var entityType = SerializerModel.GetIdClass(item.GetType());
-        var itemData = SerializerModel.Serialize(entityType, item);
+        //var entityType = SerializerModel.GetIdClass(item.GetType());
+        //var itemData = SerializerModel.Serialize(entityType, item);
 
-        return new SyncData
-        {
-            Id = item.Id.ToString("D"),
-            Data = ByteString.CopyFrom(itemData),
-            EntityType = entityType,
-            TimeStampTicks = item.DateTimeStampTicks,
-        };
+        //return new SyncData
+        //{
+        //    Id = item.Id.ToString("D"),
+        //    Data = ByteString.CopyFrom(itemData),
+        //    EntityType = entityType,
+        //    TimeStampTicks = item.DateTimeStampTicks,
+        //};
     }
     #endregion
 }

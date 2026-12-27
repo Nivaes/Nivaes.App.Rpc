@@ -6,8 +6,10 @@ public class LiteDBContext : IDisposable
 {
     private LiteDatabase? database;
 
-    public LiteDatabase Database => database
+    internal LiteDatabase Database => database
         ?? throw new InvalidOperationException("LiteDB has not been configured. Call UseLiteDB first.");
+
+    public event Action<IRpcDataModel>? RecordChanged;
 
     public void UseLiteDB(string connectionString, BsonMapper? mapper = null)
     {
@@ -17,8 +19,8 @@ public class LiteDBContext : IDisposable
         database = new LiteDatabase(connectionString, mapper);
     }
 
-    public ILiteCollection<T> GetCollection<T>(string? name = null)
-        => Database.GetCollection<T>(name);
+    public LiteDBCollection<T> GetCollection<T>(string? name = null)
+        => new(Database.GetCollection<T>(name), RecordChanged);
 
     public void Dispose()
     {
@@ -26,3 +28,5 @@ public class LiteDBContext : IDisposable
         database = null;
     }
 }
+
+
