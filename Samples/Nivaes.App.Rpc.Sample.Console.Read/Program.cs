@@ -15,6 +15,7 @@ internal static class Program
 
         builder.Logging.SetMinimumLevel(LogLevel.Debug);
         builder.Logging.AddFilter("Microsoft", LogLevel.Information);
+        builder.Logging.AddFilter("Microsoft.EntityFrameworkCore", LogLevel.Warning);
         builder.Logging.AddFilter("Nivaes", LogLevel.Trace);
         builder.Logging.AddConsole();
 
@@ -47,7 +48,6 @@ internal static class Program
         {
             await ClientDatabaseStart.InitializeDatabase(host);
 
-            //await SaveUsers(host);
             await Task.Delay(6000);
         }
         finally

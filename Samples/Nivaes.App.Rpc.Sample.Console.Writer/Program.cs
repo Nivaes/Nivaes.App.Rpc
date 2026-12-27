@@ -17,6 +17,7 @@ internal static class Program
 
         builder.Logging.SetMinimumLevel(LogLevel.Debug);
         builder.Logging.AddFilter("Microsoft", LogLevel.Information);
+        builder.Logging.AddFilter("Microsoft.EntityFrameworkCore", LogLevel.Warning);
         builder.Logging.AddFilter("Nivaes", LogLevel.Trace);
 
         //var url = builder.Configuration["services:RpcSampleSerice:Grpc:0"];
@@ -86,7 +87,7 @@ internal static class Program
             Console.WriteLine($"Write object {user.IdUser} <-> {user.Identification}");
 
             //Console.ReadLine();
-            await Task.Delay(5000);
+            await Task.Delay(10000);
         }
     }
 }

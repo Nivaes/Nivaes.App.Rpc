@@ -31,7 +31,7 @@ namespace Nivaes.App.Rpc.Sample.Worker
 
                     logger.LogInformation($"Save {user.Id}: {user.Name}");
                 }
-                await Task.Delay(TimeSpan.FromMinutes(1));
+                await Task.Delay(TimeSpan.FromMinutes(2));
             }
         }
 

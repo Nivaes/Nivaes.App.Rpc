@@ -37,11 +37,11 @@ appWebApi.WaitForCompletion(serverDbMigrations);
 #endregion
 
 #region Clients
-builder.AddDotnetProject(
-                    "RpcSampleConsole",
-                    Path.Combine("..", "..", "..", "Samples", "Nivaes.App.Rpc.Sample.Console", "Nivaes.App.Rpc.Sample.Console.csproj"))
-                .WithReference(appWebApi)
-                .WaitFor(appWebApi);
+//builder.AddDotnetProject(
+//                    "RpcSampleConsole",
+//                    Path.Combine("..", "..", "..", "Samples", "Nivaes.App.Rpc.Sample.Console", "Nivaes.App.Rpc.Sample.Console.csproj"))
+//                .WithReference(appWebApi)
+//                .WaitFor(appWebApi);
 
 builder.AddDotnetProject(
                     "RpcSampleConsoleRead",
