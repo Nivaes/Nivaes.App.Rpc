@@ -26,7 +26,7 @@ internal static class Program
         var liteDatabasePath = "litedbclient.db";
 
         builder.AddRpcClient<ClientDatabaseContext>(new Uri(url!), 
-            repositoryName: nameof(Repositories.DbAppSqlite), 
+            repositoryName: nameof(Repositories.DbAppPossgreSql), 
             idTenant: 100, 
             idClient: 1, 
             (sp, optionAction) =>
@@ -34,11 +34,11 @@ internal static class Program
                 optionAction.UseSqlite($"Data Source={sqliteDatabasePath}");
             });
 
-        //builder.AddRpcClient<ClientLiteDatabaseContext>(new Uri(url!), repositoryName: nameof(Repositories.DbAppMongo), idTenant: 100, idClient: 1, 
-        //    (sp) =>
-        //    {
-        //        //optionAction.UseLiteDB($"Data Source={liteDatabasePath}");
-        //    });
+        builder.AddRpcClient<ClientLiteDatabaseContext>(new Uri(url!), repositoryName: nameof(Repositories.DbAppPossgreDocument), idTenant: 100, idClient: 1,
+            (sp, optionAction) =>
+            {
+                optionAction.UseLiteDB($"Data Source={liteDatabasePath}");
+            });
 
         SerializerModel.Register<UserDataModel>();
         SerializerModel.Register<ProductDataModel>();

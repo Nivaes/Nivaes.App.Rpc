@@ -16,7 +16,7 @@ var url = builder.Configuration["services:RpcSampleSerice:Grpc:0"];
 var sqliteDatabasePath = "sqliteclient.db";
 
 builder.AddRpcClient<ClientDatabaseContext>(new Uri(url!), 
-    repositoryName: nameof(Repositories.DbAppSqlite), 
+    repositoryName: nameof(Repositories.DbAppPossgreSql), 
     idTenant: 100, 
     idClient: 4, 
     (sp, optionAction) =>

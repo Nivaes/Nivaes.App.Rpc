@@ -25,7 +25,8 @@ internal class Program
 
         builder.RpcService()
             .AddMongoRpcService(repositoryName: nameof(Repositories.DbAppMongo), mongoConnectionName: "DbAppMongo")
-            .AddEfcRpcService<ServerDatabaseContext>(repositoryName: nameof(Repositories.DbAppSqlite));
+            .AddEfcRpcService<ServerDatabaseContext>(repositoryName: nameof(Repositories.DbAppPossgreSql))
+            .AddPostgreDocumentRpcService(repositoryName: nameof(Repositories.DbAppPossgreDocument));
 
         //Nivaes.App.Rpc.Sample.GeneratedRegisterRpcDataModelsExtensions.RegisterRpcDataModelsActions();
         //RpcDataModelTypeContainerHelper.RegisterRpcDataModels([
