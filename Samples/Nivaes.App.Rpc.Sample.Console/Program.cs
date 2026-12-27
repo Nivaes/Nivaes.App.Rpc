@@ -37,7 +37,7 @@ internal static class Program
         builder.AddRpcClient<ClientLiteDatabaseContext>(new Uri(url!), repositoryName: nameof(Repositories.DbAppPossgreDocument), idTenant: 100, idClient: 1,
             (sp, optionAction) =>
             {
-                optionAction.UseLiteDB($"Data Source={liteDatabasePath}");
+                optionAction.UseLiteDB($"Filename={liteDatabasePath}");
             });
 
         SerializerModel.Register<UserDataModel>();
@@ -59,7 +59,9 @@ internal static class Program
         {
             await ClientDatabaseStart.InitializeDatabase(host);
 
-            await CreateDatas.InitializeCreateDatas(host);
+            await CreateRelationalDatas.InitializeCreateDatas(host);
+
+            await CreateDocumentDatas.InitializeCreateDatas(host);
 
             await Task.Delay(600);
         }

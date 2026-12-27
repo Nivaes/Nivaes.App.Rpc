@@ -9,7 +9,7 @@ using Nivaes.DataTestGenerator;
 
 namespace Nivaes.App.Rpc.Sample;
 
-public static class CreateDatas
+public static class CreateRelationalDatas
 {
     public static async Task InitializeCreateDatas(IHost host)
     {
