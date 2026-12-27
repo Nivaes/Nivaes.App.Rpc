@@ -1,18 +1,15 @@
 ﻿using System.Collections.Concurrent;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Threading.Channels;
-using Google.Protobuf;
 using Grpc.Core;
 using Marten;
 using Microsoft.Extensions.Logging;
-using Nivaes.Serializer;
 
 namespace Nivaes.App.Rpc.AspNetCore;
 
 internal class PostgreSQLSyncDataServiceProvider(
-    IDocumentStore documentStore,
-    ILogger<PostgreSQLSyncDataServiceProvider> logger)
+        IDocumentStore documentStore,
+        ILogger<PostgreSQLSyncDataServiceProvider> logger)
     : Nivaes.App.Rpc.AspNetCore.RpcSyncDataServiceProvider(logger),
     IRpcSyncDataServiceProvider
 {
@@ -44,17 +41,18 @@ internal class PostgreSQLSyncDataServiceProvider(
         foreach (var syncData in items
             .OrderBy(item => item.DateTimeStampTicks))
         {
-            var type = syncData.GetType();
-            var idClass = SerializerModel.GetIdClass(type);
-            var data = SerializerModel.Serialize(type, syncData);
+            await WriteData(syncData, responseStream);
+            //var type = syncData.GetType();
+            //var idClass = SerializerModel.GetIdClass(type);
+            //var data = SerializerModel.Serialize(type, syncData);
 
-            await responseStream.WriteAsync(new SyncData
-            {
-                Id = syncData.Id.ToString("D"),
-                EntityType = idClass,
-                Data = ByteString.CopyFrom(data),
-                TimeStampTicks = syncData.DateTimeStampTicks
-            });
+            //await responseStream.WriteAsync(new SyncData
+            //{
+            //    Id = syncData.Id.ToString("D"),
+            //    EntityType = idClass,
+            //    Data = ByteString.CopyFrom(data),
+            //    TimeStampTicks = syncData.DateTimeStampTicks
+            //});
         }
     }
 

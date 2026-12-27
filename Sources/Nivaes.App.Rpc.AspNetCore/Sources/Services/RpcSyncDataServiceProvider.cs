@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Channels;
+using Google.Protobuf;
 using Grpc.Core;
 using Microsoft.Extensions.Logging;
 using Nivaes.Serializer;
@@ -63,6 +64,21 @@ internal abstract class RpcSyncDataServiceProvider(ILogger logger)
     }
 
     public abstract Task GetData(uint idTenant, uint idClient, long lastTimestampTicks, IServerStreamWriter<SyncData> responseStream, ILogger logger, CancellationToken cancellationToken);
+
+    protected async Task WriteData(IRpcDataModel syncData, IServerStreamWriter<SyncData> responseStream)
+    {
+        var type = syncData.GetType();
+        var idClass = SerializerModel.GetIdClass(type);
+        var data = SerializerModel.Serialize(type, syncData);
+
+        await responseStream.WriteAsync(new SyncData
+        {
+            Id = syncData.Id.ToString("D"),
+            EntityType = idClass,
+            Data = ByteString.CopyFrom(data),
+            TimeStampTicks = syncData.DateTimeStampTicks
+        });
+    }
 
     async Task<SyncDataResult> IRpcSyncDataServiceProvider.SendData(IAsyncStreamReader<SyncData> datas, ServerCallContext context)
     {

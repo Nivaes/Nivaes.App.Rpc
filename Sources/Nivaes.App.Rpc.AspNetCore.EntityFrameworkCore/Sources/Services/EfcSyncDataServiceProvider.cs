@@ -1,18 +1,16 @@
 ﻿using System.Collections.Concurrent;
 using System.Reflection;
 using System.Threading.Channels;
-using Google.Protobuf;
 using Grpc.Core;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Nivaes.App.Rpc.EntityFrameworkCore;
-using Nivaes.Serializer;
 
 namespace Nivaes.App.Rpc.AspNetCore;
 
 internal class EfcSyncDataServiceProvider<TDbContext>(
-    TDbContext dbContext,
-    ILogger<EfcSyncDataServiceProvider<TDbContext>> logger)
+        TDbContext dbContext,
+        ILogger<EfcSyncDataServiceProvider<TDbContext>> logger)
     : Nivaes.App.Rpc.AspNetCore.RpcSyncDataServiceProvider(logger),
     IRpcSyncDataServiceProvider
     where TDbContext : DbContext
@@ -49,60 +47,9 @@ internal class EfcSyncDataServiceProvider<TDbContext>(
             if (cancellationToken.IsCancellationRequested)
                 return;
 
-            var type = syncData.GetType();
-            var idClass = SerializerModel.GetIdClass(type);
-            var data = SerializerModel.Serialize(type, syncData);
-
-            await responseStream.WriteAsync(new SyncData
-            {
-                Id = syncData.Id.ToString("D"),
-                EntityType = idClass,
-                Data = ByteString.CopyFrom(data),
-                TimeStampTicks = syncData.DateTimeStampTicks
-            });
+            await WriteData(syncData, responseStream);
         }
     }
-
-    //public async Task<SyncDataResult> SendData(IAsyncStreamReader<SyncData> datas, ServerCallContext context)
-    //{
-    //    logger.LogTrace($"Rpc SendData: {context.Peer} - {context.Method} - {context.Host}");
-
-    //    //var idTenant = GetRequiredIntHeader(context, "id_tenant");
-    //    //var idClient = GetRequiredIntHeader(context, "id_client");
-
-    //    try
-    //    {
-    //        while (await datas.MoveNext(context.CancellationToken))
-    //        {
-    //            var item = datas.Current;
-    //            logger.LogTrace($"Send item(SendData):{item.Id}");
-
-    //            var data = (IRpcDataModel?)SerializerModel.Deserialize(item.EntityType, item.Data.Span)
-    //                ?? throw new InvalidOperationException($"Unable to deserialize RPC entity type '{item.EntityType}'.");
-    //            await dbContext.UpdateItemAsync(data, logger);
-
-    //            await dbContext.SaveChangesAsync();
-
-    //            foreach (var channel in Connections)
-    //            {
-    //                if (channel.Key != idClient)
-    //                    await channel.Value.Writer.WriteAsync(item, context.CancellationToken);
-    //            }
-    //        }
-    //    }
-    //    catch (OperationCanceledException) when (context.CancellationToken.IsCancellationRequested)
-    //    {
-    //        return new SyncDataResult
-    //        {
-    //            Success = false
-    //        };
-    //    }
-
-    //    return new SyncDataResult
-    //    {
-    //        Success = true
-    //    };
-    //}
 
     public override async Task SendData(uint idTenant, uint idClient, IRpcDataModel data, ILogger logger, CancellationToken cancellationToken)
     {
@@ -145,6 +92,4 @@ internal class EfcSyncDataServiceProvider<TDbContext>(
 
         return result;
     }
-
-
 }
