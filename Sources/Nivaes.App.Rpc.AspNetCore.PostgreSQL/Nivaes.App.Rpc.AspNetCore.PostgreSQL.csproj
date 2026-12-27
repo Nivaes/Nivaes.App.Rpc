@@ -3,20 +3,20 @@
 	<PropertyGroup>
 		<TargetFramework>net11.0</TargetFramework>
 
-		<AssemblyName>Nivaes.App.Rpc.AspNetCore.Marten</AssemblyName>
-		<RootNamespace>Nivaes.App.Rpc.AspNetCore.Marten</RootNamespace>
+		<AssemblyName>Nivaes.App.Rpc.AspNetCore.PostgreSQL</AssemblyName>
+		<RootNamespace>Nivaes.App.Rpc.AspNetCore.PostgreSQL</RootNamespace>
 
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 	</PropertyGroup>
 
 	<PropertyGroup>
-		<PackageId>Nivaes.App.Rpc.AspNetCore.Marten</PackageId>
-		<Title>Nivaes.App.Rpc.AspNetCore.Marten</Title>
+		<PackageId>Nivaes.App.Rpc.AspNetCore.PostgreSQL</PackageId>
+		<Title>Nivaes.App.Rpc.AspNetCore.PostgreSQL</Title>
 
-		<Product>Nivaes.App.Rpc.AspNetCore.Marten</Product>
-		<Description>Nivaes.App.Rpc.AspNetCore.Marten.</Description>
-		<PackageTags>Nivaes.App.Rpc.AspNetCore.Marten</PackageTags>
+		<Product>Nivaes.App.Rpc.AspNetCore.PostgreSQL</Product>
+		<Description>Nivaes.App.Rpc.AspNetCore.PostgreSQL.</Description>
+		<PackageTags>Nivaes.App.Rpc.AspNetCore.PostgreSQL</PackageTags>
 		<PackageReadmeFile>Readme.md</PackageReadmeFile>
 	</PropertyGroup>
 

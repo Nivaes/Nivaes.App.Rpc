@@ -1,65 +1,29 @@
 ﻿using System.Collections.Concurrent;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Threading.Channels;
 using Google.Protobuf;
 using Grpc.Core;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-using Nivaes.Serializer;
 using Nivaes.App.Rpc.EntityFrameworkCore;
+using Nivaes.Serializer;
 
 namespace Nivaes.App.Rpc.AspNetCore;
 
 internal class EfcSyncDataServiceProvider<TDbContext>(
     TDbContext dbContext,
     ILogger<EfcSyncDataServiceProvider<TDbContext>> logger)
-    : IRpcSyncDataServiceProvider
+    : Nivaes.App.Rpc.AspNetCore.RpcSyncDataServiceProvider(logger),
+    IRpcSyncDataServiceProvider
     where TDbContext : DbContext
 {
     private static readonly ConcurrentDictionary<uint, Channel<SyncData>> Connections = new();
     private static readonly MethodInfo LoadItemsMethod = typeof(EfcSyncDataServiceProvider<TDbContext>)
         .GetMethod(nameof(LoadItemsAsync), BindingFlags.NonPublic | BindingFlags.Static)!;
 
-    public async Task Connect(SyncConnectionRequest request, IServerStreamWriter<SyncData> responseStream, ServerCallContext context)
+    public override async Task GetData(uint idTenant, uint idClient, long lastTimestampTicks,
+        IServerStreamWriter<SyncData> responseStream, ILogger logger, CancellationToken cancellationToken)
     {
-        logger.LogTrace($"Rpc Connect: {request.IdClient} - {request.IdRepository} - {request.IdTenant} - {request.IdClient}");
-
-        var channel = Channel.CreateUnbounded<SyncData>();
-
-        Connections[request.IdClient] = channel;
-
-        try
-        {
-            await foreach (var message in ReadMessages(channel.Reader, context.CancellationToken))
-            {
-                await responseStream.WriteAsync(message);
-            }
-        }
-        catch (OperationCanceledException) when (context.CancellationToken.IsCancellationRequested)
-        {
-            logger.LogDebug("Rpc connect cancelled");
-        }
-        finally
-        {
-            Connections.TryRemove(request.IdClient, out _);
-            logger.LogInformation("Connection closed: {ClientId}", request.IdClient);
-        }
-    }
-
-    private async IAsyncEnumerable<SyncData> ReadMessages(ChannelReader<SyncData> reader, [EnumeratorCancellation] CancellationToken cancellationToken)
-    {
-        await foreach (var message in reader.ReadAllAsync(cancellationToken))
-        {
-            logger.LogTrace($"Send item (Connect): {message.Id}");
-            yield return message;
-        }
-    }
-
-    public async Task GetData(SyncDataRequest request, IServerStreamWriter<SyncData> responseStream, ServerCallContext context)
-    {
-        logger.LogTrace($"RpcGetData: {request.IdClient} - {request.IdRepository} - {request.IdTenant} - {request.IdClient}");
-
         var entityTypes = dbContext.Model.GetEntityTypes()
             .Where(entityType => !entityType.IsOwned()
                 && typeof(IRpcDataModel).IsAssignableFrom(entityType.ClrType)
@@ -70,19 +34,19 @@ internal class EfcSyncDataServiceProvider<TDbContext>(
         var items = new List<IRpcDataModel>();
         foreach (var entityType in entityTypes)
         {
-            if (context.CancellationToken.IsCancellationRequested)
+            if (cancellationToken.IsCancellationRequested)
                 return;
 
             var loadTask = (Task<List<IRpcDataModel>>)LoadItemsMethod
                 .MakeGenericMethod(entityType)
-                .Invoke(null, [dbContext, request.LastTimestampTicks, context.CancellationToken])!;
+                .Invoke(null, [dbContext, lastTimestampTicks, cancellationToken])!;
             items.AddRange(await loadTask);
         }
 
         foreach (var syncData in items
             .OrderBy(item => item.DateTimeStampTicks))
         {
-            if (context.CancellationToken.IsCancellationRequested)
+            if (cancellationToken.IsCancellationRequested)
                 return;
 
             var type = syncData.GetType();
@@ -99,45 +63,51 @@ internal class EfcSyncDataServiceProvider<TDbContext>(
         }
     }
 
-    public async Task<SyncDataResult> SendData(IAsyncStreamReader<SyncData> datas, ServerCallContext context)
+    //public async Task<SyncDataResult> SendData(IAsyncStreamReader<SyncData> datas, ServerCallContext context)
+    //{
+    //    logger.LogTrace($"Rpc SendData: {context.Peer} - {context.Method} - {context.Host}");
+
+    //    //var idTenant = GetRequiredIntHeader(context, "id_tenant");
+    //    //var idClient = GetRequiredIntHeader(context, "id_client");
+
+    //    try
+    //    {
+    //        while (await datas.MoveNext(context.CancellationToken))
+    //        {
+    //            var item = datas.Current;
+    //            logger.LogTrace($"Send item(SendData):{item.Id}");
+
+    //            var data = (IRpcDataModel?)SerializerModel.Deserialize(item.EntityType, item.Data.Span)
+    //                ?? throw new InvalidOperationException($"Unable to deserialize RPC entity type '{item.EntityType}'.");
+    //            await dbContext.UpdateItemAsync(data, logger);
+
+    //            await dbContext.SaveChangesAsync();
+
+    //            foreach (var channel in Connections)
+    //            {
+    //                if (channel.Key != idClient)
+    //                    await channel.Value.Writer.WriteAsync(item, context.CancellationToken);
+    //            }
+    //        }
+    //    }
+    //    catch (OperationCanceledException) when (context.CancellationToken.IsCancellationRequested)
+    //    {
+    //        return new SyncDataResult
+    //        {
+    //            Success = false
+    //        };
+    //    }
+
+    //    return new SyncDataResult
+    //    {
+    //        Success = true
+    //    };
+    //}
+
+    public override async Task SendData(uint idTenant, uint idClient, IRpcDataModel data, ILogger logger, CancellationToken cancellationToken)
     {
-        logger.LogTrace($"Rpc SendData: {context.Peer} - {context.Method} - {context.Host}");
-
-        var idTenant = GetRequiredIntHeader(context, "id_tenant");
-        var idClient = GetRequiredIntHeader(context, "id_client");
-
-        try
-        {
-            while (await datas.MoveNext(context.CancellationToken))
-            {
-                var item = datas.Current;
-                logger.LogTrace($"Send item(SendData):{item.Id}");
-
-                var data = (IRpcDataModel?)SerializerModel.Deserialize(item.EntityType, item.Data.Span)
-                    ?? throw new InvalidOperationException($"Unable to deserialize RPC entity type '{item.EntityType}'.");
-                await dbContext.UpdateItemAsync(data, logger);
-
-                await dbContext.SaveChangesAsync();
-
-                foreach (var channel in Connections)
-                {
-                    if (channel.Key != idClient)
-                        await channel.Value.Writer.WriteAsync(item, context.CancellationToken);
-                }
-            }
-        }
-        catch (OperationCanceledException) when (context.CancellationToken.IsCancellationRequested)
-        {
-            return new SyncDataResult
-            {
-                Success = false
-            };
-        }
-
-        return new SyncDataResult
-        {
-            Success = true
-        };
+        await dbContext.UpdateItemAsync(data, logger);
+        await dbContext.SaveChangesAsync(cancellationToken);
     }
 
     private static async Task<List<IRpcDataModel>> LoadItemsAsync<TEntity>(
@@ -175,4 +145,6 @@ internal class EfcSyncDataServiceProvider<TDbContext>(
 
         return result;
     }
+
+
 }

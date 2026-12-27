@@ -30,6 +30,12 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<InternalsVisibleTo Include="Nivaes.App.Rpc.AspNetCore.EntityFrameworkCore" />
+		<InternalsVisibleTo Include="Nivaes.App.Rpc.AspNetCore.PostgreSQL" />
+		<InternalsVisibleTo Include="Nivaes.App.Rpc.AspNetCore.MongoDB" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<None Include="Images\icon.png" Pack="true" PackagePath="icon.png" />
 		<None Include="Docs\Readme.md" Pack="true" PackagePath="Readme.md" />
 	</ItemGroup>
