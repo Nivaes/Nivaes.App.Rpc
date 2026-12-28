@@ -22,6 +22,14 @@ public class LiteDBContext : IDisposable
     public LiteDBCollection<T> GetCollection<T>(string? name = null)
         => new(Database.GetCollection<T>(name), RecordChanged);
 
+    internal void Upsert(IRpcDataModel item)
+    {
+        ArgumentNullException.ThrowIfNull(item);
+
+        var document = Database.Mapper.ToDocument(item.GetType(), item);
+        Database.GetCollection(item.GetType().Name).Upsert(document);
+    }
+
     public void Dispose()
     {
         database?.Dispose();

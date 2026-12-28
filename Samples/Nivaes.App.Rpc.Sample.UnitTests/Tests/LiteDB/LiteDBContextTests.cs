@@ -49,6 +49,31 @@ public class LiteDBContextTests
     }
 
     [Fact]
+    public void UpsertRemoteRecordPreservesTimestampWithoutNotifyingLocalChanges()
+    {
+        using var context = new LiteDBContext();
+        context.UseLiteDB("Filename=:memory:");
+
+        var changeCount = 0;
+        context.RecordChanged += _ => changeCount++;
+        var timestamp = DateTime.UtcNow.Ticks;
+        var user = new UserDataModel
+        {
+            IdUser = Guid.NewGuid(),
+            Name = "Received",
+            DateTimeStampTicks = timestamp
+        };
+
+        context.Upsert(user);
+
+        var savedUser = context.GetCollection<UserDataModel>().FindOne(x => x.IdUser == user.IdUser);
+        savedUser.ShouldNotBeNull();
+        savedUser.Name.ShouldBe("Received");
+        savedUser.DateTimeStampTicks.ShouldBe(timestamp);
+        changeCount.ShouldBe(0);
+    }
+
+    [Fact]
     public async Task InsertIsQueuedForRpcSync()
     {
         SerializerModel.Register<UserDataModel>();
@@ -78,5 +103,52 @@ public class LiteDBContextTests
         syncData.ShouldNotBeNull();
         syncData.Id.ShouldBe(user.Id.ToString("D"));
         syncData.TimeStampTicks.ShouldBe(user.DateTimeStampTicks);
+    }
+
+    [Fact]
+    public async Task SaveDatasPersistsReceivedRecordInLiteDB()
+    {
+        SerializerModel.Register<UserDataModel>();
+
+        var builder = Host.CreateApplicationBuilder();
+        builder.AddRpcClient<LiteDBContext>(
+            new Uri("http://localhost"),
+            idRepository: 1,
+            idTenant: 1,
+            idClient: 1,
+            (_, context) => context.UseLiteDB("Filename=:memory:"));
+
+        using var host = builder.Build();
+        var context = host.Services.GetRequiredService<LiteDBContext>();
+        var worker = host.Services.GetServices<IHostedService>()
+            .OfType<Nivaes.App.Rpc.Client.LiteDB.RpcSyncDataWorker<LiteDBContext>>()
+            .Single();
+        var user = new UserDataModel
+        {
+            IdUser = Guid.NewGuid(),
+            Name = "Received",
+            DateTimeStampTicks = DateTime.UtcNow.Ticks
+        };
+        var entityType = SerializerModel.GetIdClass(user.GetType());
+        var syncData = new SyncData
+        {
+            Id = user.Id.ToString("D"),
+            Data = Google.Protobuf.ByteString.CopyFrom(SerializerModel.Serialize(entityType, user)),
+            EntityType = entityType,
+            TimeStampTicks = user.DateTimeStampTicks
+        };
+
+        await worker.SaveDatas(AsAsyncEnumerable(syncData), CancellationToken.None);
+
+        var savedUser = context.GetCollection<UserDataModel>().FindOne(x => x.IdUser == user.IdUser);
+        savedUser.ShouldNotBeNull();
+        savedUser.Name.ShouldBe("Received");
+        savedUser.DateTimeStampTicks.ShouldBe(user.DateTimeStampTicks);
+    }
+
+    private static async IAsyncEnumerable<SyncData> AsAsyncEnumerable(SyncData item)
+    {
+        await Task.Yield();
+        yield return item;
     }
 }

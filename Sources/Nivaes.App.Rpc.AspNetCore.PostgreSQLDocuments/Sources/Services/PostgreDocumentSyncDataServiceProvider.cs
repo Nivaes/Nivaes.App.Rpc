@@ -48,7 +48,7 @@ internal class PostgreDocumentSyncDataServiceProvider(
     public override async Task SendData(uint idTenant, uint idClient, IRpcDataModel data, ILogger logger, CancellationToken cancellationToken)
     {
         using var session = documentStore.LightweightSession(idTenant.ToString());
-        session.Store(data);
+        session.StoreObjects([data]);
         await session.SaveChangesAsync(cancellationToken);
     }
 
