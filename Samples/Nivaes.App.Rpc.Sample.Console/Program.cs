@@ -23,10 +23,11 @@ internal static class Program
 
         var url = builder.Configuration["services:RpcSampleSerice:Grpc:0"];
         var sqliteDatabasePath = "sqliteclient.db";
-        var liteDatabasePath = "litedbclient.db";
+        var liteMartenDatabasePath = "litedmarten.db";
+        var liteMongoDatabasePath = "litedmongo.db";
 
         builder.AddRpcClient<ClientDatabaseContext>(new Uri(url!), 
-            repositoryName: nameof(Repositories.DbAppPossgreSql), 
+            repositoryName: nameof(Repositories.DbAppPostgreSql), 
             idTenant: 100, 
             idClient: 1, 
             (sp, optionAction) =>
@@ -34,10 +35,16 @@ internal static class Program
                 optionAction.UseSqlite($"Data Source={sqliteDatabasePath}");
             });
 
-        builder.AddRpcClient<ClientLiteDatabaseContext>(new Uri(url!), repositoryName: nameof(Repositories.DbAppPossgreDocument), idTenant: 100, idClient: 1,
+        builder.AddRpcClient<ClientMartenLiteDatabaseContext>(new Uri(url!), repositoryName: nameof(Repositories.DbAppMarted), idTenant: 100, idClient: 1,
             (sp, optionAction) =>
             {
-                optionAction.UseLiteDB($"Filename={liteDatabasePath}");
+                optionAction.UseLiteDB($"Filename={liteMartenDatabasePath}");
+            });
+
+        builder.AddRpcClient<ClientMongoLiteDatabaseContext>(new Uri(url!), repositoryName: nameof(Repositories.DbAppMongo), idTenant: 100, idClient: 1,
+            (sp, optionAction) =>
+            {
+                optionAction.UseLiteDB($"Filename={liteMongoDatabasePath}");
             });
 
         SerializerModel.Register<UserDataModel>();
@@ -60,8 +67,9 @@ internal static class Program
             await ClientDatabaseStart.InitializeDatabase(host);
 
             Task.WaitAll(
-                CreateRelationalDatas.InitializeCreateDatas(host),
-                CreateDocumentDatas.InitializeCreateDatas(host)               
+                CreateEntityFrameworkDatas.InitializeCreateDatas(host),
+                CreateMartenDatas.InitializeCreateDatas(host),
+                CreateMongoDatas.InitializeCreateDatas(host)
              );
 
             await Task.Delay(600);

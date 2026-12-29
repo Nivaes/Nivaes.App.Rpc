@@ -7,11 +7,11 @@ using Nivaes.DataTestGenerator;
 
 namespace Nivaes.App.Rpc.Sample;
 
-public static class CreateDocumentDatas
+public static class CreateMongoDatas
 {
     public static Task InitializeCreateDatas(IHost host)
     {
-        var database = host.Services.GetRequiredService<ClientLiteDatabaseContext>();
+        var database = host.Services.GetRequiredService<ClientMongoLiteDatabaseContext>();
 
         var users = new List<UserDataModel>();
         for (var i = 1; i <= 10; i++)

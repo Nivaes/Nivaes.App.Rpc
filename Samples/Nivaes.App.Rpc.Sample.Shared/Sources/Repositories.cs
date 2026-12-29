@@ -1,13 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Nivaes.App.Rpc.Sample
+﻿namespace Nivaes.App.Rpc.Sample
 {
     public enum Repositories
     {
+        // Use mongodb
         DbAppMongo = 1,
-        DbAppPossgreSql = 2,
-        DbAppPossgreDocument = 3,
+
+        // Use Postgre with entity framework.
+        DbAppPostgreSql = 2,
+
+        // Use Marted for PostgreSql documentes.
+        DbAppMarted = 3,
     }
 }

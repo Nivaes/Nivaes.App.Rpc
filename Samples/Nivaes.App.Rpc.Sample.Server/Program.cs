@@ -21,9 +21,9 @@ internal class Program
 
         builder.RpcService()
             .AddMongoRpcService(repositoryName: nameof(Repositories.DbAppMongo), mongoConnectionName: "DbAppMongo")
-            .AddEfcRpcService<ServerDatabaseContext>(repositoryName: nameof(Repositories.DbAppPossgreSql))
+            .AddEfcRpcService<ServerDatabaseContext>(repositoryName: nameof(Repositories.DbAppPostgreSql))
             .AddMartenRpcService(
-                repositoryName: nameof(Repositories.DbAppPossgreDocument),
+                repositoryName: nameof(Repositories.DbAppMarted),
                 connectionStringName: "DbAppSample",
                 configureStoreOptions: options =>
                 {

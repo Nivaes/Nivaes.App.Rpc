@@ -2,7 +2,7 @@
 
 namespace Nivaes.App.Rpc.Sample.Client.LiteDB
 {
-    public class ClientLiteDatabaseContext : LiteDBContext
+    public class ClientMartenLiteDatabaseContext : LiteDBContext
     {
     }
 }

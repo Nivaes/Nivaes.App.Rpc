@@ -1,34 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Microsoft.EntityFrameworkCore;
+﻿using System.Collections.Generic;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Nivaes.App.Rpc.Sample.Client;
+using Nivaes.App.Rpc.Sample.Client.LiteDB;
 using Nivaes.DataTestGenerator;
 
 namespace Nivaes.App.Rpc.Sample;
 
-public static class CreateRelationalDatas
+public static class CreateMartenDatas
 {
-    public static async Task InitializeCreateDatas(IHost host)
+    public static Task InitializeCreateDatas(IHost host)
     {
-        await CreateSampleData(host);
-    }
-
-    private static async Task CreateSampleData(IHost host)
-    {
-        var factory = host.Services.GetService<IDbContextFactory<ClientDatabaseContext>>();
-
-        await using var db = await factory!.CreateDbContextAsync();
+        var database = host.Services.GetRequiredService<ClientMartenLiteDatabaseContext>();
 
         var users = new List<UserDataModel>();
-
-        for (int i = 1; i <= 10; i++)
+        for (var i = 1; i <= 10; i++)
         {
             var contact = ContactGenerator.GenerateContact();
-
-            var user = new UserDataModel
+            users.Add(new UserDataModel
             {
                 IdUser = Guid.NewGuid(),
                 Identification = $"ID{i:00000}",
@@ -37,9 +26,7 @@ public static class CreateRelationalDatas
                 FamilyName = contact.FamilyName,
                 Email = contact.Email,
                 PhoneNumber = contact.TelephoneNumber
-            };
-
-            users.Add(user);
+            });
         }
 
         var rootCategory = new CategoryDataModel
@@ -64,7 +51,7 @@ public static class CreateRelationalDatas
         var orders = new List<OrderDataModel>();
         var inventories = new List<InventoryDataModel>();
 
-        for (int i = 0; i < users.Count; i++)
+        for (var i = 0; i < users.Count; i++)
         {
             var category = categories[i % categories.Count];
             var product = new ProductDataModel
@@ -115,12 +102,13 @@ public static class CreateRelationalDatas
             inventories.Add(inventory);
         }
 
-        await db.Users.AddRangeAsync(users);
-        await db.Categories.AddRangeAsync(categories);
-        await db.Products.AddRangeAsync(products);
-        await db.Addresses.AddRangeAsync(addresses);
-        await db.Orders.AddRangeAsync(orders);
-        await db.Inventories.AddRangeAsync(inventories);
-        await db.SaveChangesAsync();
+        database.GetCollection<UserDataModel>().InsertBulk(users);
+        database.GetCollection<CategoryDataModel>().InsertBulk(categories);
+        database.GetCollection<ProductDataModel>().InsertBulk(products);
+        database.GetCollection<AddressDataModel>().InsertBulk(addresses);
+        database.GetCollection<OrderDataModel>().InsertBulk(orders);
+        database.GetCollection<InventoryDataModel>().InsertBulk(inventories);
+
+        return Task.CompletedTask;
     }
 }
