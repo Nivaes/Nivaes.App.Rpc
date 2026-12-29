@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Nivaes.App.Rpc.Client;
 using Nivaes.App.Rpc.EntityFrameworkCore;
 
 namespace Nivaes.App.Rpc.Sample.Client;
