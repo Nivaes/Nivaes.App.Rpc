@@ -31,7 +31,7 @@
 
 	<ItemGroup>
 		<InternalsVisibleTo Include="Nivaes.App.Rpc.AspNetCore.EntityFrameworkCore" />
-		<InternalsVisibleTo Include="Nivaes.App.Rpc.AspNetCore.PostgreSQLDocuments" />
+		<InternalsVisibleTo Include="Nivaes.App.Rpc.AspNetCore.Marten" />
 		<InternalsVisibleTo Include="Nivaes.App.Rpc.AspNetCore.MongoDB" />
 	</ItemGroup>
 

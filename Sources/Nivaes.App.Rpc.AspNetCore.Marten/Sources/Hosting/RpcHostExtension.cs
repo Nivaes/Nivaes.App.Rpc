@@ -11,7 +11,7 @@ namespace Nivaes.App.Rpc.AspNetCore.Hosting
             this IRpcHostApplicationBuilder builder,
             string repositoryName,
             string connectionStringName,
-            Action<PostgreDocumentStoreOptions>? configureStoreOptions = null)
+            Action<MartenStoreOptions>? configureStoreOptions = null)
         {
             ArgumentException.ThrowIfNullOrEmpty(connectionStringName);
 
@@ -27,11 +27,11 @@ namespace Nivaes.App.Rpc.AspNetCore.Hosting
                 // in a different schema other than "public"
                 options.DatabaseSchemaName = "other";
 
-                configureStoreOptions?.Invoke(new PostgreDocumentStoreOptions(options));
+                configureStoreOptions?.Invoke(new MartenStoreOptions(options));
             }).UseLightweightSessions(); 
 
             var idRepository = repositoryName.RepositoryHash();
-            builder.Services.AddKeyedScoped<IRpcSyncDataServiceProvider, PostgreDocumentSyncDataServiceProvider>(idRepository);
+            builder.Services.AddKeyedScoped<IRpcSyncDataServiceProvider, MartenSyncDataServiceProvider>(idRepository);
 
             return builder;
         }

@@ -7,14 +7,14 @@ using Microsoft.Extensions.Logging;
 
 namespace Nivaes.App.Rpc.AspNetCore;
 
-internal class PostgreDocumentSyncDataServiceProvider(
+internal class MartenSyncDataServiceProvider(
         IDocumentStore documentStore,
-        ILogger<PostgreDocumentSyncDataServiceProvider> logger)
+        ILogger<MartenSyncDataServiceProvider> logger)
     : Nivaes.App.Rpc.AspNetCore.RpcSyncDataServiceProvider(logger),
     IRpcSyncDataServiceProvider
 {
     private static readonly ConcurrentDictionary<uint, Channel<SyncData>> Connections = new();
-    private static readonly MethodInfo LoadItemsMethod = typeof(PostgreDocumentSyncDataServiceProvider)
+    private static readonly MethodInfo LoadItemsMethod = typeof(MartenSyncDataServiceProvider)
         .GetMethod(nameof(LoadItemsAsync), BindingFlags.NonPublic | BindingFlags.Static)!;
 
     public override async Task GetData(uint idTenant, uint idClient, long lastTimestampTicks,

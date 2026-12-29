@@ -27,13 +27,13 @@ internal class Program
                 connectionStringName: "DbAppSample",
                 configureStoreOptions: options =>
                 {
-                    options.DatabaseSchemaName = "Documents";
-                    options.Schema.For<UserDataModel>().DocumentAlias("users");
-                    options.Schema.For<ProductDataModel>().DocumentAlias("products");
-                    options.Schema.For<OrderDataModel>().DocumentAlias("orders");
-                    options.Schema.For<AddressDataModel>().DocumentAlias("addresses");
-                    options.Schema.For<CategoryDataModel>().DocumentAlias("categories");
-                    options.Schema.For<InventoryDataModel>().DocumentAlias("inventories");
+                    options.DatabaseSchemaName = "Documentss";
+                    options.DocumentName<UserDataModel>("userss");
+                    options.DocumentName<ProductDataModel>("products");
+                    options.DocumentName<OrderDataModel>("orders");
+                    options.DocumentName<AddressDataModel>("addresses");
+                    options.DocumentName<CategoryDataModel>("categories");
+                    options.DocumentName<InventoryDataModel>("inventories");
                 });
 
         var app = builder.Build();
