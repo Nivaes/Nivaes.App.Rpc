@@ -1,6 +1,6 @@
 ﻿# Nivaes.App.Rpc.AspNetCore.PostgreSQLDocuments
 
-Register the PostgreSQL document RPC service and customize its Marten store options:
+Register the PostgreSQL document RPC service and customize its schema and document aliases:
 
 ```csharp
 builder.RpcService()

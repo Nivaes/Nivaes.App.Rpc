@@ -25,7 +25,11 @@ internal class Program
             .AddPostgreDocumentRpcService(
                 repositoryName: nameof(Repositories.DbAppPossgreDocument),
                 connectionStringName: "DbAppSample",
-                configureStoreOptions: options => options.DatabaseSchemaName = "Documents");
+                configureStoreOptions: options =>
+                {
+                    options.DatabaseSchemaName = "Documents";
+                    options.Schema.For<UserDataModel>().DocumentAlias("users");
+                });
 
         var app = builder.Build();
 

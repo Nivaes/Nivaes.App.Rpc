@@ -11,7 +11,7 @@ namespace Nivaes.App.Rpc.AspNetCore.Hosting
             this IRpcHostApplicationBuilder builder,
             string repositoryName,
             string connectionStringName,
-            Action<StoreOptions>? configureStoreOptions = null)
+            Action<PostgreDocumentStoreOptions>? configureStoreOptions = null)
         {
             ArgumentException.ThrowIfNullOrEmpty(connectionStringName);
 
@@ -27,7 +27,7 @@ namespace Nivaes.App.Rpc.AspNetCore.Hosting
                 // in a different schema other than "public"
                 options.DatabaseSchemaName = "other";
 
-                configureStoreOptions?.Invoke(options);
+                configureStoreOptions?.Invoke(new PostgreDocumentStoreOptions(options));
             }).UseLightweightSessions(); 
 
             var idRepository = repositoryName.RepositoryHash();
