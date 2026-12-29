@@ -22,18 +22,18 @@ internal class Program
         builder.RpcService()
             .AddMongoRpcService(repositoryName: nameof(Repositories.DbAppMongo), mongoConnectionName: "DbAppMongo")
             .AddEfcRpcService<ServerDatabaseContext>(repositoryName: nameof(Repositories.DbAppPossgreSql))
-            .AddPostgreDocumentRpcService(
+            .AddMartenRpcService(
                 repositoryName: nameof(Repositories.DbAppPossgreDocument),
                 connectionStringName: "DbAppSample",
                 configureStoreOptions: options =>
                 {
                     options.DatabaseSchemaName = "Documentss";
-                    options.DocumentName<UserDataModel>("userss");
-                    options.DocumentName<ProductDataModel>("products");
-                    options.DocumentName<OrderDataModel>("orders");
-                    options.DocumentName<AddressDataModel>("addresses");
-                    options.DocumentName<CategoryDataModel>("categories");
-                    options.DocumentName<InventoryDataModel>("inventories");
+                    options.Schema.For<UserDataModel>().DocumentAlias("userss");
+                    options.Schema.For<ProductDataModel>().DocumentAlias("products");
+                    options.Schema.For<OrderDataModel>().DocumentAlias("orders");
+                    options.Schema.For<AddressDataModel>().DocumentAlias("addresses");
+                    options.Schema.For<CategoryDataModel>().DocumentAlias("categories");
+                    options.Schema.For<InventoryDataModel>().DocumentAlias("inventories");
                 });
 
         var app = builder.Build();

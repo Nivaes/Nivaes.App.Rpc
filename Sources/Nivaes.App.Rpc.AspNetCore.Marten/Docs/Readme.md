@@ -1,8 +1,6 @@
-﻿# Nivaes.App.Rpc.AspNetCore.PostgreSQLDocuments
+﻿# Nivaes.App.Rpc.AspNetCore.Marten
 
-Adaptador de servidor que almacena los modelos RPC en PostgreSQL y los conecta con los servicios gRPC de `Nivaes.App.Rpc.AspNetCore`.
-
-Integración de PostgreSQL para sincronizar modelos RPC en un servidor ASP.NET Core. El paquete registra el almacenamiento de documentos y el proveedor RPC asociado al repositorio.
+Adaptador de servidor que usa Marten y PostgreSQL para persistir modelos RPC y conectarlos con los servicios gRPC de `Nivaes.App.Rpc.AspNetCore`.
 
 ## Requisitos
 
@@ -11,7 +9,7 @@ Integración de PostgreSQL para sincronizar modelos RPC en un servidor ASP.NET C
 - Una cadena de conexión disponible en la configuración del host.
 - Modelos RPC que implementen `IRpcDataModel` y estén registrados en el serializador de la aplicación.
 
-Instala el paquete `Nivaes.App.Rpc.AspNetCore.PostgreSQLDocuments` en el proyecto servidor.
+Instala el paquete `Nivaes.App.Rpc.AspNetCore.Marten` en el proyecto servidor.
 
 ## Cadena de conexión
 
@@ -47,12 +45,13 @@ using Nivaes.Serializer;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.RpcService()
-	.AddPostgreDocumentRpcService(
+	.AddMartenRpcService(
 		repositoryName: "Orders",
 		connectionStringName: "DocumentsDatabase",
 		configureStoreOptions: options =>
 		{
 			options.DatabaseSchemaName = "documents";
+			options.Schema.For<Pedido>().DocumentAlias("pedidos");
 		});
 
 var app = builder.Build();
@@ -69,9 +68,17 @@ await app.RunAsync();
 
 ## Opciones del almacén
 
-El callback `configureStoreOptions` es opcional. Recibe `PostgreDocumentStoreOptions`, que permite configurar el esquema de PostgreSQL mediante `DatabaseSchemaName`. El valor predeterminado es `other`.
+El callback `configureStoreOptions` es opcional y recibe directamente `Marten.StoreOptions` — no se necesita una clase wrapper. El esquema predeterminado de esta integración es `other`; puedes cambiarlo y configurar los alias de los documentos directamente:
 
-El callback se ejecuta después de establecer la conexión y el esquema predeterminado; los valores que configures pueden reemplazar esos valores.
+```csharp
+configureStoreOptions: options =>
+{
+	options.DatabaseSchemaName = "documents";
+	options.Schema.For<Pedido>().DocumentAlias("pedidos");
+}
+```
+
+El callback se ejecuta después de establecer la conexión y el esquema predeterminado; los valores que configures pueden reemplazar esos valores. También tienes acceso a las demás opciones de Marten a través del mismo objeto.
 
 ## Sincronización y multi-tenancy
 
