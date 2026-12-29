@@ -7,7 +7,11 @@ namespace Nivaes.App.Rpc.AspNetCore.Hosting
 {
     public static class EntityFrameworkCoreRpcServiceHostExtensions
     {
-        public static IRpcHostApplicationBuilder AddPostgreDocumentRpcService(this IRpcHostApplicationBuilder builder, string repositoryName, string connectionStringName)
+        public static IRpcHostApplicationBuilder AddPostgreDocumentRpcService(
+            this IRpcHostApplicationBuilder builder,
+            string repositoryName,
+            string connectionStringName,
+            Action<StoreOptions>? configureStoreOptions = null)
         {
             ArgumentException.ThrowIfNullOrEmpty(connectionStringName);
 
@@ -23,7 +27,7 @@ namespace Nivaes.App.Rpc.AspNetCore.Hosting
                 // in a different schema other than "public"
                 options.DatabaseSchemaName = "other";
 
-                // There are of course, plenty of other options...
+                configureStoreOptions?.Invoke(options);
             }).UseLightweightSessions(); 
 
             var idRepository = repositoryName.RepositoryHash();

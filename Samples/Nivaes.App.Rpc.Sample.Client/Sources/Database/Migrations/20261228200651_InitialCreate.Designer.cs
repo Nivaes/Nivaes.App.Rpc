@@ -4,61 +4,56 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using Nivaes.App.Rpc.Sample.Server;
-using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
+using Nivaes.App.Rpc.Sample.Client;
 
 #nullable disable
 
-namespace Nivaes.App.Rpc.Sample.Server.Sources.Database.Migrations;
+namespace Nivaes.App.Rpc.Sample.Client.Sources.Database.Migrations;
 
-[DbContext(typeof(ServerDatabaseContext))]
-[Migration("20261226150302_InitialCreate")]
-partial class _20261226150302_InitialCreate
+[DbContext(typeof(ClientDatabaseContext))]
+[Migration("20261228200651_InitialCreate")]
+partial class _20261228200651_InitialCreate
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
-        modelBuilder
-            .HasAnnotation("ProductVersion", "11.0.1")
-            .HasAnnotation("Relational:MaxIdentifierLength", 63);
-
-        NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+        modelBuilder.HasAnnotation("ProductVersion", "11.0.1");
 
         modelBuilder.Entity("Nivaes.App.Rpc.Sample.AddressDataModel", b =>
             {
                 b.Property<Guid>("IdAddress")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid");
+                    .HasColumnType("TEXT");
 
                 b.Property<string>("City")
-                    .HasColumnType("text");
+                    .HasColumnType("TEXT");
 
                 b.Property<string>("Country")
-                    .HasColumnType("text");
+                    .HasColumnType("TEXT");
 
                 b.Property<DateTime>("DateTimeStamp")
-                    .HasColumnType("timestamp with time zone");
+                    .HasColumnType("TEXT");
 
                 b.Property<long>("DateTimeStampTicks")
-                    .HasColumnType("bigint")
+                    .HasColumnType("INTEGER")
                     .HasColumnName("DateTimeStampTicks");
 
                 b.Property<DateTime?>("DeleteDateTimeStamp")
-                    .HasColumnType("timestamp with time zone");
+                    .HasColumnType("TEXT");
 
                 b.Property<long?>("DeleteDateTimeStampTicks")
-                    .HasColumnType("bigint")
+                    .HasColumnType("INTEGER")
                     .HasColumnName("DeleteDateTimeStampTicks");
 
                 b.Property<Guid>("IdUser")
-                    .HasColumnType("uuid");
+                    .HasColumnType("TEXT");
 
                 b.Property<string>("PostalCode")
-                    .HasColumnType("text");
+                    .HasColumnType("TEXT");
 
                 b.Property<string>("Street")
-                    .HasColumnType("text");
+                    .HasColumnType("TEXT");
 
                 b.HasKey("IdAddress");
 
@@ -75,33 +70,33 @@ partial class _20261226150302_InitialCreate
             {
                 b.Property<Guid>("IdCategory")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid");
+                    .HasColumnType("TEXT");
 
                 b.Property<DateTime>("DateTimeStamp")
-                    .HasColumnType("timestamp with time zone");
+                    .HasColumnType("TEXT");
 
                 b.Property<long>("DateTimeStampTicks")
-                    .HasColumnType("bigint")
+                    .HasColumnType("INTEGER")
                     .HasColumnName("DateTimeStampTicks");
 
                 b.Property<DateTime?>("DeleteDateTimeStamp")
-                    .HasColumnType("timestamp with time zone");
+                    .HasColumnType("TEXT");
 
                 b.Property<long?>("DeleteDateTimeStampTicks")
-                    .HasColumnType("bigint")
+                    .HasColumnType("INTEGER")
                     .HasColumnName("DeleteDateTimeStampTicks");
 
                 b.Property<string>("Description")
-                    .HasColumnType("text");
+                    .HasColumnType("TEXT");
 
                 b.Property<Guid?>("IdParentCategory")
-                    .HasColumnType("uuid");
+                    .HasColumnType("TEXT");
 
                 b.Property<string>("Name")
-                    .HasColumnType("text");
+                    .HasColumnType("TEXT");
 
                 b.Property<int>("SortOrder")
-                    .HasColumnType("integer");
+                    .HasColumnType("INTEGER");
 
                 b.HasKey("IdCategory");
 
@@ -118,30 +113,30 @@ partial class _20261226150302_InitialCreate
             {
                 b.Property<Guid>("IdInventory")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid");
+                    .HasColumnType("TEXT");
 
                 b.Property<DateTime>("DateTimeStamp")
-                    .HasColumnType("timestamp with time zone");
+                    .HasColumnType("TEXT");
 
                 b.Property<long>("DateTimeStampTicks")
-                    .HasColumnType("bigint")
+                    .HasColumnType("INTEGER")
                     .HasColumnName("DateTimeStampTicks");
 
                 b.Property<DateTime?>("DeleteDateTimeStamp")
-                    .HasColumnType("timestamp with time zone");
+                    .HasColumnType("TEXT");
 
                 b.Property<long?>("DeleteDateTimeStampTicks")
-                    .HasColumnType("bigint")
+                    .HasColumnType("INTEGER")
                     .HasColumnName("DeleteDateTimeStampTicks");
 
                 b.Property<Guid>("IdProduct")
-                    .HasColumnType("uuid");
+                    .HasColumnType("TEXT");
 
                 b.Property<string>("Location")
-                    .HasColumnType("text");
+                    .HasColumnType("TEXT");
 
                 b.Property<int>("Quantity")
-                    .HasColumnType("integer");
+                    .HasColumnType("INTEGER");
 
                 b.HasKey("IdInventory");
 
@@ -158,39 +153,39 @@ partial class _20261226150302_InitialCreate
             {
                 b.Property<Guid>("IdOrder")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid");
+                    .HasColumnType("TEXT");
 
                 b.Property<DateTime>("DateTimeStamp")
-                    .HasColumnType("timestamp with time zone");
+                    .HasColumnType("TEXT");
 
                 b.Property<long>("DateTimeStampTicks")
-                    .HasColumnType("bigint")
+                    .HasColumnType("INTEGER")
                     .HasColumnName("DateTimeStampTicks");
 
                 b.Property<DateTime?>("DeleteDateTimeStamp")
-                    .HasColumnType("timestamp with time zone");
+                    .HasColumnType("TEXT");
 
                 b.Property<long?>("DeleteDateTimeStampTicks")
-                    .HasColumnType("bigint")
+                    .HasColumnType("INTEGER")
                     .HasColumnName("DeleteDateTimeStampTicks");
 
                 b.Property<Guid>("IdAddress")
-                    .HasColumnType("uuid");
+                    .HasColumnType("TEXT");
 
                 b.Property<Guid>("IdProduct")
-                    .HasColumnType("uuid");
+                    .HasColumnType("TEXT");
 
                 b.Property<Guid>("IdUser")
-                    .HasColumnType("uuid");
+                    .HasColumnType("TEXT");
 
                 b.Property<string>("OrderNumber")
-                    .HasColumnType("text");
+                    .HasColumnType("TEXT");
 
                 b.Property<string>("Status")
-                    .HasColumnType("text");
+                    .HasColumnType("TEXT");
 
                 b.Property<decimal>("Total")
-                    .HasColumnType("numeric");
+                    .HasColumnType("TEXT");
 
                 b.HasKey("IdOrder");
 
@@ -211,36 +206,36 @@ partial class _20261226150302_InitialCreate
             {
                 b.Property<Guid>("IdProduct")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid");
+                    .HasColumnType("TEXT");
 
                 b.Property<DateTime>("DateTimeStamp")
-                    .HasColumnType("timestamp with time zone");
+                    .HasColumnType("TEXT");
 
                 b.Property<long>("DateTimeStampTicks")
-                    .HasColumnType("bigint")
+                    .HasColumnType("INTEGER")
                     .HasColumnName("DateTimeStampTicks");
 
                 b.Property<DateTime?>("DeleteDateTimeStamp")
-                    .HasColumnType("timestamp with time zone");
+                    .HasColumnType("TEXT");
 
                 b.Property<long?>("DeleteDateTimeStampTicks")
-                    .HasColumnType("bigint")
+                    .HasColumnType("INTEGER")
                     .HasColumnName("DeleteDateTimeStampTicks");
 
                 b.Property<string>("Description")
-                    .HasColumnType("text");
+                    .HasColumnType("TEXT");
 
                 b.Property<Guid>("IdCategory")
-                    .HasColumnType("uuid");
+                    .HasColumnType("TEXT");
 
                 b.Property<bool>("IsAvailable")
-                    .HasColumnType("boolean");
+                    .HasColumnType("INTEGER");
 
                 b.Property<string>("Name")
-                    .HasColumnType("text");
+                    .HasColumnType("TEXT");
 
                 b.Property<decimal>("Price")
-                    .HasColumnType("numeric");
+                    .HasColumnType("TEXT");
 
                 b.HasKey("IdProduct");
 
@@ -257,52 +252,52 @@ partial class _20261226150302_InitialCreate
             {
                 b.Property<Guid>("IdUser")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid")
+                    .HasColumnType("TEXT")
                     .HasColumnName("IdUser");
 
                 b.Property<DateTime>("DateTimeStamp")
-                    .HasColumnType("timestamp with time zone");
+                    .HasColumnType("TEXT");
 
                 b.Property<long>("DateTimeStampTicks")
-                    .HasColumnType("bigint")
+                    .HasColumnType("INTEGER")
                     .HasColumnName("DateTimeStampTicks");
 
                 b.Property<DateTime?>("DeleteDateTimeStamp")
-                    .HasColumnType("timestamp with time zone");
+                    .HasColumnType("TEXT");
 
                 b.Property<long?>("DeleteDateTimeStampTicks")
-                    .HasColumnType("bigint")
+                    .HasColumnType("INTEGER")
                     .HasColumnName("DeleteDateTimeStampTicks");
 
                 b.Property<string>("Description")
-                    .HasColumnType("text");
+                    .HasColumnType("TEXT");
 
                 b.Property<string>("Email")
-                    .HasColumnType("text")
+                    .HasColumnType("TEXT")
                     .HasColumnName("Email");
 
                 b.Property<string>("FamilyName")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasColumnType("TEXT")
                     .HasColumnName("FamilyName");
 
                 b.Property<string>("GivenName")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasColumnType("TEXT")
                     .HasColumnName("GivenName");
 
                 b.Property<string>("Identification")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasColumnType("TEXT")
                     .HasColumnName("Identification");
 
                 b.Property<string>("Name")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasColumnType("TEXT")
                     .HasColumnName("Name");
 
                 b.Property<string>("PhoneNumber")
-                    .HasColumnType("text")
+                    .HasColumnType("TEXT")
                     .HasColumnName("PhoneNumber");
 
                 b.HasKey("IdUser");

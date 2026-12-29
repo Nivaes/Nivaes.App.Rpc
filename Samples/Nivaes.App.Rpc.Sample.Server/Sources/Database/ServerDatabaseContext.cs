@@ -33,6 +33,8 @@ public class ServerDatabaseContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
 
+        modelBuilder.HasDefaultSchema("Relationals");
+
         modelBuilder.Entity<UserDataModel>(entity =>
         {
             entity.ToTable("Users");

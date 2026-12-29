@@ -22,7 +22,10 @@ internal class Program
         builder.RpcService()
             .AddMongoRpcService(repositoryName: nameof(Repositories.DbAppMongo), mongoConnectionName: "DbAppMongo")
             .AddEfcRpcService<ServerDatabaseContext>(repositoryName: nameof(Repositories.DbAppPossgreSql))
-            .AddPostgreDocumentRpcService(repositoryName: nameof(Repositories.DbAppPossgreDocument), connectionStringName: "DbAppSample");
+            .AddPostgreDocumentRpcService(
+                repositoryName: nameof(Repositories.DbAppPossgreDocument),
+                connectionStringName: "DbAppSample",
+                configureStoreOptions: options => options.DatabaseSchemaName = "Documents");
 
         var app = builder.Build();
 

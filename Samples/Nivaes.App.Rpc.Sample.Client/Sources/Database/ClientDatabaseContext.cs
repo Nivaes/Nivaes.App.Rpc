@@ -7,11 +7,6 @@ namespace Nivaes.App.Rpc.Sample.Client;
 public class ClientDatabaseContext : DbContext
 {
     #region Constructors
-    //public DatabaseContext()
-    // : base()
-    //{
-    //}
-
     public ClientDatabaseContext(DbContextOptions<ClientDatabaseContext> options)
         : base(options)
     {
