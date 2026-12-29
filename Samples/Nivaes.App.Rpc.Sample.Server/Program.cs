@@ -29,6 +29,11 @@ internal class Program
                 {
                     options.DatabaseSchemaName = "Documents";
                     options.Schema.For<UserDataModel>().DocumentAlias("users");
+                    options.Schema.For<ProductDataModel>().DocumentAlias("products");
+                    options.Schema.For<OrderDataModel>().DocumentAlias("orders");
+                    options.Schema.For<AddressDataModel>().DocumentAlias("addresses");
+                    options.Schema.For<CategoryDataModel>().DocumentAlias("categories");
+                    options.Schema.For<InventoryDataModel>().DocumentAlias("inventories");
                 });
 
         var app = builder.Build();
