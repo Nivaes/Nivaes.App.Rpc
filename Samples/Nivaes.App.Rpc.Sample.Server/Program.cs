@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Nivaes.App.Rpc.AspNetCore;
 using Nivaes.App.Rpc.AspNetCore.Hosting;
+using Nivaes.App.Rpc.AspNetCore.MongoDB;
 using Nivaes.Serializer;
 
 namespace Nivaes.App.Rpc.Sample.Server;
@@ -20,7 +21,18 @@ internal class Program
         builder.Services.AddHealthChecks();
 
         builder.RpcService()
-            .AddMongoRpcService(repositoryName: nameof(Repositories.DbAppMongo), mongoConnectionName: "DbAppMongo")
+            .AddMongoRpcService(
+                repositoryName: nameof(Repositories.DbAppMongo),
+                mongoConnectionName: "DbAppMongo",
+                configureStoreOptions: options =>
+                {
+                    options.CollectionName<UserDataModel>("users");
+                    options.CollectionName<ProductDataModel>("products");
+                    options.CollectionName<OrderDataModel>("orders");
+                    options.CollectionName<AddressDataModel>("addresses");
+                    options.CollectionName<CategoryDataModel>("categories");
+                    options.CollectionName<InventoryDataModel>("inventories");
+                })
             .AddEfcRpcService<ServerDatabaseContext>(repositoryName: nameof(Repositories.DbAppPostgreSql))
             .AddMartenRpcService(
                 repositoryName: nameof(Repositories.DbAppMarted),

@@ -1,6 +1,6 @@
 ﻿# Nivaes.App.Rpc.AspNetCore.MongoDB
 
-Integración de persistencia MongoDB para los servicios RPC de Nivaes.App.Rpc en ASP.NET Core. El paquete registra un proveedor de sincronización por repositorio y almacena los elementos recibidos en una colección `Items` dentro de la base de datos del tenant.
+Integración de persistencia MongoDB para los servicios RPC de Nivaes.App.Rpc en ASP.NET Core. El paquete registra un proveedor de sincronización por repositorio y almacena cada tipo de modelo en una colección con el nombre CLR del tipo, dentro de la base de datos del tenant.
 
 ## Requisitos
 
@@ -21,7 +21,11 @@ var builder = WebApplication.CreateBuilder(args);
 builder.RpcService()
 	.AddMongoRpcService(
 		repositoryName: "DbAppMongo",
-		mongoConnectionName: "DbAppMongo");
+		mongoConnectionName: "DbAppMongo",
+		configureStoreOptions: options =>
+		{
+			options.CollectionName<Pedido>("pedidos");
+		});
 
 var app = builder.Build();
 app.InitializeRpcServer();
@@ -44,4 +48,17 @@ GuidSerializer cannot serialize a Guid when GuidRepresentation is Unspecified
 
 ## Persistencia
 
-Los datos se guardan en la base `Db-{idTenant}` y en la colección `Items`. Cada documento contiene el identificador, el modelo RPC y la marca de tiempo recibida. Los modelos deben estar registrados con el mecanismo de serialización RPC de la aplicación para poder deserializarse durante la sincronización.
+Los datos se guardan en la base `Db-{idTenant}` y en una colección determinada por el tipo runtime del modelo. De forma predeterminada, el nombre de colección es `data.GetType().Name`; puedes asignar nombres explícitos mediante `MongoDBStoreOptions.CollectionName<T>()`:
+
+```csharp
+.AddMongoRpcService(
+	repositoryName: "Orders",
+	mongoConnectionName: "DbAppMongo",
+	configureStoreOptions: options =>
+	{
+		options.CollectionName<Pedido>("pedidos");
+		options.CollectionName<Usuario>("usuarios");
+	});
+```
+
+Cada documento contiene el identificador, el modelo RPC y la marca de tiempo recibida. Al solicitar datos, el proveedor busca documentos RPC en las colecciones de esa base. Los modelos deben estar registrados con el mecanismo de serialización RPC de la aplicación para poder deserializarse durante la sincronización.
