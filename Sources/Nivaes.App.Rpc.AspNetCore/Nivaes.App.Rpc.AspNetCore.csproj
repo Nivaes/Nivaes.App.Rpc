@@ -11,8 +11,8 @@
 	</PropertyGroup>
 
 	<PropertyGroup>
-		<PackageId>Nivaes.App.Rpc.AspNetCore.Server</PackageId>
-		<Title>Nivaes.App.Rpc.AspNetCore.Server</Title>
+		<PackageId>Nivaes.App.Rpc.AspNetCore</PackageId>
+		<Title>Nivaes.App.Rpc.AspNetCore</Title>
 
 		<Product>Nivaes.App.Rpc.AspNetCore</Product>
 		<Description>Nivaes.App.Rpc.AspNetCore.</Description>
