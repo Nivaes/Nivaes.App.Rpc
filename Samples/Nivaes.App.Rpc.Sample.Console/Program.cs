@@ -26,10 +26,11 @@ internal static class Program
         var liteMartenDatabasePath = "litedmarten.db";
         var liteMongoDatabasePath = "litedmongo.db";
 
-        builder.AddRpcClient<ClientDatabaseContext>(new Uri(url!), 
+        builder.AddRpcClient<ClientDatabaseContext>(new Uri(url!),
             repositoryName: nameof(Repositories.DbAppPostgreSql), 
             idTenant: 100, 
-            idClient: 1, 
+            idClient: 1,
+            "synccach.db",
             (sp, optionAction) =>
             {
                 optionAction.UseSqlite($"Data Source={sqliteDatabasePath}");

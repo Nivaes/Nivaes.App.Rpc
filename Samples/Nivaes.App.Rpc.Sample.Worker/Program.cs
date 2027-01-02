@@ -18,7 +18,8 @@ var sqliteDatabasePath = "sqliteclient.db";
 builder.AddRpcClient<ClientDatabaseContext>(new Uri(url!), 
     repositoryName: nameof(Repositories.DbAppPostgreSql), 
     idTenant: 100, 
-    idClient: 4, 
+    idClient: 4,
+    "synccach.db",
     (sp, optionAction) =>
 {
     optionAction.UseSqlite($"Data Source={sqliteDatabasePath}");

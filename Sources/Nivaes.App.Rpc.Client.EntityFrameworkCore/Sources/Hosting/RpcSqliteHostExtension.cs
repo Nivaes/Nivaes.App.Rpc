@@ -10,14 +10,15 @@ namespace Nivaes.App.Rpc.Client.Hosting
         internal static IServiceProvider? ServiceProvider;
 
         public static IHostApplicationBuilder AddRpcClient<TContext>(this IHostApplicationBuilder builder,
-          Uri url,
-          string repositoryName,
+            Uri url,
+            string repositoryName,
             uint idTenant,
             uint idClient,
+            string filePathDbCache,
             Action<IServiceProvider, DbContextOptionsBuilder> optionsAction)
             where TContext : DbContext
         {
-            return AddRpcClient<TContext>(builder, url, repositoryName.RepositoryHash(), idTenant, idClient, optionsAction);
+            return AddRpcClient<TContext>(builder, url, repositoryName.RepositoryHash(), idTenant, idClient, filePathDbCache, optionsAction);
         }
 
         public static IHostApplicationBuilder AddRpcClient<TContext>(this IHostApplicationBuilder builder,
@@ -25,6 +26,7 @@ namespace Nivaes.App.Rpc.Client.Hosting
             uint idRepository,
             uint idTenant,
             uint idClient,
+            string filePathDbCache,
             Action<IServiceProvider, DbContextOptionsBuilder> optionsAction)
             where TContext : DbContext
         {
@@ -32,12 +34,12 @@ namespace Nivaes.App.Rpc.Client.Hosting
 
             builder.Services.AddSingleton<RpcSyncCacheLiteDatabase<TContext>>(sp =>
             {
-                var contextType = typeof(TContext);
-                //var appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-                //var filePath = Path.Combine(appDataPath, $"syncache-{contextType.Name}.db");
-                var filePath = $"syncache-{contextType.Name}.db";
+                //var contextType = typeof(TContext);
+                ////var appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+                //var filePath = Path.Combine(pathCache, $"syncache-{contextType.Name}.db");
+                //var filePath = $"syncache-{contextType.Name}.db";
 
-                return new RpcSyncCacheLiteDatabase<TContext>(filePath);
+                return new RpcSyncCacheLiteDatabase<TContext>(filePathDbCache);
             });
 
             builder.Services.AddPooledDbContextFactory<TContext>((sp, optionsbuilder) =>
