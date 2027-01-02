@@ -11,7 +11,7 @@ namespace Nivaes.App.Rpc.Client.Hosting
     {
         internal static IServiceProvider? ServiceProvider;
 
-        private static IHostApplicationBuilder AddRpcClient<TContext>(this IHostApplicationBuilder builder,
+        public static IHostApplicationBuilder AddRpcClient<TContext>(this IHostApplicationBuilder builder,
             Action<RpcClientOptionsBuilder> configure,
             Action<IServiceProvider, DbContextOptionsBuilder> optionsAction)
             where TContext : DbContext

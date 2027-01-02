@@ -84,7 +84,8 @@ public class LiteDBContextTests
                 .UseUrl(new Uri("http://localhost"))
                 .UseRepository(1)
                 .UseTenant(1)
-                .UseClient(1),
+                .UseClient(1)
+                .UseDbCache("dbcache.db"),
             (_, context) => context.UseLiteDB("Filename=:memory:"));
 
         using var host = builder.Build();
@@ -117,7 +118,8 @@ public class LiteDBContextTests
                 .UseUrl(new Uri("http://localhost"))
                 .UseRepository(1)
                 .UseTenant(1)
-                .UseClient(1),
+                .UseClient(1)
+                .UseDbCache("dbcache.db"),
             (_, context) => context.UseLiteDB("Filename=:memory:"));
 
         using var host = builder.Build();
