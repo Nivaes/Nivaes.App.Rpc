@@ -80,7 +80,7 @@ public class LiteDBContextTests
 
         var builder = Host.CreateApplicationBuilder();
         builder.AddRpcClient<LiteDBContext>(
-            options => options
+            (sp, options) => options
                 .UseUrl(new Uri("http://localhost"))
                 .UseRepository(1)
                 .UseTenant(1)
@@ -114,7 +114,7 @@ public class LiteDBContextTests
 
         var builder = Host.CreateApplicationBuilder();
         builder.AddRpcClient<LiteDBContext>(
-            options => options
+            (sp, options) => options
                 .UseUrl(new Uri("http://localhost"))
                 .UseRepository(1)
                 .UseTenant(1)

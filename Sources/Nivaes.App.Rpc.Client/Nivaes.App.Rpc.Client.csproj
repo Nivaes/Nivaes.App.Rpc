@@ -29,6 +29,7 @@
 	<ItemGroup>
 		<PackageReference Include="Grpc.Net.Client" />
 		<PackageReference Include="LiteDB" />
+		<PackageReference Include="Microsoft.Extensions.Hosting" />
 	</ItemGroup>
 
 	<ItemGroup>

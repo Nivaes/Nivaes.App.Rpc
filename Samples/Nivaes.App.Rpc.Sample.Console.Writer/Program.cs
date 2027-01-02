@@ -25,7 +25,7 @@ internal static class Program
 
         var sqliteDatabasePath = "sqliteclient.db";
         builder.AddRpcClient<ClientDatabaseContext>(
-            options => options
+            (sp, options) => options
                 .UseUrl(new Uri(url!))
                 .UseRepository(nameof(Repositories.DbAppPostgreSql))
                 .UseTenant(100)

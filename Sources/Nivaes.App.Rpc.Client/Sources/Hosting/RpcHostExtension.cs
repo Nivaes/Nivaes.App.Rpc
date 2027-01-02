@@ -9,33 +9,21 @@ namespace Nivaes.App.Rpc.Client.Hosting
         internal static IServiceProvider? ServiceProvider;
 
         public static IHostApplicationBuilder AddRpcClient(this IHostApplicationBuilder builder,
-            Action<RpcClientOptionsBuilder> configure)
+            Action<IServiceProvider, RpcClientOptionsBuilder> configureAction)
         {
-            ArgumentNullException.ThrowIfNull(configure);
+            ArgumentNullException.ThrowIfNull(configureAction);
 
-            var optionsBuilder = new RpcClientOptionsBuilder();
-            configure(optionsBuilder);
-            return AddRpcClient(builder, optionsBuilder.Build());
-        }
+            builder.Services.AddSingleton<RpcClientOptions>(sp =>
+            {
+                var optionsBuilder = new RpcClientOptionsBuilder();
+                configureAction.Invoke(sp, optionsBuilder);
+                return optionsBuilder.Build();
+            });
 
-        public static IHostApplicationBuilder AddRpcClient(this IHostApplicationBuilder builder,
-            RpcClientOptions options)
-        {
-            ArgumentNullException.ThrowIfNull(options);
-            options.Validate();
-
-            return AddRpcClientCore(builder, options.Url, options.IdRepository, options.IdTenant, options.IdClient);
-        }
-
-        private static IHostApplicationBuilder AddRpcClientCore(this IHostApplicationBuilder builder,
-            Uri url,
-            uint idRepository,
-            uint idTenant,
-            uint idClient)
-        {
             builder.Services.AddSingleton<GrpcChannel>(sp =>
             {
-                return GrpcChannel.ForAddress(url, new GrpcChannelOptions
+                var options = sp.GetRequiredService<RpcClientOptions>();
+                return GrpcChannel.ForAddress(options.Url, new GrpcChannelOptions
                 {
                     HttpHandler = new SocketsHttpHandler
                     {
@@ -55,14 +43,16 @@ namespace Nivaes.App.Rpc.Client.Hosting
 
             builder.Services.AddSingleton<RpcSyncDataSignal>();
 
-            builder.Services.AddSingleton<SyncClientConfiguration>(
-                new SyncClientConfiguration
+            builder.Services.AddSingleton<SyncClientConfiguration>(sp =>
+            {
+                var options = sp.GetRequiredService<RpcClientOptions>();
+                return new SyncClientConfiguration
                 {
-                    IdClient = idClient,
-                    IdTenant = idTenant,
-                    IdRepository = idRepository
-                }
-            );
+                    IdClient = options.IdClient,
+                    IdTenant = options.IdTenant,
+                    IdRepository = options.IdRepository
+                };
+            });
 
             return builder;
         }

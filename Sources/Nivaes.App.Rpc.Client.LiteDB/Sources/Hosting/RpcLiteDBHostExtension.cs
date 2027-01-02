@@ -11,20 +11,19 @@ namespace Nivaes.App.Rpc.Client.Hosting
         internal static IServiceProvider? ServiceProvider;
 
         public static IHostApplicationBuilder AddRpcClient<TContext>(this IHostApplicationBuilder builder,
-            Action<RpcClientOptionsBuilder> configure,
+            Action<IServiceProvider, RpcClientOptionsBuilder> configureAction,
             Action<IServiceProvider, TContext> optionsAction)
             where TContext : LiteDBContext
         {
-            var optionsBuilder = new RpcClientOptionsBuilder();
-            configure.Invoke(optionsBuilder);
-            var options = optionsBuilder.Build();
+            ArgumentNullException.ThrowIfNull(configureAction);
+            ArgumentNullException.ThrowIfNull(optionsAction);
 
-            RpcHostExtension.AddRpcClient(builder, options);
+            RpcHostExtension.AddRpcClient(builder, configureAction);
 
             builder.Services.AddSingleton<RpcSyncCacheLiteDatabase<TContext>>(sp =>
             {
-                var contextType = typeof(TContext);
-                return new RpcSyncCacheLiteDatabase<TContext>($"syncache-{contextType.Name}.db");
+                var options = sp.GetRequiredService<RpcClientOptions>();
+                return new RpcSyncCacheLiteDatabase<TContext>(options.FilePathDbCache!);
             });
             builder.Services.AddSingleton<LiteDBSyncDataInterceptor<TContext>>();
 

@@ -27,7 +27,7 @@ internal static class Program
         var liteMongoDatabasePath = "litedmongo.db";
 
         builder.AddRpcClient<ClientDatabaseContext>(
-            options => options
+            (sp, options) => options
                 .UseUrl(new Uri(url!))
                 .UseRepository(nameof(Repositories.DbAppPostgreSql))
                 .UseTenant(100)
@@ -39,7 +39,7 @@ internal static class Program
             });
 
         builder.AddRpcClient<ClientMartenLiteDatabaseContext>(
-            options => options
+            (sp, options) => options
                 .UseUrl(new Uri(url!))
                 .UseRepository(nameof(Repositories.DbAppMarted))
                 .UseTenant(100)
@@ -50,7 +50,7 @@ internal static class Program
             });
 
         builder.AddRpcClient<ClientMongoLiteDatabaseContext>(
-            options => options
+            (sp, options) => options
                 .UseUrl(new Uri(url!))
                 .UseRepository(nameof(Repositories.DbAppMongo))
                 .UseTenant(100)
