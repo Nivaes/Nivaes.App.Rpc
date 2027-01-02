@@ -85,7 +85,7 @@ public class LiteDBContextTests
                 .UseRepository(1)
                 .UseTenant(1)
                 .UseClient(1)
-                .UseDbCache("dbcache.db"),
+                .UseFilePathSyncCache("dbcache.db"),
             (_, context) => context.UseLiteDB("Filename=:memory:"));
 
         using var host = builder.Build();
@@ -119,7 +119,7 @@ public class LiteDBContextTests
                 .UseRepository(1)
                 .UseTenant(1)
                 .UseClient(1)
-                .UseDbCache("dbcache.db"),
+                .UseFilePathSyncCache("dbcache.db"),
             (_, context) => context.UseLiteDB("Filename=:memory:"));
 
         using var host = builder.Build();

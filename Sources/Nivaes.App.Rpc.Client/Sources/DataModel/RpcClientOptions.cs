@@ -94,7 +94,7 @@ public sealed class RpcClientOptionsBuilder
         return this;
     }
 
-    public RpcClientOptionsBuilder UseDbCache(string filePathDbCache) => UseCache(filePathDbCache);
+    public RpcClientOptionsBuilder UseFilePathSyncCache(string filePathSyncCache) => UseCache(filePathSyncCache);
 
     public RpcClientOptions Build()
     {
