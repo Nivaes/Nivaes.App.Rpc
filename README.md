@@ -95,11 +95,13 @@ using Nivaes.Serializer;
 var builder = Host.CreateApplicationBuilder(args);
 
 builder.AddRpcClient<AppDbContext>(
-	url: new Uri("https://localhost:7121"),
-	repositoryName: "Orders",
-	idTenant: 100,
-	idClient: 1,
-	optionsAction: (_, options) => options.UseSqlite("Data Source=client.db"));
+	options => options
+		.UseUrl(new Uri("https://localhost:7121"))
+		.UseRepository("Orders")
+		.UseTenant(100)
+		.UseClient(1)
+		.UseCache("syncache.db"),
+	(_, dbOptions) => dbOptions.UseSqlite("Data Source=client.db"));
 
 SerializerModel.Register<Customer>();
 

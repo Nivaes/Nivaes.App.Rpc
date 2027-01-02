@@ -9,6 +9,25 @@ namespace Nivaes.App.Rpc.Client.Hosting
         internal static IServiceProvider? ServiceProvider;
 
         public static IHostApplicationBuilder AddRpcClient(this IHostApplicationBuilder builder,
+            Action<RpcClientOptionsBuilder> configure)
+        {
+            ArgumentNullException.ThrowIfNull(configure);
+
+            var optionsBuilder = new RpcClientOptionsBuilder();
+            configure(optionsBuilder);
+            return AddRpcClient(builder, optionsBuilder.Build());
+        }
+
+        public static IHostApplicationBuilder AddRpcClient(this IHostApplicationBuilder builder,
+            RpcClientOptions options)
+        {
+            ArgumentNullException.ThrowIfNull(options);
+            options.Validate();
+
+            return AddRpcClientCore(builder, options.Url, options.IdRepository, options.IdTenant, options.IdClient);
+        }
+
+        private static IHostApplicationBuilder AddRpcClientCore(this IHostApplicationBuilder builder,
             Uri url,
             uint idRepository,
             uint idTenant,

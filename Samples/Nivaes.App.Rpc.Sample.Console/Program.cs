@@ -26,23 +26,35 @@ internal static class Program
         var liteMartenDatabasePath = "litedmarten.db";
         var liteMongoDatabasePath = "litedmongo.db";
 
-        builder.AddRpcClient<ClientDatabaseContext>(new Uri(url!),
-            repositoryName: nameof(Repositories.DbAppPostgreSql), 
-            idTenant: 100, 
-            idClient: 1,
-            "synccach.db",
+        builder.AddRpcClient<ClientDatabaseContext>(
+            options => options
+                .UseUrl(new Uri(url!))
+                .UseRepository(nameof(Repositories.DbAppPostgreSql))
+                .UseTenant(100)
+                .UseClient(1)
+                .UseCache("synccach.db"),
             (sp, optionAction) =>
             {
                 optionAction.UseSqlite($"Data Source={sqliteDatabasePath}");
             });
 
-        builder.AddRpcClient<ClientMartenLiteDatabaseContext>(new Uri(url!), repositoryName: nameof(Repositories.DbAppMarted), idTenant: 100, idClient: 1,
+        builder.AddRpcClient<ClientMartenLiteDatabaseContext>(
+            options => options
+                .UseUrl(new Uri(url!))
+                .UseRepository(nameof(Repositories.DbAppMarted))
+                .UseTenant(100)
+                .UseClient(1),
             (sp, optionAction) =>
             {
                 optionAction.UseLiteDB($"Filename={liteMartenDatabasePath}");
             });
 
-        builder.AddRpcClient<ClientMongoLiteDatabaseContext>(new Uri(url!), repositoryName: nameof(Repositories.DbAppMongo), idTenant: 100, idClient: 1,
+        builder.AddRpcClient<ClientMongoLiteDatabaseContext>(
+            options => options
+                .UseUrl(new Uri(url!))
+                .UseRepository(nameof(Repositories.DbAppMongo))
+                .UseTenant(100)
+                .UseClient(1),
             (sp, optionAction) =>
             {
                 optionAction.UseLiteDB($"Filename={liteMongoDatabasePath}");

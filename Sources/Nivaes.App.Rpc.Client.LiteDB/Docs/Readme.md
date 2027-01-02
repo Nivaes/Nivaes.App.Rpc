@@ -11,11 +11,12 @@ using Nivaes.App.Rpc.Client.LiteDB;
 var builder = Host.CreateApplicationBuilder(args);
 
 builder.AddRpcClient<ClientLiteDbContext>(
-	url: new Uri("https://localhost:7121"),
-	repositoryName: "Orders",
-	idTenant: 10,
-	idClient: 1,
-	optionsAction: (_, context) => context.UseLiteDB("Filename=client.db"));
+	options => options
+		.UseUrl(new Uri("https://localhost:7121"))
+		.UseRepository("Orders")
+		.UseTenant(10)
+		.UseClient(1),
+	(_, context) => context.UseLiteDB("Filename=client.db"));
 
 using var host = builder.Build();
 await host.RunAsync();

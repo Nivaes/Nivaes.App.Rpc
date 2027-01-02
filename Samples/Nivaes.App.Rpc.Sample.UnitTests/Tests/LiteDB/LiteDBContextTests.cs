@@ -80,10 +80,11 @@ public class LiteDBContextTests
 
         var builder = Host.CreateApplicationBuilder();
         builder.AddRpcClient<LiteDBContext>(
-            new Uri("http://localhost"),
-            idRepository: 1,
-            idTenant: 1,
-            idClient: 1,
+            options => options
+                .UseUrl(new Uri("http://localhost"))
+                .UseRepository(1)
+                .UseTenant(1)
+                .UseClient(1),
             (_, context) => context.UseLiteDB("Filename=:memory:"));
 
         using var host = builder.Build();
@@ -112,10 +113,11 @@ public class LiteDBContextTests
 
         var builder = Host.CreateApplicationBuilder();
         builder.AddRpcClient<LiteDBContext>(
-            new Uri("http://localhost"),
-            idRepository: 1,
-            idTenant: 1,
-            idClient: 1,
+            options => options
+                .UseUrl(new Uri("http://localhost"))
+                .UseRepository(1)
+                .UseTenant(1)
+                .UseClient(1),
             (_, context) => context.UseLiteDB("Filename=:memory:"));
 
         using var host = builder.Build();

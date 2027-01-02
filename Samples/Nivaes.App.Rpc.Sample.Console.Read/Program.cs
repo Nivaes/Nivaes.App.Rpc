@@ -22,11 +22,13 @@ internal static class Program
         var url = builder.Configuration["services:RpcSampleSerice:Grpc:0"];
         var sqliteDatabasePath = "sqliteclient.db";
 
-        builder.AddRpcClient<ClientDatabaseContext>(new Uri(url!), 
-            repositoryName: nameof(Repositories.DbAppPostgreSql), 
-            idTenant: 100, 
-            idClient: 2,
-            "synccach.db", 
+        builder.AddRpcClient<ClientDatabaseContext>(
+            options => options
+                .UseUrl(new Uri(url!))
+                .UseRepository(nameof(Repositories.DbAppPostgreSql))
+                .UseTenant(100)
+                .UseClient(2)
+                .UseCache("synccach.db"),
             (sp, optionAction) =>
         {
             optionAction.UseSqlite($"Data Source={sqliteDatabasePath}");

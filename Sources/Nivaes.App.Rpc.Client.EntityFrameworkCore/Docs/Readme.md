@@ -11,11 +11,13 @@ using Nivaes.App.Rpc.Client.Hosting;
 var builder = Host.CreateApplicationBuilder(args);
 
 builder.AddRpcClient<AppDbContext>(
-	url: new Uri("https://localhost:7121"),
-	repositoryName: "Orders",
-	idTenant: 10,
-	idClient: 1,
-	optionsAction: (_, options) => options.UseSqlite("Data Source=client.db"));
+	options => options
+		.UseUrl(new Uri("https://localhost:7121"))
+		.UseRepository("Orders")
+		.UseTenant(10)
+		.UseClient(1)
+		.UseCache("syncache.db"),
+	(_, dbOptions) => dbOptions.UseSqlite("Data Source=client.db"));
 
 using var host = builder.Build();
 await host.RunAsync();

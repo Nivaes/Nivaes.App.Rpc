@@ -11,17 +11,31 @@ namespace Nivaes.App.Rpc.Client.Hosting
         internal static IServiceProvider? ServiceProvider;
 
         public static IHostApplicationBuilder AddRpcClient<TContext>(this IHostApplicationBuilder builder,
-           Uri url,
-           string repositoryName,
-           uint idTenant,
-           uint idClient,
-           Action<IServiceProvider, TContext> optionsAction)
-           where TContext : LiteDBContext
+            Action<RpcClientOptionsBuilder> configure,
+            Action<IServiceProvider, TContext> optionsAction)
+            where TContext : LiteDBContext
         {
-            return AddRpcClient<TContext>(builder, url, repositoryName.RepositoryHash(), idTenant, idClient, optionsAction);
+            ArgumentNullException.ThrowIfNull(configure);
+
+            var optionsBuilder = new RpcClientOptionsBuilder();
+            configure(optionsBuilder);
+            return AddRpcClient<TContext>(builder, optionsBuilder.Build(), optionsAction);
         }
 
         public static IHostApplicationBuilder AddRpcClient<TContext>(this IHostApplicationBuilder builder,
+            RpcClientOptions options,
+            Action<IServiceProvider, TContext> optionsAction)
+            where TContext : LiteDBContext
+        {
+            ArgumentNullException.ThrowIfNull(options);
+            ArgumentNullException.ThrowIfNull(optionsAction);
+            options.Validate();
+
+            return AddRpcClientCore<TContext>(builder, options.Url, options.IdRepository, options.IdTenant,
+                options.IdClient, optionsAction);
+        }
+
+        private static IHostApplicationBuilder AddRpcClientCore<TContext>(this IHostApplicationBuilder builder,
             Uri url,
             uint idRepository,
             uint idTenant,
@@ -29,7 +43,13 @@ namespace Nivaes.App.Rpc.Client.Hosting
             Action<IServiceProvider, TContext> optionsAction)
             where TContext : LiteDBContext
         {
-            RpcHostExtension.AddRpcClient(builder, url, idRepository, idTenant, idClient);
+            RpcHostExtension.AddRpcClient(builder, new RpcClientOptions
+            {
+                Url = url,
+                IdRepository = idRepository,
+                IdTenant = idTenant,
+                IdClient = idClient
+            });
 
             builder.Services.AddSingleton<RpcSyncCacheLiteDatabase<TContext>>(sp =>
             {

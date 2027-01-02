@@ -10,18 +10,35 @@ namespace Nivaes.App.Rpc.Client.Hosting
         internal static IServiceProvider? ServiceProvider;
 
         public static IHostApplicationBuilder AddRpcClient<TContext>(this IHostApplicationBuilder builder,
-            Uri url,
-            string repositoryName,
-            uint idTenant,
-            uint idClient,
-            string filePathDbCache,
+            Action<RpcClientOptionsBuilder> configure,
             Action<IServiceProvider, DbContextOptionsBuilder> optionsAction)
             where TContext : DbContext
         {
-            return AddRpcClient<TContext>(builder, url, repositoryName.RepositoryHash(), idTenant, idClient, filePathDbCache, optionsAction);
+            ArgumentNullException.ThrowIfNull(configure);
+
+            var optionsBuilder = new RpcClientOptionsBuilder();
+            configure(optionsBuilder);
+            return AddRpcClient<TContext>(builder, optionsBuilder.Build(), optionsAction);
         }
 
         public static IHostApplicationBuilder AddRpcClient<TContext>(this IHostApplicationBuilder builder,
+            RpcClientOptions options,
+            Action<IServiceProvider, DbContextOptionsBuilder> optionsAction)
+            where TContext : DbContext
+        {
+            ArgumentNullException.ThrowIfNull(options);
+            ArgumentNullException.ThrowIfNull(optionsAction);
+            options.Validate();
+
+            var filePathDbCache = string.IsNullOrWhiteSpace(options.FilePathDbCache)
+                ? $"syncache-{typeof(TContext).Name}.db"
+                : options.FilePathDbCache;
+
+            return AddRpcClientCore<TContext>(builder, options.Url, options.IdRepository, options.IdTenant,
+                options.IdClient, filePathDbCache, optionsAction);
+        }
+
+        private static IHostApplicationBuilder AddRpcClientCore<TContext>(this IHostApplicationBuilder builder,
             Uri url,
             uint idRepository,
             uint idTenant,
@@ -30,7 +47,13 @@ namespace Nivaes.App.Rpc.Client.Hosting
             Action<IServiceProvider, DbContextOptionsBuilder> optionsAction)
             where TContext : DbContext
         {
-            RpcHostExtension.AddRpcClient(builder, url, idRepository, idTenant, idClient);
+            RpcHostExtension.AddRpcClient(builder, new RpcClientOptions
+            {
+                Url = url,
+                IdRepository = idRepository,
+                IdTenant = idTenant,
+                IdClient = idClient
+            });
 
             builder.Services.AddSingleton<RpcSyncCacheLiteDatabase<TContext>>(sp =>
             {
