@@ -15,41 +15,11 @@ namespace Nivaes.App.Rpc.Client.Hosting
             Action<IServiceProvider, TContext> optionsAction)
             where TContext : LiteDBContext
         {
-            ArgumentNullException.ThrowIfNull(configure);
-
             var optionsBuilder = new RpcClientOptionsBuilder();
-            configure(optionsBuilder);
-            return AddRpcClient<TContext>(builder, optionsBuilder.Build(), optionsAction);
-        }
+            configure.Invoke(optionsBuilder);
+            var options = optionsBuilder.Build();
 
-        public static IHostApplicationBuilder AddRpcClient<TContext>(this IHostApplicationBuilder builder,
-            RpcClientOptions options,
-            Action<IServiceProvider, TContext> optionsAction)
-            where TContext : LiteDBContext
-        {
-            ArgumentNullException.ThrowIfNull(options);
-            ArgumentNullException.ThrowIfNull(optionsAction);
-            options.Validate();
-
-            return AddRpcClientCore<TContext>(builder, options.Url, options.IdRepository, options.IdTenant,
-                options.IdClient, optionsAction);
-        }
-
-        private static IHostApplicationBuilder AddRpcClientCore<TContext>(this IHostApplicationBuilder builder,
-            Uri url,
-            uint idRepository,
-            uint idTenant,
-            uint idClient,
-            Action<IServiceProvider, TContext> optionsAction)
-            where TContext : LiteDBContext
-        {
-            RpcHostExtension.AddRpcClient(builder, new RpcClientOptions
-            {
-                Url = url,
-                IdRepository = idRepository,
-                IdTenant = idTenant,
-                IdClient = idClient
-            });
+            RpcHostExtension.AddRpcClient(builder, options);
 
             builder.Services.AddSingleton<RpcSyncCacheLiteDatabase<TContext>>(sp =>
             {

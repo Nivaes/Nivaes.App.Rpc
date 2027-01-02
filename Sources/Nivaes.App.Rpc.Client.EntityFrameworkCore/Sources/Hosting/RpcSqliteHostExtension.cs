@@ -1,6 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Google.Protobuf.WellKnownTypes;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Options;
 using Nivaes.App.Rpc.Client.EntityFrameworkCore;
 
 namespace Nivaes.App.Rpc.Client.Hosting
@@ -9,60 +11,20 @@ namespace Nivaes.App.Rpc.Client.Hosting
     {
         internal static IServiceProvider? ServiceProvider;
 
-        public static IHostApplicationBuilder AddRpcClient<TContext>(this IHostApplicationBuilder builder,
+        private static IHostApplicationBuilder AddRpcClient<TContext>(this IHostApplicationBuilder builder,
             Action<RpcClientOptionsBuilder> configure,
             Action<IServiceProvider, DbContextOptionsBuilder> optionsAction)
             where TContext : DbContext
         {
-            ArgumentNullException.ThrowIfNull(configure);
-
             var optionsBuilder = new RpcClientOptionsBuilder();
-            configure(optionsBuilder);
-            return AddRpcClient<TContext>(builder, optionsBuilder.Build(), optionsAction);
-        }
+            configure.Invoke(optionsBuilder);
+            var options = optionsBuilder.Build();
 
-        public static IHostApplicationBuilder AddRpcClient<TContext>(this IHostApplicationBuilder builder,
-            RpcClientOptions options,
-            Action<IServiceProvider, DbContextOptionsBuilder> optionsAction)
-            where TContext : DbContext
-        {
-            ArgumentNullException.ThrowIfNull(options);
-            ArgumentNullException.ThrowIfNull(optionsAction);
-            options.Validate();
-
-            var filePathDbCache = string.IsNullOrWhiteSpace(options.FilePathDbCache)
-                ? $"syncache-{typeof(TContext).Name}.db"
-                : options.FilePathDbCache;
-
-            return AddRpcClientCore<TContext>(builder, options.Url, options.IdRepository, options.IdTenant,
-                options.IdClient, filePathDbCache, optionsAction);
-        }
-
-        private static IHostApplicationBuilder AddRpcClientCore<TContext>(this IHostApplicationBuilder builder,
-            Uri url,
-            uint idRepository,
-            uint idTenant,
-            uint idClient,
-            string filePathDbCache,
-            Action<IServiceProvider, DbContextOptionsBuilder> optionsAction)
-            where TContext : DbContext
-        {
-            RpcHostExtension.AddRpcClient(builder, new RpcClientOptions
-            {
-                Url = url,
-                IdRepository = idRepository,
-                IdTenant = idTenant,
-                IdClient = idClient
-            });
+            RpcHostExtension.AddRpcClient(builder, options);
 
             builder.Services.AddSingleton<RpcSyncCacheLiteDatabase<TContext>>(sp =>
             {
-                //var contextType = typeof(TContext);
-                ////var appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-                //var filePath = Path.Combine(pathCache, $"syncache-{contextType.Name}.db");
-                //var filePath = $"syncache-{contextType.Name}.db";
-
-                return new RpcSyncCacheLiteDatabase<TContext>(filePathDbCache);
+                return new RpcSyncCacheLiteDatabase<TContext>(options.FilePathDbCache!);
             });
 
             builder.Services.AddPooledDbContextFactory<TContext>((sp, optionsbuilder) =>

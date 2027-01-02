@@ -30,6 +30,8 @@ public sealed class RpcClientOptions
     {
         ArgumentNullException.ThrowIfNull(Url);
 
+        ArgumentNullException.ThrowIfNull(FilePathDbCache);
+
         if (RepositoryName is not null && IdRepository == 0)
         {
             IdRepository = RepositoryName.RepositoryHash();
